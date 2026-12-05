@@ -97,7 +97,15 @@ function matches(x, f) {
 function shopModel(self) {
   const s = self.state; const f = s.f;
   const fmt = (n) => n.toLocaleString('en-IN');
-  const setF = (nf) => self.setState({ f: nf, limit: 48 });
+  // Sub-categories only make sense under their one chosen category (their chips only show then), so when the
+  // category choice changes, any sub-category that no longer belongs to it is dropped with it.
+  const setF = (nf) => {
+    if ((nf.grp || []).join('|') !== (f.grp || []).join('|') && (nf.sub || []).length) {
+      const only = nf.grp.length === 1 ? nf.grp[0] : null;
+      nf = Object.assign({}, nf, { sub: only ? nf.sub.filter(sb => (KV_SUBS_OF[only] || []).includes(sb)) : [] });
+    }
+    self.setState({ f: nf, limit: 48 });
+  };
   const chipsFor = (key) => {
     const sel = f[key];
     const all = { label: 'All', active: sel.length === 0, idle: sel.length !== 0, pick: () => setF(Object.assign({}, f, { [key]: [] })) };
