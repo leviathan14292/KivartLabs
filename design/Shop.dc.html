@@ -391,7 +391,9 @@ const DIMS = { price: ['TARGET PRICE', BANDS.map(b => b[0]), 'Target price'], gr
 function fToQuery(f) { const q = new URLSearchParams(); Object.keys(f || {}).forEach(k => (f[k] || []).forEach(v => q.append(k, v))); const t = q.toString(); return t ? '?' + t : ''; }
 function fFromQuery(search) { const f = emptyF(); try { const q = new URLSearchParams(search); Object.keys(f).forEach(k => { f[k] = q.getAll(k).filter(Boolean); }); } catch (e) {} return f; }
 function emptyF() { return { grp: [], sub: [], mat: [], col: [], ind: [], cat: [], price: [], aud: [], occ: [], brand: [] }; }
-function inBand(x, label) { if (x.gc) return true; const b = BANDS.find(z => z[0] === label); if (!b) return false; return b[1] < 0 ? x.mrp == null : (x.mrp != null && x.mrp >= b[1] && x.mrp <= b[2]); }
+// Price filters use the price on display: the selling (deal) price when there is one, otherwise the MRP.
+function shownPrice(x) { return x.deal != null ? x.deal : x.mrp; }
+function inBand(x, label) { if (x.gc) return true; const b = BANDS.find(z => z[0] === label); if (!b) return false; const p = shownPrice(x); return b[1] < 0 ? p == null : (p != null && p >= b[1] && p <= b[2]); }
 function matches(x, f) {
   return (!f.cat.length || f.cat.includes(x.cat)) && (!f.brand.length || f.brand.includes(x.brand)) &&
     (!f.aud.length || f.aud.some(a => x.aud.includes(a))) && (!f.occ.length || f.occ.some(o => x.occs.includes(o))) &&
