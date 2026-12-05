@@ -4,8 +4,8 @@
 
 export const revalidate = 86400;
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
-  const id = params.id;
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   if (!/^[A-Za-z0-9_-]{20,80}$/.test(id)) return new Response("Bad image id", { status: 400 });
   try {
     const res = await fetch(`https://lh3.googleusercontent.com/d/${id}=w1000`, { next: { revalidate: 86400 } });
