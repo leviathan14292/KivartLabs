@@ -1,0 +1,24 @@
+# AWS Amplify Hosting build settings for the Kivart Labs website (Next.js 14, server-rendered).
+# Amplify builds every push to the connected branch and serves the pages and API routes from its own compute.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 20 && nvm use 20
+        - npm ci
+    build:
+      commands:
+        # The Zoho keys are set in the Amplify console (App settings > Environment variables). Amplify only passes
+        # them to the build, so copy them into .env.production where the server code can read them at run time.
+        # They stay on the server: nothing without a NEXT_PUBLIC_ prefix reaches the browser.
+        - env | grep -E '^ZOHO_' > .env.production || true
+        - npm run build
+  artifacts:
+    baseDirectory: .next
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .next/cache/**/*
+      - node_modules/**/*

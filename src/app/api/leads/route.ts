@@ -179,12 +179,12 @@ type EnquiryState = { newLead?: string };
  *  can't create duplicate people. */
 async function findOrCreatePerson(p: Person, description: string, state: EnquiryState): Promise<{ lead?: string; contact?: string }> {
   const digits = p.phone.replace(/\D/g, "").slice(-10);
-  for (const module of ["Contacts", "Leads"] as const) {
+  for (const mod of ["Contacts", "Leads"] as const) {
     const found = [
-      ...(p.email ? await zohoSearch<{ id: string }>(module, "email", p.email) : []),
-      ...(digits ? await zohoSearch<{ id: string }>(module, "phone", digits) : []),
+      ...(p.email ? await zohoSearch<{ id: string }>(mod, "email", p.email) : []),
+      ...(digits ? await zohoSearch<{ id: string }>(mod, "phone", digits) : []),
     ];
-    if (found[0]?.id) return module === "Contacts" ? { contact: found[0].id } : { lead: found[0].id };
+    if (found[0]?.id) return mod === "Contacts" ? { contact: found[0].id } : { lead: found[0].id };
   }
   state.newLead = await createLead(p, description);
   return { lead: state.newLead };
