@@ -12,10 +12,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
+h1,h2,h3{text-wrap:balance}
 a{color:#1E1B1D}a:hover{color:#C22B54}
 .kv-burger{display:inline-flex!important;order:3}.kv-mnav{display:flex!important}
 .kv-hdr{flex-wrap:nowrap!important}.kv-cta{order:2;margin-left:auto}.kv-burger{margin-left:auto}
-@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, calc((100% - 1280px) / 2 + 24px))!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
+@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, 5vw)!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
 @media (max-width:900px){.kv-cta{display:none!important}.kv-burger{margin-left:auto}.kv-hdr{padding:10px 16px!important}}
 @media (max-width:600px){.kv-tag{display:none!important}}
 .kv-mnav{position:absolute;top:100%;left:0;right:0;z-index:40;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1) .3s,visibility 0s linear .85s}
@@ -26,12 +27,6 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 .kv-mnav>:nth-child(6){transition-delay:0s}.kv-mnav>:nth-child(5){transition-delay:.05s}.kv-mnav>:nth-child(4){transition-delay:.1s}.kv-mnav>:nth-child(3){transition-delay:.15s}.kv-mnav>:nth-child(2){transition-delay:.2s}.kv-mnav>:nth-child(1){transition-delay:.25s}
 @media (prefers-reduced-motion: reduce){.kv-mnav,.kv-mnav>*{transition:none!important}}
 /* footer (shared with Home) */
-.kv-fh{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#FFFFFF;margin-bottom:4px}
-.kv-flink{transition:color .2s ease}.kv-flink:hover,.kv-flink:focus-visible{color:#F4C6D3!important}
-@media (max-width:900px){.kv-fgrid{grid-template-columns:1fr 1fr!important}.kv-fgrid>div:first-child{grid-column:1/-1}}
-@media (max-width:600px){.kv-fgrid{gap:28px 16px!important;padding:36px 20px 24px!important}.kv-fcta>div{padding:32px 20px!important}.kv-fcta h2{font-size:24px!important}.kv-fbar{padding:16px 20px!important}}
-.kv-soc{transition:background-color .2s ease,border-color .2s ease}.kv-soc:hover,.kv-soc:focus-visible{background-color:#C22B54;border-color:#C22B54!important;color:#FFFFFF!important}
-@media (max-width:600px){.kv-mfull{width:100%!important;align-self:stretch!important}}
 /* title + how it works */
 .kb-flow{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:10px;flex:0 1 auto}
 .kb-flow li{display:flex;align-items:center;gap:10px}
@@ -41,6 +36,44 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 .kb-sep{width:34px;height:2px;background:#E3C9D0}
 /* brief + moodboard */
 .kb-main{display:block}
+/* Brief + live moodboard side by side; the board stays in view while the buyer fills step 1. */
+.kb-main.has-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px);gap:24px;align-items:start}
+.kb-boardtog{display:none}
+.kb-boardbody{background:#FFFFFF;border:1px solid #EBD5DB;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.kb-bdh{display:flex;flex-direction:column;gap:2px}
+.kb-bdh h3{margin:0;font-size:20px;font-weight:800;text-transform:uppercase;line-height:1.1}
+.kb-bdh span{font-size:12px;color:#6B5A60}
+.kb-look{display:flex;gap:18px;align-items:center}
+.kb-look strong{display:block;font-size:14px;font-weight:700;line-height:1.3}
+.kb-look em{display:block;font-style:normal;font-size:12px;color:#6B5A60;line-height:1.5;margin-top:2px}
+.kb-bchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kb-bchips span{font-size:11px;font-weight:600;background:#FBEFF2;color:#A8214A;padding:3px 9px;border-radius:999px}
+.kb-palhd{font-size:13px;line-height:1.45;color:#3D3438}.kb-palhd strong{color:#1E1B1D}
+.kb-refs{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.kb-refs>span{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6B5A60}
+.kb-refs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kb-refs li{display:inline-flex;align-items:center;gap:6px;border:1px solid #EBD5DB;border-radius:999px;padding:3px 9px 3px 3px;background:#FFFFFF}
+.kb-refs i{width:18px;height:18px;border-radius:999px;border:1px solid rgba(30,27,29,0.1);display:block;transition:background .4s ease}
+.kb-refs em{font-style:normal;font-size:11px;font-weight:600;color:#3D3438;font-variant-numeric:tabular-nums}
+.kb-rib{position:absolute;left:0;right:0;top:44%;height:12px;transition:background .4s ease}
+/* The one authored moment: once the buyer adds their own colours, the lid lifts as if the box were being opened. */
+.kb-box .kb-lid{transition:background .4s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.kb-box.is-branded .kb-lid{transform:translateY(-8px) rotate(-3deg)}
+/* Proof */
+.kb-proof{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding:16px 0;border-top:1px solid #EBD5DB;border-bottom:1px solid #EBD5DB}
+.kb-proofline{margin:0;font-size:14px;color:#3D3438;white-space:nowrap}.kb-proofline strong{color:#1E1B1D;font-weight:700}
+.kb-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;flex:1 1 480px}
+.kb-logos img{height:28px;width:auto;max-width:112px;object-fit:contain;display:block;filter:grayscale(1);opacity:.7;transition:filter .2s ease,opacity .2s ease}
+.kb-logos li:hover img{filter:none;opacity:1}
+@media (max-width:600px){.kb-logos{gap:12px 20px}.kb-logos img{height:22px;max-width:88px}.kb-proofline{white-space:normal}}
+/* Form states */
+.kb-in[aria-invalid="true"]{border-color:#B3261E;background:#FFF8F8}
+.kb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kb-primary:disabled{background:#A8214A;cursor:progress;opacity:.85}
+.kb-fail{display:flex;flex-direction:column;gap:6px;background:#FFF8F8;border:1px solid #F0C9C6;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#3D3438}
+.kb-fail strong{color:#B3261E}
+.kb-fail a{color:#C22B54;font-weight:600}
+.kb-por{font-size:14px;font-weight:700;color:#1E1B1D}
 .kb-agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px}
 .kb-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:900px){.kb-agrid{grid-template-columns:1fr}.kb-three{grid-template-columns:1fr 1fr}}
@@ -52,6 +85,28 @@ textarea.kb-in{height:auto;padding:12px 14px;resize:vertical;line-height:1.5}
 .kb-lbl{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 .kb-chip{font:inherit;font-size:13px;padding:7px 14px;min-height:38px;border-radius:999px;border:1px solid #E3C9D0;background:#FFFFFF;color:#1E1B1D;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .kb-chip.is-on{background:#C22B54;border-color:#C22B54;color:#FFFFFF}
+.kb-ezs{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:#FFFFFF;border:1px solid #EBD5DB;border-radius:22px;padding:20px 24px}
+.kb-ezico{width:52px;height:52px;border-radius:16px;background:#FBEFF2;color:#C22B54;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+@media (max-width:600px){.kb-ezs{padding:18px}.kb-ezs .kb-btn{width:100%}}
+.kb-see{display:flex;flex-direction:column;gap:2px;padding-top:4px}
+.kb-seeg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media (max-width:700px){.kb-seeg{grid-template-columns:1fr}}
+.kb-way{font:inherit;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1.5px solid #E3C9D0;background:#FFFFFF;color:#1E1B1D;cursor:pointer;position:relative;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.kb-way:hover{border-color:#C22B54}
+.kb-way:focus-visible{outline:2px solid #C22B54;outline-offset:2px}
+.kb-way.is-on{border-color:#C22B54;background:#FBEFF2;box-shadow:0 0 0 3px rgba(194,43,84,.10)}
+.kb-wico{width:44px;height:44px;border-radius:12px;background:#FBEFF2;color:#C22B54;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background .2s ease,color .2s ease}
+.kb-way.is-on .kb-wico{background:#C22B54;color:#FFFFFF}
+.kb-wtx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.kb-wtx strong{font-size:15px;font-weight:700}.kb-wtx em{font-style:normal;font-size:12px;color:#6B5A60}
+.kb-wtick{width:22px;height:22px;border-radius:999px;border:1.5px solid #E3C9D0;color:transparent;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:all .2s ease}
+.kb-way.is-on .kb-wtick{background:#C22B54;border-color:#C22B54;color:#FFFFFF}
+.kb-visit{margin-top:12px;background:#FBF4F6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.kb-vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+@media (max-width:700px){.kb-vgrid{grid-template-columns:1fr}}
+.kb-vnote{font-size:12px;color:#6B5A60}
+.kv-me{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#1E5E36;background:#EEF6F1;border-radius:10px;padding:8px 12px}
+.kv-meclear{font:inherit;font-size:12px;background:none;border:none;padding:0;color:#C22B54;text-decoration:underline;cursor:pointer}
 .kb-ez{background:#C22B54;color:#FFFFFF;border-radius:28px;padding:36px;display:flex;flex-wrap:wrap;gap:28px 40px;align-items:center}
 .kb-ezchip{font-size:12px;font-weight:600;background:#A8214A;color:#FFFFFF;padding:6px 12px;border-radius:999px}
 .kb-ezform{flex:1 1 460px;min-width:0;background:#FFFFFF;color:#1E1B1D;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
@@ -69,7 +124,7 @@ textarea.kb-in{height:auto;padding:12px 14px;resize:vertical;line-height:1.5}
 @media (max-width:900px){.kb-tabs{width:100%}}
 @media (max-width:600px){.kb-actions{flex-direction:column-reverse;align-items:stretch}.kb-btns{margin-left:0}.kb-btn{flex:1 1 auto;padding:0 16px}.kb-inperson{text-align:center}}
 .kb-tab{flex:1;font:inherit;font-size:13px;font-weight:600;border:none;border-radius:999px;padding:9px 12px;background:transparent;color:#6B5A60;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.kb-tab.is-on{background:#FFFFFF;color:#C22B54;box-shadow:0 2px 8px rgba(30,27,29,0.08)}
+.kb-tab.is-on{background:#FFFFFF;color:#C22B54}.kb-tab:focus-visible{outline:2px solid #C22B54;outline-offset:2px}
 .kb-tab i{font-style:normal;width:20px;height:20px;border-radius:999px;background:currentColor;display:inline-flex;align-items:center;justify-content:center}
 .kb-tab i b{color:#FFFFFF;font-size:11px}
 @keyframes kbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -84,6 +139,15 @@ textarea.kb-in{height:auto;padding:12px 14px;resize:vertical;line-height:1.5}
 .kb-logo{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:9px;font-weight:800;letter-spacing:0.18em;color:#FFFFFF;opacity:.9}
 .kb-cp{display:inline-flex;align-items:center;gap:10px;border:1px solid #E3C9D0;border-radius:14px;padding:6px 12px 6px 6px;cursor:pointer;background:#FFFFFF}
 .kb-cp input{width:38px;height:38px;border:none;padding:0;background:none;cursor:pointer;border-radius:10px}
+.kb-cpw{position:relative;display:inline-flex}
+.kb-cpx{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:999px;border:1px solid #E3C9D0;background:#FFFFFF;color:#6B5A60;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.kb-cpx:hover{background:#C22B54;border-color:#C22B54;color:#FFFFFF}
+.kb-cpadd{position:relative;min-width:52px;height:52px;border-radius:14px;border:1.5px dashed #E3C9D0;background:#FFFFFF;color:#C22B54;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;box-sizing:border-box;cursor:pointer;font-size:14px;font-weight:600;transition:border-color .2s ease,background .2s ease}
+.kb-cpadd.is-empty{padding:0 18px 0 14px}
+.kb-cpadd:focus-within{outline:2px solid #C22B54;outline-offset:1px}
+/* The real colour input covers the + so a click opens the picker directly. */
+.kb-cpin{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0;margin:0}
+.kb-cpadd:hover{border-color:#C22B54;background:#FBEFF2}
 .kb-cp strong{display:block;font-size:13px;font-weight:600;line-height:1.2}.kb-cp em{display:block;font-style:normal;font-size:11px;color:#6B5A60;font-family:ui-monospace,monospace}
 .kb-kit{background:#FFFFFF;border:1px solid #EBD5DB;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .kb-kit .ph{display:flex;gap:2px;height:92px;background:#EED7DD}
@@ -93,12 +157,96 @@ textarea.kb-in{height:auto;padding:12px 14px;resize:vertical;line-height:1.5}
 .kb-work img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;transition:transform .4s ease}
 .kb-work>a:hover img{transform:scale(1.03)}
 .kb-work .fr{border-radius:18px;overflow:hidden;position:relative}
+/* Reel stills are 9:16 with the box in the lower half, so crop from lower down. */
+.kb-work img.is-reel{object-position:50% 80%}
+.kv-reelplay{position:absolute;left:12px;bottom:12px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(30,27,29,0.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:0 13px 0 10px;pointer-events:none;transition:background-color .2s ease,border-color .2s ease}
+.kv-reeldur{font-weight:400;opacity:.85}
+.kb-work>a:hover .kv-reelplay,.kb-work>a:focus-visible .kv-reelplay{background:#C22B54;border-color:#C22B54}
+@media (max-width:600px){.kv-reelplay{left:8px;bottom:8px;height:30px;font-size:12px;padding:0 10px 0 8px;gap:5px}}
+@media (min-width:901px){.kb-acol{grid-column:1}.kb-bcol{grid-column:2;grid-row:1 / span 2}.kb-notes{grid-column:1}}
 .kb-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.kb-opt{background:#FFFFFF;border:1px solid #EBD5DB;border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
-.kb-ico{width:46px;height:46px;border-radius:14px;background:#FBEFF2;color:#C22B54;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.kb-opt{background:#FFFFFF;border:1px solid #EBD5DB;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+/* Each option shows the technique being done, so buyers see what they are choosing. */
+.kb-ill{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#FBEFF2;font-family:inherit}
+.kb-optx{display:flex;flex-direction:column;gap:4px;padding:16px 20px 20px;min-width:0}
+.kb-optt{font-weight:700;font-size:16px}
+.kb-optd{font-size:13px;color:#3D3438;line-height:1.5}
+.kb-lead{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:600;background:#F6E6EB;color:#A8214A;padding:3px 9px;border-radius:999px}
+/* Branding illustrations act out their technique once when they scroll into view (.is-play), and again on hover.
+   Without the class (or with reduced motion) they rest in the finished state drawn in the markup. */
+.kb-ill *{transform-box:fill-box}
+.kb-opt.is-play .kb-lhead{animation:kbLHead 2.6s cubic-bezier(.45,0,.25,1) both}
+.kb-opt.is-play .kb-lmask{transform-origin:100% 50%;animation:kbLMask 2.6s cubic-bezier(.45,0,.25,1) both}
+.kb-opt.is-play .kb-beam{animation:kbBeam 2.6s linear both}
+.kb-opt.is-play .kb-spark{animation:kbFlick .18s steps(2) 12}
+.kb-opt.is-play .kb-lled{animation:kbFlick .4s steps(2) 6}
+@keyframes kbLHead{0%{transform:translateX(-96px)}80%,100%{transform:translateX(68px)}}
+@keyframes kbLMask{0%{transform:scaleX(2.6)}80%,100%{transform:scaleX(0)}}
+@keyframes kbBeam{0%,78%{opacity:1}86%,100%{opacity:0}}
+@keyframes kbFlick{50%{opacity:.2}}
+.kb-opt.is-play .kb-uhead{animation:kbUHead 2.4s cubic-bezier(.45,0,.25,1) both}
+.kb-opt.is-play .kb-drops circle{animation:kbDrop .5s ease-in 5 both}
+.kb-opt.is-play .kb-drops circle:nth-child(2n){animation-delay:.25s}
+.kb-opt.is-play .kb-ink{transform-origin:50% 50%;animation:kbPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.kb-opt.is-play .kb-ink1{animation-delay:.5s}.kb-opt.is-play .kb-ink2{animation-delay:1s}.kb-opt.is-play .kb-ink3{animation-delay:1.5s}
+.kb-opt.is-play .kb-line1,.kb-opt.is-play .kb-line2{transform-origin:0 50%;animation:kbGrow .5s ease-out both}
+.kb-opt.is-play .kb-line1{animation-delay:1.9s}.kb-opt.is-play .kb-line2{animation-delay:2.1s}
+@keyframes kbUHead{0%{transform:translateX(-60px)}70%{transform:translateX(30px)}100%{transform:translateX(0)}}
+@keyframes kbDrop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+@keyframes kbPop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes kbGrow{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.kb-opt.is-play .kb-slide{animation:kbSlide 2.2s cubic-bezier(.16,1,.3,1) both}
+.kb-opt.is-play .kb-arrow{animation:kbArrow 2.2s ease both}
+.kb-opt.is-play .kb-boxg{transform-origin:50% 100%;animation:kbSettle 2.2s ease both}
+@keyframes kbSlide{0%{transform:translateX(70px);opacity:0}12%{opacity:1}55%{transform:translateX(-102px)}68%{transform:translateX(-94px)}100%{transform:translateX(-94px)}}
+@keyframes kbArrow{0%{opacity:0;transform:translateX(16px)}15%,45%{opacity:1;transform:translateX(0)}60%,100%{opacity:0;transform:translateX(-24px)}}
+@keyframes kbSettle{0%,52%{transform:none}58%{transform:scale(1.02,.97)}68%,100%{transform:none}}
+.kb-opt.is-play .kb-cardg{animation:kbCard 2.8s cubic-bezier(.16,1,.3,1) both}
+.kb-opt.is-play .kb-write{stroke-dasharray:1;animation:kbWrite 2.8s ease both}
+.kb-opt.is-play .kb-scan{animation:kbScan 2.8s ease-in-out both}
+.kb-opt.is-play .kb-link{animation:kbLink 2.8s linear both}
+.kb-opt.is-play .kb-screenoff{animation:kbOff 2.8s ease both}
+.kb-opt.is-play .kb-play{transform-origin:50% 50%;animation:kbPlay 2.8s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes kbCard{0%{transform:translateY(-40px);opacity:0}25%,100%{transform:none;opacity:1}}
+@keyframes kbWrite{0%,20%{stroke-dashoffset:1}50%,100%{stroke-dashoffset:0}}
+@keyframes kbScan{0%,50%{opacity:0;transform:translateY(0)}54%{opacity:1}72%{opacity:1;transform:translateY(34px)}76%,100%{opacity:0;transform:translateY(34px)}}
+@keyframes kbLink{0%,70%{opacity:0;stroke-dashoffset:24}74%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes kbOff{0%,76%{opacity:1}84%,100%{opacity:0}}
+@keyframes kbPlay{0%,80%{transform:scale(0)}92%,100%{transform:scale(1)}}
+.kb-opt.is-play .kb-press{animation:kbPress 2.6s cubic-bezier(.65,0,.35,1) both}
+.kb-opt.is-play .kb-heat{animation:kbFlick .3s steps(2) 6}
+.kb-opt.is-play .kb-emb{transform-origin:50% 50%;animation:kbEmb 2.6s ease both}
+.kb-opt.is-play .kb-glint{transform-origin:50% 50%;animation:kbGlint 2.6s ease both}
+.kb-opt.is-play .kb-roll{transform-origin:50% 50%;animation:kbRoll 2.6s ease-out both}
+@keyframes kbPress{0%,10%{transform:none}38%,52%{transform:translateY(50px)}78%,100%{transform:none}}
+@keyframes kbEmb{0%,40%{opacity:0;transform:scale(.9)}52%{opacity:1;transform:scale(1.06)}64%,100%{opacity:1;transform:scale(1)}}
+@keyframes kbGlint{0%,66%{opacity:0;transform:scale(0) rotate(0)}76%{opacity:1;transform:scale(1.2) rotate(45deg)}90%,100%{opacity:0;transform:scale(0) rotate(90deg)}}
+@keyframes kbRoll{0%{transform:rotate(-200deg)}50%,100%{transform:rotate(0)}}
+.kb-opt.is-play .kb-tag{transform-origin:50% 50%;animation:kbTag .5s cubic-bezier(.34,1.56,.64,1) both}
+.kb-opt.is-play .kb-bot{transform-origin:50% 100%;animation:kbHop .5s ease both}
+.kb-opt.is-play .kb-bot1,.kb-opt.is-play .kb-bot1 .kb-tag{animation-delay:.3s}
+.kb-opt.is-play .kb-bot2,.kb-opt.is-play .kb-bot2 .kb-tag{animation-delay:.8s}
+.kb-opt.is-play .kb-bot3,.kb-opt.is-play .kb-bot3 .kb-tag{animation-delay:1.3s}
+@keyframes kbTag{0%{transform:scaleX(0);opacity:0}100%{transform:scaleX(1);opacity:1}}
+@keyframes kbHop{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion: reduce){.kb-opt.is-play *{animation:none!important}}
 .kb-kits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .kb-mob{display:none}
-@media (max-width:1100px){.kb-main{grid-template-columns:1fr}.kb-board{position:static}.kb-kits{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-mob{display:block}}
+@media (max-width:1100px){.kb-main.has-board{grid-template-columns:1fr}.kb-board{position:static;order:-1}.kb-boardtog{font:inherit;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#FFFFFF;border:1px solid #EBD5DB;border-radius:22px;padding:14px 18px;min-height:56px;cursor:pointer;color:#1E1B1D}.kb-boardtog strong{display:block;font-size:15px;font-weight:700}.kb-boardtog em{display:block;font-style:normal;font-size:12px;color:#6B5A60}.kb-boardtog svg{flex:0 0 auto;transition:transform .3s ease}.kb-boardtog[aria-expanded="true"] svg{transform:rotate(180deg)}.kb-boardtog:focus-visible{outline:2px solid #C22B54;outline-offset:2px}.kb-boardbody{display:none;margin-top:10px}.kb-boardbody.is-open{display:flex}.kb-kits{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-mob{display:block}}
+@media (max-width:1100px){
+.kb-board{position:fixed!important;top:auto!important;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:60;max-width:560px;margin:0 auto;display:flex;flex-direction:column-reverse;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.kb-board.is-away{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none;visibility:hidden;transition:transform .3s ease,opacity .2s ease,visibility 0s linear .3s}
+.kb-boardtog{box-shadow:0 10px 30px rgba(30,27,29,0.2);border-color:#E3C9D0!important;gap:14px!important}
+.kb-boardtog svg{transform:rotate(180deg)}.kb-boardtog[aria-expanded="true"] svg{transform:none}
+.kb-togtx{flex:1 1 auto;min-width:0}
+.kb-minibox{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;width:46px}
+.kb-minibox i{display:block;border:1px solid rgba(30,27,29,0.12);transition:background .4s ease}
+.kb-minibox i:nth-child(1){width:46px;height:9px;border-radius:4px}.kb-minibox i:nth-child(2){width:40px;height:10px;border-radius:2px}.kb-minibox i:nth-child(3){width:40px;height:13px;border-radius:2px 2px 5px 5px}
+.kb-boardbody.is-open{margin:0 0 8px!important;max-height:min(68vh, 640px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;box-shadow:0 16px 40px rgba(30,27,29,0.22)}
+.kb-main.has-board{padding-bottom:84px}
+}
+@media (min-width:1101px){.kb-minibox{display:none}}
+@media (prefers-reduced-motion: reduce){.kb-board,.kb-minibox i{transition:none!important}}
 @media (max-width:900px){.kb-flow{flex:1 1 100%}.kb-sep{flex:1 1 16px;width:auto}.kb-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
 h2{font-size:24px!important;line-height:1.15!important}
@@ -111,14 +259,39 @@ h2{font-size:24px!important;line-height:1.15!important}
 .kb-two{grid-template-columns:1fr!important}
 [style*="border-radius: 999px"][style*="padding: 14px"]{font-size:14px!important;padding:11px 18px!important}
 }
-@media (prefers-reduced-motion: reduce){.kb-anim{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.kb-anim{animation:none!important}.kb-box .kb-lid,.kb-boardtog svg{transition:none!important}}
+/* site-nav */
+.kv-dnav{display:none;align-items:center;gap:clamp(14px, 1.8vw, 28px);margin:0 auto 0 clamp(8px, 2vw, 28px);font-size:15px;font-weight:500}
+.kv-dnav a{color:#1E1B1D;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}
+.kv-dnav a:hover,.kv-dnav a:focus-visible{color:#C22B54}
+.kv-dnav a[aria-current="page"]{color:#C22B54;border-bottom-color:#C22B54;font-weight:600}
+@media (min-width:1100px){.kv-hdr .kv-dnav{display:flex!important}.kv-hdr .kv-burger{display:none!important}header .kv-mnav{display:none!important}}
+@media (min-width:1100px) and (max-width:1439px){.kv-hdr .kv-tag{display:none!important}}
+/* /site-nav */
+/* site-footer */
+.kv-fh{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#FFFFFF;margin-bottom:4px}
+.kv-flink{transition:color .2s ease}.kv-flink:hover,.kv-flink:focus-visible{color:#F4C6D3!important}
+@media (max-width:900px){.kv-fgrid{grid-template-columns:1fr 1fr!important}.kv-fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:600px){.kv-fgrid{gap:28px 16px!important;padding:36px 20px 24px!important}.kv-fcta>div{padding:32px 20px!important}.kv-fcta h2{font-size:24px!important}.kv-fbar{padding:16px 20px!important}}
+.kv-soc{transition:background-color .2s ease,border-color .2s ease}.kv-soc:hover,.kv-soc:focus-visible{background-color:#C22B54;border-color:#C22B54!important;color:#FFFFFF!important}
+@media (max-width:600px){.kv-mfull{width:100%!important;align-self:stretch!important}}
+/* /site-footer */
 </style>
 </helmet>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #1E1B1D; background: #FBF4F6; min-height: 100vh">
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #EBD5DB; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(30,27,29,0.06); color: #1E1B1D">
-<div class="kv-hdr" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; align-items: center">
+<div class="kv-hdr" style="max-width: none; margin: 0 auto; padding: 14px max(24px, 5vw); display: flex; gap: 16px; align-items: center">
 <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto"><span class="kv-tag" style="font-size: 11px; letter-spacing: 0.22em; color: #6B5A60; font-weight: 500; border-left: 1px solid #EBD5DB; padding-left: 12px">CORPORATE &amp; WEDDING GIFTING</span></a>
+<!-- site-nav -->
+<nav class="kv-dnav" aria-label="Main">
+<a href="Shop.dc.html">Shop</a>
+<a href="Bespoke.dc.html" aria-current="page">Bespoke Gifting</a>
+<a href="ShubhAarambh.dc.html">Shubh Aarambh</a>
+<a href="Partner.dc.html">KataLogKraft</a>
+<a href="Unboxed.dc.html">KivartKlicks</a>
+</nav>
+<!-- /site-nav -->
 <button type="button" class="kv-burger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="font: inherit; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #EBD5DB; background: #FFFFFF; color: #1E1B1D; cursor: pointer; align-items: center; justify-content: center; padding: 0">
 <sc-if value="{{menuShut}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#1E1B1D" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="#C22B54" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
@@ -133,7 +306,7 @@ h2{font-size:24px!important;line-height:1.15!important}
 </nav>
 </header>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 44px 24px 0">
+<section style="max-width: none; margin: 0 auto; padding: 44px max(24px, 5vw) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 22px 40px">
 <div style="flex: 1 1 520px; min-width: 0">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C22B54">MADE FOR YOUR BRAND, FROM SCRATCH</span>
@@ -150,8 +323,16 @@ h2{font-size:24px!important;line-height:1.15!important}
 </div>
 </section>
 
-<section id="brief" style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 0; scroll-margin-top: 80px">
-<div class="kb-main">
+<!-- PROOF: who already trusts Kivart, before we ask for anything -->
+<section aria-label="Clients" style="max-width: none; margin: 0 auto; padding: 28px max(24px, 5vw) 0">
+<div class="kb-proof">
+<p class="kb-proofline"><strong>100+ corporates</strong> · 1M+ units shipped · 10 years</p>
+<ul class="kb-logos"><sc-for list="{{clients}}" as="c" hint-placeholder-count="8"><li><img src="{{c.logo}}" alt="{{c.name}}" loading="lazy"></li></sc-for></ul>
+</div>
+</section>
+
+<section id="brief" style="max-width: none; margin: 0 auto; padding: 32px max(24px, 5vw) 0; scroll-margin-top: 80px">
+<div class="kb-main {{mainCls}}">
 
 <!-- BRIEF -->
 <div class="kb-pad" style="background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
@@ -159,35 +340,35 @@ h2{font-size:24px!important;line-height:1.15!important}
 <div class="kb-bhead">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <span style="align-self: flex-start; background: #C22B54; color: #FFFFFF; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; padding: 6px 12px; border-radius: 999px">BESPOKE BRIEF</span>
-<h2 style="margin: 4px 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; text-transform: uppercase">Tell us the basics. <span style="color: #C22B54">We build the moodboard.</span></h2>
+<h2 style="margin: 4px 0 0; font-size: 28px; line-height: 1.1; font-weight: 800; text-transform: uppercase">Tell us the basics. <span style="color: #C22B54">See it take shape.</span></h2>
 </div>
-<div class="kb-tabs" role="tablist" aria-label="Brief steps">
-<button type="button" role="tab" class="kb-tab {{tabA}}" aria-selected="{{selA}}" onClick="{{toA}}"><i><b>1</b></i>Your gift</button>
-<button type="button" role="tab" class="kb-tab {{tabB}}" aria-selected="{{selB}}" onClick="{{toB}}"><i><b>2</b></i>Your details</button>
+<div class="kb-tabs" role="group" aria-label="Brief steps">
+<button type="button" class="kb-tab {{tabA}}" aria-current="{{curA}}" onClick="{{toA}}"><i><b>1</b></i>Your gift</button>
+<button type="button" class="kb-tab {{tabB}}" aria-current="{{curB}}" onClick="{{toB}}"><i><b>2</b></i>Your details</button>
 </div>
 </div>
 
 <sc-if value="{{isA}}" hint-placeholder-val="{{true}}">
 <div class="kb-anim" style="display: flex; flex-direction: column; gap: 22px">
 <div class="kb-agrid">
-<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div class="kb-acol" style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <div>
 <label for="bprice" class="kb-lbl" style="display: flex; justify-content: space-between; gap: 10px"><span>Budget per gift</span><span style="color: #C22B54; font-weight: 800; font-size: 18px">{{budgetFmt}}</span></label>
 <input id="bprice" type="range" min="500" max="25000" step="500" value="{{budget}}" onChange="{{setBudget}}" style="width: 100%; min-height: 32px; accent-color: #C22B54">
 <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6B5A60"><span>₹500</span><span>₹25,000+</span></div>
 </div>
 <div class="kb-two" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
-<div><label for="bqty" class="kb-lbl">Number of gifts</label><input id="bqty" class="kb-in" type="number" min="25" step="25" value="{{qty}}" onChange="{{setQty}}"></div>
+<div><label for="bqty" class="kb-lbl">Number of gifts</label><input id="bqty" class="kb-in" type="number" min="25" step="25" value="{{qty}}" placeholder="e.g. 250" onChange="{{setQty}}"></div>
 <div><label for="bdate" class="kb-lbl">Needed by</label><input id="bdate" class="kb-in" type="date" min="{{today}}" value="{{date}}" onChange="{{setDate}}"></div>
 </div>
 <div><span class="kb-lbl">Your brand colours <span style="font-weight: 400; color: #6B5A60">Optional</span></span>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<label class="kb-cp"><input type="color" value="{{c1}}" onChange="{{setC1}}" aria-label="Primary brand colour"><span><strong>Primary</strong><em>{{c1Up}}</em></span></label>
-<label class="kb-cp"><input type="color" value="{{c2}}" onChange="{{setC2}}" aria-label="Secondary brand colour"><span><strong>Secondary</strong><em>{{c2Up}}</em></span></label>
-<sc-if value="{{useBrand}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{resetColours}}" style="font: inherit; font-size: 13px; background: none; border: none; padding: 4px 0; color: #C22B54; text-decoration: underline; cursor: pointer">Use suggested colours</button></sc-if>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="2"><span class="kb-cpw"><label class="kb-cp"><input type="color" value="{{c.hex}}" onChange="{{c.set}}" aria-label="{{c.name}} brand colour"><span><strong>{{c.name}}</strong><em>{{c.up}}</em></span></label><sc-if value="{{c.canRemove}}" hint-placeholder-val="{{false}}"><button type="button" class="kb-cpx" onClick="{{c.remove}}" aria-label="Remove {{c.name}}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></sc-if></span></sc-for>
+<sc-if value="{{canAddCol}}" hint-placeholder-val="{{true}}"><label class="kb-cpadd {{addCls}}" title="Add a brand colour"><input type="color" class="kb-cpin" onClick="{{addOpen}}" onChange="{{addPick}}" aria-label="Add {{nextName}} brand colour"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><sc-if value="{{noCols}}" hint-placeholder-val="{{true}}"><span>Add colour</span></sc-if></label></sc-if>
+
 </div></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<div class="kb-bcol" style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
 <div><span class="kb-lbl">Who is it for? <span style="font-weight: 400; color: #6B5A60">Pick any</span></span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{auds}}" as="a" hint-placeholder-count="5"><button type="button" class="kb-chip {{a.cls}}" aria-pressed="{{a.pressed}}" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div></div>
 <div><span class="kb-lbl">Occasion <span style="font-weight: 400; color: #6B5A60">Pick any</span></span>
@@ -195,8 +376,8 @@ h2{font-size:24px!important;line-height:1.15!important}
 <div><span class="kb-lbl">Branding <span style="font-weight: 400; color: #6B5A60">Optional</span></span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{brands}}" as="b" hint-placeholder-count="6"><button type="button" class="kb-chip {{b.cls}}" aria-pressed="{{b.pressed}}" onClick="{{b.pick}}">{{b.label}}</button></sc-for></div></div>
 </div>
+<div class="kb-notes"><label for="bnotes" class="kb-lbl">Theme, timeline or anything else <span style="font-weight: 400; color: #6B5A60">Optional</span></label><textarea id="bnotes" class="kb-in" rows="3" value="{{notes}}" onChange="{{setNotes}}" placeholder="e.g. Launching our new tyre range on 12 Jan; dealers in 40 cities; something they will use every day"></textarea></div>
 </div>
-<div><label for="bnotes" class="kb-lbl">Brand colours, theme or anything else</label><textarea id="bnotes" class="kb-in" rows="3" value="{{notes}}" onChange="{{setNotes}}" placeholder="e.g. Launching our new tyre range on 12 Jan; dealers in 40 cities; navy and yellow"></textarea></div>
 <div class="kb-actions">
 <div class="kb-btns"><button type="button" class="kb-btn kb-primary" onClick="{{toB}}">Next: your details →</button></div>
 </div>
@@ -206,17 +387,34 @@ h2{font-size:24px!important;line-height:1.15!important}
 <sc-if value="{{isB}}" hint-placeholder-val="{{false}}">
 <div class="kb-anim" style="display: flex; flex-direction: column; gap: 14px">
 <div class="kb-three">
-<div><label for="bname" class="kb-lbl">Full name</label><input id="bname" class="kb-in" type="text" value="{{f.name}}" onChange="{{on.name}}" autocomplete="name"></div>
+<div><label for="bname" class="kb-lbl">Full name</label><input id="bname" class="kb-in" type="text" value="{{f.name}}" onChange="{{on.name}}" autocomplete="name" aria-invalid="{{inv.name}}"></div>
 <div><label for="bco" class="kb-lbl">Company</label><input id="bco" class="kb-in" type="text" value="{{f.company}}" onChange="{{on.company}}" autocomplete="organization"></div>
-<div><label for="bemail" class="kb-lbl">Work email</label><input id="bemail" class="kb-in" type="email" value="{{f.email}}" onChange="{{on.email}}" placeholder="you@company.com" autocomplete="email"></div>
-<div><label for="bphone" class="kb-lbl">Phone</label><input id="bphone" class="kb-in" type="tel" value="{{f.phone}}" onChange="{{on.phone}}" placeholder="+91" autocomplete="tel"></div>
+<div><label for="bemail" class="kb-lbl">Work email<sc-if value="{{emailOpt}}" hint-placeholder-val="{{false}}"> <span style="font-weight: 400; color: #6B5A60">Optional</span></sc-if></label><input id="bemail" class="kb-in" type="email" value="{{f.email}}" onChange="{{on.email}}" placeholder="you@company.com" autocomplete="email" aria-invalid="{{inv.email}}"></div>
+<div><label for="bphone" class="kb-lbl">Phone</label><input id="bphone" class="kb-in" type="tel" value="{{f.phone}}" onChange="{{on.phone}}" placeholder="+91" autocomplete="tel" aria-invalid="{{inv.phone}}"></div>
+<label class="kb-hp" aria-hidden="true">Website<input type="text" tabindex="-1" autocomplete="off" value="{{f.website}}" onChange="{{on.website}}"></label>
 <div><label for="bcity" class="kb-lbl">Delivery city</label><input id="bcity" class="kb-in" type="text" value="{{f.city}}" onChange="{{on.city}}"></div>
-<div><label for="bcall" class="kb-lbl">Best time to call</label><select id="bcall" class="kb-in" value="{{f.call}}" onChange="{{on.call}}"><option value="Any time">Any time</option><option value="Morning (10–1)">Morning (10–1)</option><option value="Afternoon (1–4)">Afternoon (1–4)</option><option value="Evening (4–7)">Evening (4–7)</option></select></div>
+<sc-if value="{{showCall}}" hint-placeholder-val="{{true}}"><div><label for="bcall" class="kb-lbl">Best time to call</label><select id="bcall" class="kb-in" value="{{f.call}}" onChange="{{on.call}}"><option value="Any time">Any time</option><option value="Morning (10–1)">Morning (10–1)</option><option value="Afternoon (1–4)">Afternoon (1–4)</option><option value="Evening (4–7)">Evening (4–7)</option></select></div></sc-if>
 </div>
-<div style="background: #FBF4F6; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #3D3438; line-height: 1.55"><strong>Your brief:</strong> {{briefLine}} <button type="button" onClick="{{toA}}" style="font: inherit; font-size: 13px; background: none; border: none; padding: 0; color: #C22B54; text-decoration: underline; cursor: pointer">Edit</button></div>
-<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E">Add your name, a work email and a 10-digit phone number so we can send your moodboard.</span></sc-if>
+<sc-if value="{{meNote}}" hint-placeholder-val="{{false}}"><span class="kv-me"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>We remembered your details on this device. <button type="button" class="kv-meclear" onClick="{{forgetMe}}">Not you? Clear them</button></span></sc-if>
+<div class="kb-see">
+<span class="kb-lbl">How would you like to see your ideas? <span style="font-weight: 400; color: #6B5A60">Pick one or both</span></span>
+<div class="kb-seeg">
+<button type="button" class="kb-way {{moodCls}}" aria-pressed="{{moodOn}}" onClick="{{togMood}}"><span class="kb-wico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg></span><span class="kb-wtx"><strong>Moodboard by email</strong><em>In your inbox within 48 hours</em></span><span class="kb-wtick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></button>
+<button type="button" class="kb-way {{visitCls}}" aria-pressed="{{visitOn}}" onClick="{{togVisit}}"><span class="kb-wico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="kb-wtx"><strong>Visit us in person</strong><em>Experience Zone, Rohini · Mon–Sat, 10 AM–7 PM</em></span><span class="kb-wtick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span></button>
+</div>
+<sc-if value="{{visitOn}}" hint-placeholder-val="{{false}}"><div class="kb-visit kb-anim">
+<div class="kb-vgrid">
+<div><label for="bvdate" class="kb-lbl">Visit date</label><input id="bvdate" class="kb-in" type="date" data-closed="sun" min="{{today}}" value="{{vdate}}" onChange="{{setVdate}}" aria-invalid="{{inv.vdate}}"></div>
+<div><span class="kb-lbl">Time slot</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{slots}}" as="t" hint-placeholder-count="4"><button type="button" class="kb-chip {{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+</div>
+<span class="kb-vnote">Plot 10, Sector 23, Block C1, Rohini, Delhi. We'll have a shortlist ready when you arrive.</span>
+</div></sc-if>
+</div>
+<div style="background: #FBF4F6; border-radius: 14px; padding: 12px 14px; font-size: 13px; color: #3D3438; line-height: 1.55"><sc-if value="{{briefSet}}" hint-placeholder-val="{{true}}"><strong>Your brief:</strong> {{briefLine}} </sc-if><sc-if value="{{briefEmpty}}" hint-placeholder-val="{{false}}"><strong>No gift details yet.</strong> They're optional, but they help us prepare. </sc-if><button type="button" onClick="{{toA}}" style="font: inherit; font-size: 13px; background: none; border: none; padding: 0; color: #C22B54; text-decoration: underline; cursor: pointer">{{editLabel}}</button></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #B3261E">{{errMsg}}</span></sc-if>
+<sc-if value="{{sendFail}}" hint-placeholder-val="{{false}}"><div class="kb-fail" role="alert"><strong>We couldn't send your brief just now.</strong><span>Nothing is lost: your details are still here, so you can try again. Or reach us directly on <a href="https://wa.me/919209700003" target="_blank" rel="noopener">WhatsApp</a> or <a href="tel:+919209700003">+91 92097 00003</a>.</span></div></sc-if>
 <div class="kb-actions">
-<div class="kb-btns"><button type="button" class="kb-btn kb-ghost" onClick="{{toA}}">← Back</button><button type="button" class="kb-btn kb-primary" onClick="{{submit}}">Send brief · moodboard in 48 hrs</button></div>
+<div class="kb-btns"><button type="button" class="kb-btn kb-ghost" onClick="{{toA}}">← Back</button><button type="button" class="kb-btn kb-primary" onClick="{{submit}}" disabled="{{sending}}" aria-busy="{{busy}}">{{submitLabel}}</button></div>
 </div>
 </div>
 </sc-if>
@@ -225,89 +423,148 @@ h2{font-size:24px!important;line-height:1.15!important}
 <sc-if value="{{done}}" hint-placeholder-val="{{false}}">
 <div class="kb-anim" style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0">
 <span style="width: 56px; height: 56px; border-radius: 999px; background: #E6F2EA; color: #1E5E36; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#1E5E36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></span>
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #1E5E36">BRIEF RECEIVED · {{ref}}</span>
-<span style="font-size: 26px; font-weight: 800; text-transform: uppercase; line-height: 1.1">Thank you, {{firstName}}. Your moodboard is on its way.</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #1E5E36">{{doneTag}} · {{ref}}</span>
+<span style="font-size: 26px; font-weight: 800; text-transform: uppercase; line-height: 1.1">{{doneTitle}}</span>
 <span style="font-size: 15px; line-height: 1.6; color: #3D3438">{{doneLine}}</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
-<a href="#visit" onClick="{{toVisit}}" style="background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 999px">Book an Experience Zone visit</a>
+<sc-if value="{{offerVisit}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{addVisit}}" style="font: inherit; font-weight: 700; padding: 14px 22px; border-radius: 999px; border: none; background: #C22B54; color: #FFFFFF; cursor: pointer">Add an Experience Zone visit</button></sc-if>
 <button type="button" onClick="{{restart}}" style="font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FFFFFF; color: #C22B54; cursor: pointer">Start another brief</button>
 </div>
 </div>
 </sc-if>
 </div>
 
+<!-- LIVE MOODBOARD: redraws as the brief changes. Collapsible above the brief on smaller screens. -->
+<sc-if value="{{notDone}}" hint-placeholder-val="{{true}}">
+<aside class="kb-board {{boardAwayCls}}" aria-label="Moodboard preview">
+<button type="button" class="kb-boardtog" aria-expanded="{{boardOpen}}" aria-controls="kbboard" onClick="{{toggleBoard}}"><span class="kb-minibox" aria-hidden="true"><i style="background: {{boxLid}}"></i><i style="background: {{boxSleeve}}"></i><i style="background: {{boxBase}}"></i></span><span class="kb-togtx"><strong>Preview your moodboard</strong><em>{{paletteLabel}} · a reference to play with</em></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="#C22B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
+<div id="kbboard" class="kb-boardbody {{boardCls}}">
+<div class="kb-bdh"><h3>Your moodboard</h3><span>A reference to play with, not the final design</span></div>
+<div class="kb-look">
+<div class="kb-box {{boxCls}}" aria-hidden="true"><span class="kb-base" style="background: {{boxBase}}"><span class="kb-rib" style="background: {{boxRib}}"></span></span><span class="kb-sleeve" style="background: {{boxSleeve}}"></span><span class="kb-lid" style="background: {{boxLid}}"><span class="kb-logo" style="color: {{logoInk}}">YOUR LOGO</span></span></div>
+<div style="min-width: 0"><strong>{{packName}}</strong><em>{{packNote}}</em><sc-if value="{{hasRefs}}" hint-placeholder-val="{{false}}"><div class="kb-refs"><span>More colours</span><ul><sc-for list="{{refs}}" as="r" hint-placeholder-count="2"><li title="{{r.title}}"><i style="background: {{r.hex}}"></i><em>{{r.up}}</em></li></sc-for></ul></div></sc-if><sc-if value="{{hasBrandChips}}" hint-placeholder-val="{{false}}"><div class="kb-bchips"><sc-for list="{{brandChips}}" as="bc" hint-placeholder-count="2"><span>{{bc}}</span></sc-for></div></sc-if></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="kb-swrow" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{palette}}" as="p" hint-placeholder-count="4"><div class="kb-sw"><span style="background: {{p.hex}}"></span><em>{{p.name}}</em></div></sc-for></div>
+<span class="kb-palhd"><strong>{{paletteLabel}}.</strong> {{paletteHint}}</span>
+</div>
+
+</div>
+</aside>
+</sc-if>
+
 </div>
 </section>
 
-<!-- EXPERIENCE ZONE -->
-<section id="visit" style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 0; scroll-margin-top: 80px">
-<div class="kb-ez">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; background: #FFFFFF; color: #C22B54; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; padding: 6px 12px; border-radius: 999px">KIVART EXPERIENCE ZONE</span>
-<h2 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Prefer to build it in person?</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; font-weight: 300; max-width: 520px">Walk the full product wall, try branding on the spot and build your kit with our team. Leave with samples and a costed proposal.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="kb-ezchip">Live product wall</span><span class="kb-ezchip">Branding studio</span><span class="kb-ezchip">Build your box</span>
-</div>
-<span style="font-size: 13px; font-weight: 300; color: #F9DCE4">Rohini, Delhi · Mon–Sat, 10 AM–7 PM</span>
-</div>
-<div class="kb-ezform">
-<sc-if value="{{bkOpen}}" hint-placeholder-val="{{true}}">
-<span style="font-weight: 800; font-size: 17px; text-transform: uppercase; color: #C22B54">Book a walkthrough</span>
-<div class="kb-ezgrid">
-<div><label for="vzname" class="kb-lbl">Name and company</label><input id="vzname" class="kb-in" type="text" value="{{bk.name}}" onChange="{{onBk.name}}" placeholder="Priya Mehta, JK Tyre"></div>
-<div><label for="vzphone" class="kb-lbl">Phone or WhatsApp</label><input id="vzphone" class="kb-in" type="tel" value="{{bk.phone}}" onChange="{{onBk.phone}}" placeholder="+91"></div>
-<div><label for="vzdate" class="kb-lbl">Date</label><input id="vzdate" class="kb-in" type="date" min="{{today}}" value="{{bk.date}}" onChange="{{onBk.date}}"></div>
-<div><span class="kb-lbl">Time slot</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{slots}}" as="t" hint-placeholder-count="4"><button type="button" class="kb-chip {{t.cls}}" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="padding: 6px 12px; min-height: 36px; font-size: 12px">{{t.label}}</button></sc-for></div></div>
-</div>
-<sc-if value="{{bkErr}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E">Add your name, a 10-digit phone number and a date so we can confirm.</span></sc-if>
-<button type="button" class="kb-btn kb-primary" onClick="{{submitBk}}" style="width: 100%">Request a slot</button>
-</sc-if>
-<sc-if value="{{bkDone}}" hint-placeholder-val="{{false}}">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #1E5E36">REQUEST RECEIVED</span>
-<span style="font-weight: 800; font-size: 20px; text-transform: uppercase; line-height: 1.15">See you at the Experience Zone</span>
-<span style="font-size: 14px; line-height: 1.6; color: #3D3438">{{bkSummary}}. Our team will call or WhatsApp you within 2 working hours to confirm.</span>
-<button type="button" class="kb-btn kb-ghost" onClick="{{bkReset}}" style="align-self: flex-start">Book another slot</button>
-</sc-if>
-</div>
-</div>
-</section>
-
-<!-- RECENT WORK -->
-<section style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 0">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px">
-<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C22B54">PROOF, NOT PROMISES</span><h2 style="margin: 6px 0 0; font-size: 36px; font-weight: 800; text-transform: uppercase; line-height: 1.05">Recent bespoke work</h2></div>
-<a href="Unboxed.dc.html" style="font-weight: 600; color: #C22B54">See all on KivartKlicks →</a>
-</div>
-<div class="kb-work">
-<sc-for list="{{work}}" as="w" hint-placeholder-count="6">
-<a href="Unboxed.dc.html" aria-label="{{w.title}} on KivartKlicks">
-<div class="fr"><img src="{{w.img}}" alt="" loading="lazy"><sc-if value="{{w.isVideo}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 999px; background: rgba(255,255,255,0.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; padding-left: 2px; box-sizing: border-box"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M1 1 L9 6 L1 11 Z" fill="#C22B54"></path></svg></span></sc-if></div>
-<span style="font-weight: 700; font-size: 15px; line-height: 1.3">{{w.title}}</span>
-<span style="font-size: 12px; color: #6B5A60">{{w.tag}}</span>
-</a>
-</sc-for>
+<!-- EXPERIENCE ZONE: booking lives inside the brief now -->
+<section id="visit" style="max-width: none; margin: 0 auto; padding: 24px max(24px, 5vw) 0; scroll-margin-top: 80px">
+<div class="kb-ezs">
+<span class="kb-ezico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 18px; font-weight: 800; text-transform: uppercase">Prefer to build it in person?</strong><span style="font-size: 14px; line-height: 1.55; color: #3D3438">Walk our product wall in Rohini, try branding on the spot and leave with samples and a costed proposal. Mon–Sat, 10 AM–7 PM.</span></div>
+<button type="button" class="kb-btn kb-primary" onClick="{{goVisit}}">Book a visit →</button>
 </div>
 </section>
 
 <!-- BRANDING OPTIONS -->
-<section style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 0">
+<section style="max-width: none; margin: 0 auto; padding: 64px max(24px, 5vw) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px">
 <div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C22B54">MAKE IT YOURS</span><h2 style="margin: 6px 0 0; font-size: 36px; font-weight: 800; text-transform: uppercase; line-height: 1.05">Branding options</h2></div>
 <span style="font-size: 14px; color: #6B5A60">Indicative lead times, confirmed in your proposal.</span>
 </div>
 <div class="kb-opts">
-<sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
-<div class="kb-opt">
-<span class="kb-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.icon}}"></path></svg></span>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-weight: 700; font-size: 16px">{{o.title}}</span><span style="font-size: 13px; color: #3D3438; line-height: 1.5">{{o.desc}}</span><span style="align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 600; background: #F6E6EB; color: #A8214A; padding: 3px 9px; border-radius: 999px">{{o.lead}}</span></div>
+<div class="kb-opt kb-o-laser">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="A laser head engraving a logo into a dark powerbank">
+<rect x="36" y="18" width="248" height="8" rx="4" fill="#EBD5DB"></rect>
+<rect x="60" y="96" width="200" height="66" rx="16" fill="#2A2528"></rect>
+<rect x="72" y="102" width="176" height="4" rx="2" fill="#3D3438"></rect>
+<text x="160" y="138" text-anchor="middle" font-size="17" font-weight="800" letter-spacing="3" fill="#C9BCC1">YOUR LOGO</text>
+<rect class="kb-lmask" x="181" y="118" width="68" height="26" fill="#2A2528" fill-opacity="0.82"></rect>
+<g class="kb-lhead">
+<rect x="150" y="12" width="56" height="38" rx="8" fill="#1E1B1D"></rect>
+<rect class="kb-lled" x="158" y="20" width="10" height="4" rx="2" fill="#C22B54"></rect>
+<path d="M168 50h20l-5 12h-10z" fill="#3D3438"></path>
+<g class="kb-beam"><line x1="178" y1="62" x2="178" y2="130" stroke="#C22B54" stroke-width="10" stroke-opacity="0.22" stroke-linecap="round"></line><line x1="178" y1="62" x2="178" y2="130" stroke="#E2456E" stroke-width="2.5" stroke-linecap="round"></line>
+<circle cx="178" cy="131" r="10" fill="#C22B54" fill-opacity="0.3"></circle><circle cx="178" cy="131" r="4" fill="#F5C518"></circle>
+<path class="kb-spark" d="M186 124l8-6M188 133l9 1M170 124l-7-6M184 140l5 7" stroke="#F5C518" stroke-width="2" stroke-linecap="round"></path></g>
+</g>
+</svg>
+<div class="kb-optx"><span class="kb-optt">Laser engraving</span><span class="kb-optd">Crisp, permanent logos on metal, wood and powerbanks.</span><span class="kb-lead">+2 days</span></div>
 </div>
-</sc-for>
+<div class="kb-opt kb-o-uv">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="A print head spraying full-colour ink onto a diary cover">
+<rect x="36" y="22" width="248" height="8" rx="4" fill="#EBD5DB"></rect>
+<rect x="78" y="98" width="164" height="68" rx="8" fill="#FFFFFF" stroke="#E3C9D0" stroke-width="2"></rect>
+<rect x="78" y="98" width="16" height="68" rx="4" fill="#5E1029"></rect>
+<circle class="kb-ink kb-ink1" cx="152" cy="126" r="13" fill="#18A7D9" fill-opacity="0.85"></circle><circle class="kb-ink kb-ink2" cx="168" cy="126" r="13" fill="#D6247A" fill-opacity="0.85"></circle><circle class="kb-ink kb-ink3" cx="160" cy="139" r="13" fill="#F5C518" fill-opacity="0.85"></circle>
+<rect class="kb-line1" x="196" y="120" width="34" height="5" rx="2.5" fill="#E3C9D0"></rect><rect class="kb-line2" x="196" y="131" width="24" height="5" rx="2.5" fill="#E3C9D0"></rect>
+<g class="kb-uhead">
+<rect x="116" y="14" width="88" height="40" rx="8" fill="#FFFFFF" stroke="#E3C9D0" stroke-width="2"></rect>
+<rect x="128" y="24" width="14" height="18" rx="3" fill="#18A7D9"></rect><rect x="146" y="24" width="14" height="18" rx="3" fill="#D6247A"></rect><rect x="164" y="24" width="14" height="18" rx="3" fill="#F5C518"></rect><rect x="182" y="24" width="14" height="18" rx="3" fill="#1E1B1D"></rect>
+<g class="kb-drops"><circle cx="138" cy="66" r="3" fill="#18A7D9"></circle><circle cx="153" cy="74" r="3" fill="#D6247A"></circle><circle cx="168" cy="64" r="3" fill="#F5C518"></circle><circle cx="183" cy="72" r="3" fill="#1E1B1D"></circle><circle cx="146" cy="84" r="2.5" fill="#F5C518"></circle><circle cx="176" cy="86" r="2.5" fill="#18A7D9"></circle></g>
+</g>
+</svg>
+<div class="kb-optx"><span class="kb-optt">UV &amp; pad printing</span><span class="kb-optd">Full-colour logos on tech, drinkware and diaries.</span><span class="kb-lead">+2 days</span></div>
+</div>
+<div class="kb-opt kb-o-sleeve">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="A printed sleeve sliding over a rigid gift box">
+<ellipse cx="136" cy="166" rx="104" ry="6" fill="#EBD5DB"></ellipse>
+<g class="kb-boxg"><rect x="40" y="66" width="192" height="96" rx="8" fill="#C22B54"></rect>
+<rect x="40" y="66" width="192" height="16" rx="6" fill="#A8214A"></rect></g>
+<g class="kb-slide">
+<rect x="204" y="58" width="72" height="112" rx="4" fill="#F5C518"></rect>
+<path d="M216 76l8 8-8 8-8-8zM240 76l8 8-8 8-8-8zM264 76l8 8-8 8-8-8zM216 140l8 8-8 8-8-8zM240 140l8 8-8 8-8-8zM264 140l8 8-8 8-8-8z" fill="#5E1029" fill-opacity="0.85"></path>
+<text x="240" y="120" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1.5" fill="#5E1029">YOUR</text><text x="240" y="132" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1.5" fill="#5E1029">ARTWORK</text>
+</g>
+<path class="kb-arrow" d="M282 44h-40m0 0l8-8m-8 8l8 8" stroke="#1E1B1D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div class="kb-optx"><span class="kb-optt">Custom sleeves &amp; boxes</span><span class="kb-optd">Your colours and artwork on kraft or rigid boxes.</span><span class="kb-lead">+5 to 7 days</span></div>
+</div>
+<div class="kb-opt kb-o-card">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="A message card with a QR code that opens a video on a phone">
+<rect x="34" y="52" width="150" height="112" rx="10" fill="#F6E6EB" stroke="#E3C9D0" stroke-width="2"></rect>
+<path d="M46 150c10-8 18 4 28-4s18 6 28-2 18 4 28-4 18 4 28-2" stroke="#F5C518" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<g class="kb-cardg"><g transform="rotate(-6 130 80)"><rect x="70" y="28" width="132" height="92" rx="6" fill="#FFFFFF" stroke="#E3C9D0" stroke-width="2"></rect>
+<path class="kb-write" d="M84 50c6-4 10 3 16 0s9-4 14 0 9 2 14-1M84 64c7-3 12 2 18-1s10 2 16 0M84 78c5-3 9 2 14 0" stroke="#5E1029" stroke-width="2" fill="none" stroke-linecap="round" pathLength="1"></path>
+<rect x="150" y="44" width="38" height="38" rx="3" fill="#1E1B1D"></rect>
+<path d="M154 48h10v10h-10zM174 48h10v10h-10zM154 68h10v10h-10zM168 62h4v4h-4zM176 68h4v4h-4zM170 74h4v4h-4zM180 76h4v4h-4z" fill="#FFFFFF"></path>
+<rect class="kb-scan" x="148" y="44" width="42" height="3" rx="1.5" fill="#C22B54"></rect></g></g>
+<path class="kb-link" d="M200 74c16-4 24 2 34 10" stroke="#C22B54" stroke-width="2" stroke-dasharray="4 4" fill="none" stroke-linecap="round"></path>
+<rect x="236" y="62" width="50" height="94" rx="10" fill="#1E1B1D"></rect>
+<rect x="241" y="70" width="40" height="76" rx="5" fill="#C22B54"></rect>
+<rect class="kb-screenoff" x="241" y="70" width="40" height="76" rx="5" fill="#2A2528"></rect>
+<path class="kb-play" d="M256 98v20l16-10z" fill="#FFFFFF"></path>
+</svg>
+<div class="kb-optx"><span class="kb-optt">Message cards</span><span class="kb-optd">A personal note, or a QR code to a video or landing page.</span><span class="kb-lead">+1 day</span></div>
+</div>
+<div class="kb-opt kb-o-foil">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="A heated brass die pressing a gold foil logo into a leatherette diary">
+<path d="M52 72l88 22" stroke="#E2B04A" stroke-width="6" stroke-linecap="round"></path>
+<g class="kb-roll"><circle cx="52" cy="54" r="18" fill="#E2B04A"></circle><circle cx="52" cy="54" r="6" fill="#FBEFF2"></circle><rect x="50" y="38" width="4" height="8" rx="2" fill="#B8862F"></rect></g>
+<rect x="76" y="92" width="176" height="74" rx="8" fill="#5E1029"></rect>
+<rect x="232" y="92" width="14" height="74" fill="#46091E"></rect>
+<circle cx="154" cy="129" r="20" fill="#46091E"></circle>
+<g class="kb-emb"><circle cx="154" cy="128" r="18" fill="none" stroke="#E2B04A" stroke-width="3"></circle>
+<path d="M154 116l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#E2B04A"></path></g>
+<path class="kb-glint" d="M184 104l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFF3C4"></path>
+<g class="kb-press"><rect x="146" y="8" width="16" height="18" rx="3" fill="#6B5A60"></rect><rect x="128" y="24" width="52" height="26" rx="5" fill="#B8862F"></rect><rect x="134" y="50" width="40" height="6" rx="2" fill="#8E6420"></rect>
+<path class="kb-heat" d="M140 64c3-4-3-6 0-10M154 66c3-4-3-6 0-10M168 64c3-4-3-6 0-10" stroke="#C22B54" stroke-width="2" fill="none" stroke-linecap="round"></path></g>
+</svg>
+<div class="kb-optx"><span class="kb-optt">Foil &amp; deboss</span><span class="kb-optd">Premium finishes on leatherette, diaries and lids.</span><span class="kb-lead">+4 days</span></div>
+</div>
+<div class="kb-opt kb-o-name">
+<svg class="kb-ill" viewBox="0 0 320 180" role="img" aria-label="Three matching bottles, each printed with a different person's name">
+<rect x="40" y="162" width="240" height="4" rx="2" fill="#E3C9D0"></rect>
+<g class="kb-bot kb-bot1"><rect x="72" y="36" width="28" height="16" rx="4" fill="#3D3438"></rect><rect x="58" y="50" width="56" height="112" rx="14" fill="#C22B54"></rect><g class="kb-tag"><rect x="62" y="98" width="48" height="20" rx="10" fill="#FFFFFF"></rect><text x="86" y="112" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" fill="#C22B54">AARAV</text></g></g>
+<g class="kb-bot kb-bot2"><rect x="146" y="36" width="28" height="16" rx="4" fill="#3D3438"></rect><rect x="132" y="50" width="56" height="112" rx="14" fill="#C22B54"></rect><g class="kb-tag"><rect x="136" y="98" width="48" height="20" rx="10" fill="#FFFFFF"></rect><text x="160" y="112" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" fill="#C22B54">MEERA</text></g></g>
+<g class="kb-bot kb-bot3"><rect x="220" y="36" width="28" height="16" rx="4" fill="#3D3438"></rect><rect x="206" y="50" width="56" height="112" rx="14" fill="#C22B54"></rect><g class="kb-tag"><rect x="210" y="98" width="48" height="20" rx="10" fill="#FFFFFF"></rect><text x="234" y="112" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="1" fill="#C22B54">KABIR</text></g></g>
+</svg>
+<div class="kb-optx"><span class="kb-optt">Name personalisation</span><span class="kb-optd">Individual names for every employee or guest.</span><span class="kb-lead">+3 days</span></div>
+</div>
 </div>
 </section>
 
 <!-- READY-MADE KITS -->
-<section style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 72px">
+<section style="max-width: none; margin: 0 auto; padding: 64px max(24px, 5vw) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px">
 <div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C22B54">SHORT ON TIME?</span><h2 style="margin: 6px 0 0; font-size: 36px; font-weight: 800; text-transform: uppercase; line-height: 1.05">Start from a ready-made kit</h2></div>
 <span style="font-size: 14px; color: #6B5A60; max-width: 420px">Pick one as your starting point. We swap items, add your branding and repack it in your colours.</span>
@@ -319,26 +576,44 @@ h2{font-size:24px!important;line-height:1.15!important}
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1">
 <span style="font-weight: 800; font-size: 16px; text-transform: uppercase">{{b.name}}</span>
 <sc-for list="{{b.feats}}" as="f" hint-placeholder-count="3"><span style="font-size: 12px; color: #3D3438; font-weight: 300">· {{f}}</span></sc-for>
-<div style="margin-top: auto; padding-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-size: 18px; font-weight: 800; color: #C22B54">₹{{b.dealFmt}}</span><span style="font-size: 12px; color: #6B5A60; text-decoration: line-through">MRP ₹{{b.mrpFmt}}</span></div>
-<button type="button" onClick="{{b.use}}" style="font: inherit; margin-top: 8px; width: 100%; min-height: 42px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FFFFFF; color: #C22B54; font-weight: 600; font-size: 13px; cursor: pointer">Use as my starting point</button>
+<div style="margin-top: auto; padding-top: 8px"><span class="kb-por">Price on request</span></div>
+<button type="button" onClick="{{b.use}}" style="font: inherit; margin-top: 8px; width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FFFFFF; color: #C22B54; font-weight: 600; font-size: 13px; line-height: 1.2; cursor: pointer">Use this kit</button>
 </div>
 </div>
 </sc-for>
 </div>
 </section>
 
-<footer class="kv-foot" style="background: #1E1B1D; color: #CFC3C7; font-size: 14px; overflow: hidden; margin-top: 0">
+<!-- RECENT WORK -->
+<section style="max-width: none; margin: 0 auto; padding: 64px max(24px, 5vw) 72px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px">
+<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #C22B54">PROOF, NOT PROMISES</span><h2 style="margin: 6px 0 0; font-size: 36px; font-weight: 800; text-transform: uppercase; line-height: 1.05">Recent bespoke work</h2></div>
+<a href="Unboxed.dc.html" style="font-weight: 600; color: #C22B54">See all on KivartKlicks →</a>
+</div>
+<div class="kb-work">
+<sc-for list="{{work}}" as="w" hint-placeholder-count="6">
+<a href="Unboxed.dc.html" aria-label="{{w.title}} on KivartKlicks">
+<div class="fr"><img src="{{w.img}}" class="{{w.imgCls}}" alt="" loading="lazy"><sc-if value="{{w.isVideo}}" hint-placeholder-val="{{false}}"><span class="kv-reelplay" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg><span>Watch</span><span class="kv-reeldur">· {{w.dur}}</span></span></sc-if></div>
+<span style="font-weight: 700; font-size: 15px; line-height: 1.3">{{w.title}}</span>
+<span style="font-size: 12px; color: #6B5A60">{{w.tag}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- site-footer -->
+<footer class="kv-foot" style="background: #1E1B1D; color: #CFC3C7; font-size: 14px; overflow: hidden">
 <div class="kv-fcta" style="background: #C22B54; color: #FFFFFF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 520px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #F4C6D3">READY WHEN YOU ARE</span>
+<div style="max-width: none; margin: 0 auto; padding: 44px max(24px, 5vw); display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #FBEFF2">READY WHEN YOU ARE</span>
 <h2 style="margin: 8px 0 0; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.05; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Let’s plan your next gifting moment.</h2></div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="kv-mfull" href="#brief" onClick="{{toBrief}}" style="background: #FFFFFF; color: #C22B54; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Start your brief</a>
-<a class="kv-mfull" href="#visit" onClick="{{toVisit}}" style="background: transparent; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Book an Experience Zone visit</a>
+<a class="kv-mfull" href="Bespoke.dc.html" style="background: #FFFFFF; color: #C22B54; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Get a quote in 24 hrs</a>
+<a class="kv-mfull" href="Main.dc.html#experience" style="background: transparent; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Book an Experience Zone visit</a>
 </div>
 </div>
 </div>
-<div class="kv-fgrid" style="max-width: 1280px; margin: 0 auto; padding: 52px 24px 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; box-sizing: border-box">
+<div class="kv-fgrid" style="max-width: none; margin: 0 auto; padding: 52px max(24px, 5vw) 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto; align-self: flex-start"><span style="line-height: 1.6; max-width: 300px">Made in India, for the world. Crafted gifts, homegrown tech and the brands you love, all from one partner.</span>
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px"><span style="color: #FFFFFF; font-weight: 600; font-size: 13px">Follow us · @kivartlabs</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -349,11 +624,12 @@ h2{font-size:24px!important;line-height:1.15!important}
 </div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">SHOP</span>
-<a class="kv-flink" href="Shop.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Tech &amp; Electronics</a>
-<a class="kv-flink" href="Shop.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Drinkware</a>
-<a class="kv-flink" href="Shop.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Home &amp; Lifestyle</a>
-<a class="kv-flink" href="Shop.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Hampers</a>
-<a class="kv-flink" href="Shop.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Cards</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Tech+%26+Gadgets" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Tech &amp; Gadgets</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Drinkware" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Drinkware</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Home+D%C3%A9cor" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Home Décor</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Pooja+%26+Spiritual" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Pooja &amp; Spiritual</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Sets+%26+Hampers" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Sets &amp; Hampers</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Cards" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Cards</a>
 <a class="kv-flink" href="ShubhAarambh.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Shubh Aarambh weddings</a>
 <a class="kv-flink" href="Main.dc.html#sample-kits" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Sample kits</a>
 </div>
@@ -370,9 +646,10 @@ h2{font-size:24px!important;line-height:1.15!important}
 <span style="font-size: 13px; color: #9C8F94">Mon–Sat, 10 AM–7 PM</span>
 </div>
 </div>
-<div class="kv-fbar" style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; border-top: 1px solid #3D3438; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 13px; color: #9C8F94; box-sizing: border-box"><span>© 2026 Kivart Labs. All rights reserved.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a class="kv-flink" href="https://kivartlabs.com/policies/privacy-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Privacy &amp; Cookies</a><a class="kv-flink" href="https://kivartlabs.com/policies/terms-of-service" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Terms &amp; Conditions</a><a class="kv-flink" href="https://kivartlabs.com/pages/shipping-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Shipping Policy</a><a class="kv-flink" href="https://kivartlabs.com/policies/refund-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Return &amp; Refund</a></span></div>
-<div aria-hidden="true" style="max-width: 1280px; margin: 12px auto 0; padding: 0 24px; box-sizing: border-box; line-height: 0"><img src="/_blob/6189322c7ee5cc7b1b5c65bd6f2508ca" alt="" style="width: 100%; height: auto; display: block; margin-bottom: -2%; user-select: none"></div>
+<div class="kv-fbar" style="max-width: none; margin: 0 auto; padding: 18px max(24px, 5vw); border-top: 1px solid #3D3438; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 13px; color: #9C8F94; box-sizing: border-box"><span>© 2026 Kivart Labs. All rights reserved.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a class="kv-flink" href="https://kivartlabs.com/policies/privacy-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Privacy &amp; Cookies</a><a class="kv-flink" href="https://kivartlabs.com/policies/terms-of-service" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Terms &amp; Conditions</a><a class="kv-flink" href="https://kivartlabs.com/pages/shipping-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Shipping Policy</a><a class="kv-flink" href="https://kivartlabs.com/policies/refund-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Return &amp; Refund</a></span></div>
+<div aria-hidden="true" style="max-width: none; margin: 12px auto 0; padding: 0 max(24px, 5vw); box-sizing: border-box; line-height: 0"><img src="/_blob/6189322c7ee5cc7b1b5c65bd6f2508ca" alt="" style="width: 100%; height: auto; display: block; margin-bottom: -2%; user-select: none"></div>
 </footer>
+<!-- /site-footer -->
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
@@ -393,23 +670,15 @@ const PALETTES = {
   'Onboarding kits': ['Fresh start', [['#0F6B5C', 'Teal'], ['#CFE8DC', 'Mint'], ['#EFE6D8', 'Sand'], ['#1E1B1D', 'Charcoal']]],
   'Rewards & recognition': ['Hall of fame', [['#1B1F3B', 'Midnight'], ['#E8D9B5', 'Champagne'], ['#5E1029', 'Plum'], ['#FFFFFF', 'White']]]
 };
-const OPTS = [
-  ['Laser engraving', 'Crisp, permanent logos on metal, wood and powerbanks.', '+2 days', 'M4 20l6-6M14 4l6 6-8 8-6-6zM16 2v3M21 8h-3'],
-  ['UV & pad printing', 'Full-colour logos on tech, drinkware and diaries.', '+2 days', 'M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z'],
-  ['Custom sleeves & boxes', 'Your colours and artwork on kraft or rigid boxes.', '+5 to 7 days', 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8'],
-  ['Message cards', 'A personal note, or a QR code to a video or landing page.', '+1 day', 'M4 4h16v16H4zM4 9h16M8 14h8M8 17h5'],
-  ['Foil & deboss', 'Premium finishes on leatherette, diaries and lids.', '+4 days', 'M12 2l2.9 6.3L22 9.2l-5 4.9 1.2 7L12 17.8 5.8 21.1 7 14.1 2 9.2l7.1-.9z'],
-  ['Name personalisation', 'Individual names for every employee or guest.', '+3 days', 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z']
-];
 const WORK = [
-  ['2badbb20c2d8bff0300936e6cffa6ae2', 'Executive Edge kits, packed for a client', 'Client kit · Custom box', false],
-  ['7a9b5f66dccf1b5e7349931349fb913b', 'Diwali box, ready to ship', 'Festive · Branded sleeve', true],
-  ['88e230622743f66a912f274f3cae7d4c', 'POV: a customised gift box', 'Unboxing · Personalised', true],
-  ['d5f66c42f56328a7cf6e3c47a0389a94', 'Employee joining kit', 'Onboarding · Name cards', true],
-  ['3f30a6a6f44c7cdcb29b015e66ce8f1b', 'Smartdesk kit, branded and boxed', 'Client kit · Laser logo', false],
-  ['ec56ecb7c50ad4c992458d8cdee7c761', 'Christmas & New Year box', 'Festive · Custom box', true],
-  ['e425c69ccd978bafe75d26fe6bc586ee', 'Travellers kit', 'Rewards · Curated', true],
-  ['7fc48850e1a60f65c936865003bd1fbb', 'The signature Kivart box', 'Packaging · Rigid box', true]
+  ['2badbb20c2d8bff0300936e6cffa6ae2', 'Executive Edge kits, packed for a client', 'Client kit · Custom box', false, ''],
+  ['7a9b5f66dccf1b5e7349931349fb913b', 'Diwali box, ready to ship', 'Festive · Branded sleeve', true, '0:04'],
+  ['88e230622743f66a912f274f3cae7d4c', 'POV: a customised gift box', 'Unboxing · Personalised', true, '0:12'],
+  ['d5f66c42f56328a7cf6e3c47a0389a94', 'Employee joining kit', 'Onboarding · Name cards', true, '0:04'],
+  ['3f30a6a6f44c7cdcb29b015e66ce8f1b', 'Smartdesk kit, branded and boxed', 'Client kit · Laser logo', false, ''],
+  ['ec56ecb7c50ad4c992458d8cdee7c761', 'Christmas & New Year box', 'Festive · Custom box', true, '0:03'],
+  ['e425c69ccd978bafe75d26fe6bc586ee', 'Travellers kit', 'Rewards · Curated', true, '0:04'],
+  ['7fc48850e1a60f65c936865003bd1fbb', 'The signature Kivart box', 'Packaging · Rigid box', true, '0:04']
 ];
 function packFor(b) {
   if (b < 1500) return ['Kraft mailer with printed sleeve', 'Eco-friendly, light to ship pan-India.', 'kraft mailer'];
@@ -432,13 +701,67 @@ function build(target, auds, occs, skip) {
 function kbRgb(hex) { const h = String(hex || '#000000').replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); }
 function kbDark(hex) { const [r, g, b] = kbRgb(hex); return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.6; }
 function kbTint(hex, t) { const c = kbRgb(hex).map(v => Math.round(v + (255 - v) * t)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
+const colName = (i) => i === 0 ? 'Primary' : i === 1 ? 'Secondary' : 'Colour ' + (i + 1);
+function fmtVisit(d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : ''; }
 const pad2 = (n) => String(n).padStart(2, '0');
 function todayStr() { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 function menuVals(self) { const m = !!self.state.menu; return { menuOpen: m, menuShut: !m, menuCls: m ? 'is-open' : '', menuLabel: m ? 'Close menu' : 'Open menu', toggleMenu: () => self.setState({ menu: !m }) }; }
+// Step 1 is much taller than step 2, so switching steps would leave the viewport below the brief.
+// Bring the brief's top back into view when it is off-screen, then put focus in the new step.
+function goStep(self, step, extra, focusId) {
+  self.setState(Object.assign({ step }, extra || {}));
+  try {
+    requestAnimationFrame(() => {
+      const el = document.getElementById('brief'); if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      // Under the 72px sticky header counts as hidden too.
+      if (top < 72 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const first = document.getElementById(focusId || (step === 'B' ? 'bname' : 'bprice'));
+      if (first) first.focus({ preventScroll: true });
+    });
+  } catch (e) {}
+}
 function scrollToBrief() { try { const el = document.getElementById('brief'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
 
+// Contact details remembered in this browser only (localStorage) so people don't retype them in
+// every form on the site. Saved when a form is sent successfully; this code never sends them anywhere.
+// The same helper is copied into Main, Shop and Bespoke; keep the copies in sync.
+const KV_ME_KEY = 'kv-me';
+const KV_ME_FIELDS = ['name', 'company', 'email', 'phone', 'city'];
+function kvMe() { try { const v = JSON.parse(window.localStorage.getItem(KV_ME_KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+function kvMeHas() { const m = kvMe(); return !!(m.name || m.phone || m.email); }
+function kvMeSave(d) { try { const cur = kvMe(); KV_ME_FIELDS.forEach(k => { const v = String(d[k] || '').trim(); if (v) cur[k] = v; }); window.localStorage.setItem(KV_ME_KEY, JSON.stringify(cur)); } catch (e) {} }
+function kvMeForget() { try { window.localStorage.removeItem(KV_ME_KEY); } catch (e) {} }
+// Fill only the empty fields of a form object from what's remembered.
+function kvMeFill(obj, keys) { const m = kvMe(); const r = Object.assign({}, obj || {}); keys.forEach(k => { if (!r[k] && m[k]) r[k] = m[k]; }); return r; }
+function kvMeBlank(obj, keys) { const r = Object.assign({}, obj || {}); keys.forEach(k => { r[k] = ''; }); return r; }
+const SLOTS = ['11:00 AM', '1:00 PM', '3:00 PM', '5:00 PM'];
+// Client logos for the proof row (same files as the Home page's client strip).
+const CLIENTS = [['JK Tyre', '25d2b380eaae112bc0cca430c0f28368'], ['Bank of Baroda', '0de6dee88961c4dae69b45f4293ea2a6'], ['Diageo', '116ecf211b3df1b1a5052f111025b53f'], ['Apollo Tyres', 'e4c7ded85e6e5c8c4219af33c14fe09f'], ['Tata BlueScope Steel', 'a9d4afca101fc5fdfe99142aafe3638a'], ['IIT Delhi', '8d965874951a7991b62dcffbca0740bb'], ['S&P Global', '401388fd5990b9ebcb8e1f84a716daad'], ['Shree Cement', '7d43c257e32b0f4f81f1736bae78c1c0']];
+const FIELD_IDS = { name: 'bname', email: 'bemail', phone: 'bphone', vdate: 'bvdate' };
+function focusFirstInvalid(inv) { try { requestAnimationFrame(() => { const k = ['name', 'email', 'phone', 'vdate'].find(x => inv[x]); const el = k && document.getElementById(FIELD_IDS[k]); if (el) el.focus(); }); } catch (e) {} }
+const ME_KEYS = ['name', 'company', 'email', 'phone', 'city'];
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { budget: 3000, qty: 250, date: '', auds: ['Dealers & channel'], occs: ['Dealer meets'], brands: ['Laser engraving'], bk: { name: '', phone: '', date: '', slot: '11:00 AM' }, bkErr: false, bkDone: false, notes: '', c1: '#1F3A5F', c2: '#C22B54', useBrand: false, step: 'A', f: { name: '', company: '', email: '', phone: '', city: '', call: 'Any time' }, err: false, done: false, ref: '' }; }
+componentDidMount() {
+  super.componentDidMount();
+  // Each branding illustration plays its technique once when it scrolls into view, and again on hover.
+  try {
+    const play = (el) => { el.classList.remove('is-play'); void el.getBoundingClientRect(); el.classList.add('is-play'); };
+    const cards = Array.from(document.querySelectorAll('.kb-opt'));
+    this._optIO = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { play(e.target); this._optIO.unobserve(e.target); } }), { threshold: 0.45 });
+    this._optOff = cards.map(el => { const h = () => { if (!el.getAnimations || !el.getAnimations({ subtree: true }).some(a => a.playState === 'running')) play(el); }; el.addEventListener('mouseenter', h); this._optIO.observe(el); return () => el.removeEventListener('mouseenter', h); });
+  } catch (e) {}
+  // On phones and tablets the moodboard is a bar pinned to the bottom of the screen, shown while the brief is in view.
+  try {
+    const brief = document.getElementById('brief');
+    if (brief && window.IntersectionObserver) {
+      this._briefIO = new IntersectionObserver((es) => { const on = es[0].isIntersecting; this.setState(on ? { boardAway: false } : { boardAway: true, boardOpen: false }); }, { rootMargin: '-20% 0px -20% 0px' });
+      this._briefIO.observe(brief);
+    }
+  } catch (e) {}
+}
+componentWillUnmount() { super.componentWillUnmount(); try { this._optIO && this._optIO.disconnect(); this._briefIO && this._briefIO.disconnect(); (this._optOff || []).forEach(f => f()); } catch (e) {} }
+constructor(p) { super(p); this.state = { budget: 3000, qty: '', date: '', auds: [], occs: [], brands: [], notes: '', cols: [], step: 'A', f: kvMeFill({ name: '', company: '', email: '', phone: '', city: '', call: 'Any time', website: '' }, ME_KEYS), inv: {}, sending: false, sendFail: false, boardOpen: false, meNote: kvMeHas(), see: { mood: true, visit: false }, vdate: '', vslot: '11:00 AM', err: false, errMsg: '', done: false, ref: '', sent: null }; }
 renderVals() {
   const s = this.state;
   const fmt = (n) => Math.round(n).toLocaleString('en-IN');
@@ -446,55 +769,100 @@ renderVals() {
   const q = Math.max(0, Number(s.qty) || 0);
   const sug = PALETTES[s.occs[0]] || ['Kivart classic', [['#C22B54', 'Kivart pink'], ['#5E1029', 'Maroon'], ['#F6E6EB', 'Blush'], ['#1E1B1D', 'Charcoal']]];
   // Your own brand colours win over the occasion suggestion.
-  const pal = s.useBrand ? ['Your brand colours', [[s.c1, 'Primary'], [s.c2, 'Secondary'], [kbTint(s.c1, 0.86), 'Light tint'], [kbDark(s.c1) ? '#FFFFFF' : '#1E1B1D', kbDark(s.c1) ? 'White' : 'Charcoal']]] : sug;
+  const useBrand = s.cols.length > 0;
+  // The box takes the first four colours (lid, sleeve, base, ribbon). Missing ones are filled with a tint of the
+  // primary so the box still reads; every colour past the fourth is shown beside the box as a reference.
+  const c1 = s.cols[0] || '#C22B54';
+  // With fewer than four colours the base falls back to a light tint of the primary and the ribbon is left off.
+  const brandPal = [0, 1, 2].map(i => s.cols[i] ? [s.cols[i], colName(i)] : i === 1 ? [kbTint(c1, 0.55), 'Tint'] : [kbTint(c1, 0.86), 'Light tint']).concat(s.cols[3] ? [[s.cols[3], colName(3)]] : []);
+  const pal = useBrand ? ['Your brand colours', brandPal] : sug;
+  const refs = s.cols.slice(4).map((hex, i) => ({ hex, up: String(hex).toUpperCase(), name: colName(i + 4), title: colName(i + 4) + ' ' + String(hex).toUpperCase() }));
   const pk = packFor(s.budget);
-  const tiers = [['UNDER BUDGET', 0.75, 'Smart Essentials', 4], ['ON BUDGET', 1.0, 'Signature Kit', 1], ['STRETCH', 1.3, 'Premium Edit', 0]];
-  const kits = tiers.map(t => { const b = build(s.budget * t[1], s.auds, s.occs, t[3]); return { tier: t[0], title: t[2], items: b.picked.map(p => p.name + ' · ' + p.cat), imgs: b.picked.map(p => p.img), perFmt: fmt(b.total), orderFmt: fmt(b.total * q) }; });
-  const onF = (k) => (e) => this.setState({ f: Object.assign({}, s.f, { [k]: e.target.value }), err: false });
+  const onF = (k) => (e) => this.setState({ f: Object.assign({}, s.f, { [k]: e.target.value }), err: false, sendFail: false, inv: Object.assign({}, s.inv, { [k]: false }) });
   const dateTxt = s.date ? new Date(s.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  const briefLine = fmt(q) + ' gifts at ₹' + fmt(s.budget) + ' each' + (s.useBrand ? ' · brand colours ' + s.c1.toUpperCase() + ' / ' + s.c2.toUpperCase() : '') + (s.auds.length ? ' for ' + s.auds.join(', ') : '') + (s.occs.length ? ' · ' + s.occs.join(', ') : '') + (dateTxt ? ' · needed by ' + dateTxt : '') + (s.brands.length ? ' · ' + s.brands.join(', ') : '');
+  const briefSet = !!(s.qty || s.date || s.auds.length || s.occs.length || s.brands.length || s.cols.length || s.notes.trim() || s.budget !== 3000);
+  const sent = s.sent || { mood: true, visit: false };
+  const briefLine = (q ? fmt(q) + ' gifts at ₹' : '₹') + fmt(s.budget) + (q ? ' each' : ' per gift') + (useBrand ? ' · brand colours ' + s.cols.map(c => c.toUpperCase()).join(' / ') : '') + (s.auds.length ? ' for ' + s.auds.join(', ') : '') + (s.occs.length ? ' · ' + s.occs.join(', ') : '') + (dateTxt ? ' · needed by ' + dateTxt : '') + (s.brands.length ? ' · ' + s.brands.join(', ') : '');
   return {
     ...menuVals(this),
     notDone: !s.done, done: s.done, isA: s.step === 'A', isB: s.step === 'B',
-    tabA: s.step === 'A' ? 'is-on' : '', tabB: s.step === 'B' ? 'is-on' : '', selA: s.step === 'A' ? 'true' : 'false', selB: s.step === 'B' ? 'true' : 'false',
-    toA: () => this.setState({ step: 'A' }), toB: () => this.setState({ step: 'B' }),
+    tabA: s.step === 'A' ? 'is-on' : '', tabB: s.step === 'B' ? 'is-on' : '', curA: s.step === 'A' ? 'step' : 'false', curB: s.step === 'B' ? 'step' : 'false',
+    mainCls: s.done ? '' : 'has-board', boardOpen: s.boardOpen ? 'true' : 'false', boardCls: s.boardOpen ? 'is-open' : '', boardAwayCls: s.boardAway ? 'is-away' : '', toggleBoard: () => this.setState({ boardOpen: !s.boardOpen }),
+    clients: CLIENTS.map(([name, id]) => ({ name, logo: '/_blob/' + id })),
+    inv: { name: s.inv.name ? 'true' : 'false', email: s.inv.email ? 'true' : 'false', phone: s.inv.phone ? 'true' : 'false', vdate: s.inv.vdate ? 'true' : 'false' },
+    sending: !!s.sending, busy: s.sending ? 'true' : 'false', sendFail: !!s.sendFail,
+    toA: () => goStep(this, 'A'), toB: () => goStep(this, 'B'),
     budget: s.budget, budgetFmt: '₹' + fmt(s.budget) + (s.budget >= 25000 ? '+' : ''), qty: s.qty, qtyFmt: fmt(q) + ' gifts', date: s.date, today: todayStr(), notes: s.notes,
     setBudget: (e) => this.setState({ budget: Number(e.target.value) }),
-    setQty: (e) => this.setState({ qty: Number(e.target.value) }),
+    setQty: (e) => this.setState({ qty: e.target.value === '' ? '' : Number(e.target.value) }),
     setDate: (e) => this.setState({ date: e.target.value }),
     setNotes: (e) => this.setState({ notes: e.target.value }),
     auds: multi(AUDS, 'auds'), occs: multi(OCCS, 'occs'), brands: multi(BRANDING, 'brands'),
-    f: s.f, on: { name: onF('name'), company: onF('company'), email: onF('email'), phone: onF('phone'), city: onF('city'), call: onF('call') },
-    err: s.err, briefLine,
+    f: s.f, on: { name: onF('name'), company: onF('company'), email: onF('email'), phone: onF('phone'), city: onF('city'), call: onF('call'), website: onF('website') },
+    err: s.err, errMsg: s.errMsg, briefLine, briefSet, briefEmpty: !briefSet, editLabel: briefSet ? 'Edit' : 'Add gift details',
+    moodOn: s.see.mood, visitOn: s.see.visit, moodCls: s.see.mood ? 'is-on' : '', visitCls: s.see.visit ? 'is-on' : '',
+    togMood: () => this.setState({ see: Object.assign({}, s.see, { mood: !s.see.mood }), err: false }),
+    togVisit: () => this.setState({ see: Object.assign({}, s.see, { visit: !s.see.visit }), err: false }),
+    showCall: !s.see.visit, emailOpt: !s.see.mood,
+    vdate: s.vdate, setVdate: (e) => this.setState({ vdate: e.target.value, err: false, inv: Object.assign({}, s.inv, { vdate: false }) }),
+    slots: SLOTS.map(l => { const on = s.vslot === l; return { label: l, cls: on ? 'is-on' : '', pressed: on ? 'true' : 'false', pick: () => this.setState({ vslot: l }) }; }),
+    submitLabel: s.sending ? 'Sending…' : s.see.visit && s.see.mood ? 'Send brief & book visit →' : s.see.visit ? 'Book my visit →' : 'Send brief · moodboard in 48 hrs',
+    meNote: s.meNote && !!(s.f.name || s.f.phone || s.f.email),
+    forgetMe: () => { kvMeForget(); this.setState({ f: kvMeBlank(s.f, ME_KEYS), meNote: false }); },
+    goVisit: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} const known = !!(s.f.name && s.f.phone); goStep(this, 'B', { done: false, see: Object.assign({}, s.see, { visit: true }), err: false }, known ? 'bvdate' : 'bname'); },
     submit: () => {
+      if (s.sending) return;
       const f = s.f; const ph = String(f.phone).replace(/\D/g, '').slice(-10);
-      if (!f.name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim()) || ph.length !== 10) { this.setState({ err: true }); return; }
-      this.setState({ done: true, err: false, ref: 'KB-' + String(Date.now() % 100000).padStart(5, '0') }); scrollToBrief();
+      const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.trim());
+      if (!s.see.mood && !s.see.visit) { this.setState({ err: true, errMsg: 'Pick a moodboard, a visit, or both.' }); return; }
+      const inv = { name: !f.name.trim(), phone: ph.length !== 10, email: (s.see.mood && !emailOk) || (!!f.email.trim() && !emailOk), vdate: s.see.visit && !s.vdate };
+      const miss = [];
+      if (inv.name) miss.push('your name');
+      if (inv.phone) miss.push('a 10-digit phone number');
+      if (s.see.mood && !emailOk) miss.push('a work email for the moodboard');
+      else if (inv.email) miss.push('a valid email (or leave it blank)');
+      if (inv.vdate) miss.push('a visit date');
+      if (miss.length) { this.setState({ err: true, sendFail: false, inv, errMsg: 'Add ' + miss.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.' }); focusFirstInvalid(inv); return; }
+      const see = { mood: s.see.mood, visit: s.see.visit };
+      this.setState({ sending: true, err: false, sendFail: false, inv: {} });
+      const payload = { form: see.visit && !see.mood ? 'Experience Zone visit' : 'Bespoke brief', name: f.name, company: f.company, email: f.email, phone: f.phone, city: f.city, call: f.call, website: f.website, wantsMoodboard: see.mood, wantsVisit: see.visit, visitDate: s.vdate, visitSlot: s.vslot, brief: briefSet ? briefLine + (s.notes.trim() ? '. Notes: ' + s.notes.trim() : '') : '',
+        fields: { budget: s.budget, quantity: s.qty, neededBy: s.date, occasion: s.occs.join(', '), audience: s.auds.join(', '), branding: s.brands.join(', '), colours: s.cols.map(c => String(c).toUpperCase()).join(' / '), notes: s.notes } };
+      fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('leads ' + r.status)))
+        .then(d => { kvMeSave(f); this.setState({ sending: false, done: true, meNote: true, sent: { mood: see.mood, visit: see.visit, vdate: s.vdate, vslot: s.vslot, brief: briefSet }, ref: d.ref || '' }); scrollToBrief(); })
+        .catch(() => this.setState({ sending: false, sendFail: true }));
     },
     ref: s.ref, firstName: (s.f.name.trim().split(' ')[0] || 'there'),
-    doneLine: 'We have your brief for ' + briefLine + '. Our team will email ' + (s.f.email || 'you') + ' a moodboard within 48 hours and call you on ' + (s.f.phone || 'your number') + ' (' + s.f.call.toLowerCase() + ') to walk you through it.',
-    restart: () => this.setState({ done: false, step: 'A', ref: '' }),
+    doneTag: sent.visit && sent.mood ? 'BRIEF & VISIT RECEIVED' : sent.visit ? 'VISIT REQUESTED' : 'BRIEF RECEIVED',
+    doneTitle: 'Thank you, ' + (s.f.name.trim().split(' ')[0] || 'there') + '. ' + (sent.visit ? 'See you at the Experience Zone.' : 'Your moodboard is on its way.'),
+    doneLine: [
+      sent.visit ? 'Your visit: ' + fmtVisit(sent.vdate) + ', ' + sent.vslot + ' at Plot 10, Sector 23, Block C1, Rohini. We\'ll call or WhatsApp ' + (s.f.phone || 'you') + ' within 2 working hours to confirm' + (sent.brief ? ', and have a shortlist ready for ' + briefLine + '.' : '. Not sure what you need yet? Bring your ideas and we\'ll build the kit with you.') : '',
+      sent.mood ? (sent.visit ? 'Your moodboard will reach ' + s.f.email + ' within 48 hours, so you can look it over before you come.' : 'We have your brief for ' + briefLine + '. Our team will email ' + (s.f.email || 'you') + ' a moodboard within 48 hours and call you on ' + (s.f.phone || 'your number') + ' (' + s.f.call.toLowerCase() + ') to walk you through it.') : ''
+    ].filter(Boolean).join(' '),
+    offerVisit: !sent.visit,
+    addVisit: () => goStep(this, 'B', { done: false, see: { mood: false, visit: true }, err: false }, 'bvdate'),
+    restart: () => this.setState({ done: false, step: 'A', ref: '', sent: null, see: { mood: true, visit: false }, vdate: '' }),
     // moodboard
     summary: fmt(q) + ' gifts · ₹' + fmt(s.budget) + ' each' + (s.occs.length ? ' · ' + s.occs[0] + (s.occs.length > 1 ? ' +' + (s.occs.length - 1) : '') : ''),
-    paletteName: pal[0].toUpperCase(), paletteHint: s.useBrand ? 'From the colours you picked' : 'Suggested for ' + (s.occs[0] || 'your occasion') + '. Add your brand colours to swap it.',
+    paletteName: pal[0].toUpperCase(), paletteLabel: pal[0], paletteHint: useBrand ? 'Try your colours here. Our designers may change the shades or where each colour goes, whatever makes the box look its best.' : 'Suggested for ' + (s.occs[0] || 'your occasion') + '. Add your brand colours to try them; final colours are agreed with our designers.',
     logoInk: kbDark(pal[1][0][0]) ? '#FFFFFF' : '#1E1B1D',
-    c1: s.c1, c2: s.c2, c1Up: String(s.c1).toUpperCase(), c2Up: String(s.c2).toUpperCase(), useBrand: s.useBrand,
-    setC1: (e) => this.setState({ c1: e.target.value, useBrand: true }), setC2: (e) => this.setState({ c2: e.target.value, useBrand: true }),
-    resetColours: () => this.setState({ useBrand: false }), palette: pal[1].map(([hex, name]) => ({ hex, name })),
-    boxLid: pal[1][0][0], boxBase: pal[1][2][0], boxSleeve: pal[1][1][0],
-    packName: pk[0], packNote: pk[1], packShort: pk[2],
+    useBrand,
+    cols: s.cols.map((hex, i) => ({ hex, up: String(hex).toUpperCase(), name: colName(i), canRemove: true,
+      set: (e) => this.setState({ cols: this.state.cols.map((c, j) => j === i ? e.target.value : c) }),
+      remove: () => { this._pend = -1; this.setState({ cols: this.state.cols.filter((c, j) => j !== i) }); } })),
+    canAddCol: true, noCols: !s.cols.length, addCls: s.cols.length ? '' : 'is-empty', nextName: colName(s.cols.length).toLowerCase(),
+    // The picker fires onChange repeatedly while the person drags, so the first change adds a colour
+    // and later ones in the same session update it. Closing without choosing adds nothing.
+    addOpen: (e) => { this._pend = -1; try { e.currentTarget.value = '#C22B54'; } catch (x) {} },
+    addPick: (e) => { const v = e.target.value; const cur = this.state.cols;
+      if (this._pend >= 0 && this._pend < cur.length) { this.setState({ cols: cur.map((c, j) => j === this._pend ? v : c) }); return; }
+      this._pend = cur.length; this.setState({ cols: cur.concat([v]) }); },
+    palette: pal[1].map(([hex, name]) => ({ hex, name })),
+    boxCls: useBrand ? 'is-branded' : '', boxLid: pal[1][0][0], boxBase: pal[1][2][0], boxSleeve: pal[1][1][0], boxRib: pal[1][3] ? pal[1][3][0] : 'transparent', refs, hasRefs: refs.length > 0,
+    packName: 'Packaging idea', packNote: 'At this budget we often suggest a ' + pk[2] + '. Shape, size and finish are fully custom; our designers settle the final box with you.', packShort: pk[2],
     hasBrandChips: s.brands.length > 0, brandChips: s.brands,
-    kits,
-    work: WORK.map(([id, title, tag, v]) => ({ img: '/_blob/' + id, title, tag, isVideo: v })),
-    opts: OPTS.map(([title, desc, lead, icon]) => ({ title, desc, lead, icon })),
-    boxes: BOXES.map(b => { const d = deal(b.mrp); return { name: b.name, img: b.img, feats: b.feats, mrpFmt: fmt(b.mrp), dealFmt: fmt(d), use: () => { this.setState({ budget: Math.min(25000, Math.max(500, Math.round(d / 500) * 500)), notes: 'Start from the ' + b.name + ' kit (' + b.feats.slice(0, 3).join(', ') + ') and customise it.', step: 'A', done: false }); scrollToBrief(); } }; }),
-    bk: s.bk, bkOpen: !s.bkDone, bkDone: s.bkDone, bkErr: s.bkErr,
-    onBk: { name: (e) => this.setState({ bk: Object.assign({}, s.bk, { name: e.target.value }), bkErr: false }), phone: (e) => this.setState({ bk: Object.assign({}, s.bk, { phone: e.target.value }), bkErr: false }), date: (e) => this.setState({ bk: Object.assign({}, s.bk, { date: e.target.value }), bkErr: false }) },
-    slots: ['11:00 AM', '1:00 PM', '3:00 PM', '5:00 PM'].map(l => { const on = s.bk.slot === l; return { label: l, cls: on ? 'is-on' : '', pressed: on ? 'true' : 'false', pick: () => this.setState({ bk: Object.assign({}, s.bk, { slot: l }) }) }; }),
-    submitBk: () => { const ph = String(s.bk.phone).replace(/\D/g, '').slice(-10); if (!s.bk.name.trim() || ph.length !== 10 || !s.bk.date) { this.setState({ bkErr: true }); return; } this.setState({ bkDone: true, bkErr: false }); },
-    bkSummary: (s.bk.name || 'You') + ' · ' + (s.bk.date ? new Date(s.bk.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '') + ', ' + s.bk.slot,
-    bkReset: () => this.setState({ bkDone: false, bk: { name: '', phone: '', date: '', slot: '11:00 AM' } }),
-    toVisit: (e) => { try { e.preventDefault(); const el = document.getElementById('visit'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} },
+    work: WORK.map(([id, title, tag, v, dur]) => ({ img: '/_blob/' + id, title, tag, isVideo: v, dur, imgCls: v ? 'is-reel' : '' })),
+    boxes: BOXES.map(b => { const d = deal(b.mrp); return { name: b.name, img: b.img, feats: b.feats, mrpFmt: fmt(b.mrp), dealFmt: fmt(d), use: () => { const line = 'Start from the ' + b.name + ' kit (' + b.feats.slice(0, 3).join(', ') + ') and customise it.'; const cur = this.state.notes.trim(); this.setState({ notes: cur.includes(line) ? cur : (cur ? cur + '\n' + line : line), step: 'A', done: false }); scrollToBrief(); } }; }),
     toBrief: (e) => { try { e.preventDefault(); } catch (x) {} scrollToBrief(); }
   };
 }

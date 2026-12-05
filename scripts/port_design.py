@@ -72,18 +72,19 @@ def rewrite_assets(text):
 
 
 def rewrite_href(h):
-    m = re.fullmatch(r"([A-Za-z]+)\.dc\.html(#.*)?", h)
+    m = re.fullmatch(r"([A-Za-z]+)\.dc\.html(\?[^#]*)?(#.*)?", h)
     if not m:
         return None
     route = PAGES[m.group(1) + ".dc.html"][1]
-    return route + (m.group(2) or "")
+    return route + (m.group(2) or "") + (m.group(3) or "")
 
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 ATTR_MAP = {
     "class": "className", "for": "htmlFor", "tabindex": "tabIndex", "viewbox": "viewBox",
     "stroke-width": "strokeWidth", "stroke-linecap": "strokeLinecap", "stroke-linejoin": "strokeLinejoin",
-    "fill-rule": "fillRule", "clip-rule": "clipRule", "stop-color": "stopColor", "autocomplete": "autoComplete",
+    "fill-rule": "fillRule", "stroke-dasharray": "strokeDasharray", "stroke-opacity": "strokeOpacity", "fill-opacity": "fillOpacity",
+    "font-size": "fontSize", "font-weight": "fontWeight", "text-anchor": "textAnchor", "letter-spacing": "letterSpacing", "clip-path": "clipPath", "pathlength": "pathLength", "clip-rule": "clipRule", "stop-color": "stopColor", "autocomplete": "autoComplete",
     "maxlength": "maxLength", "inputmode": "inputMode", "playsinline": "playsInline", "autoplay": "autoPlay",
     "readonly": "readOnly", "srcset": "srcSet", "crossorigin": "crossOrigin", "colspan": "colSpan",
     "rowspan": "rowSpan", "preserveaspectratio": "preserveAspectRatio", "charset": "charSet",
@@ -91,6 +92,7 @@ ATTR_MAP = {
     "onkeydown": "onKeyDown", "onsubmit": "onSubmit", "onfocus": "onFocus", "onblur": "onBlur",
     "onmouseenter": "onMouseEnter", "onmouseleave": "onMouseLeave", "onscroll": "onScroll", "onplay": "onPlay",
     "onpause": "onPause", "onload": "onLoad",
+    "ondragover": "onDragOver", "ondragleave": "onDragLeave", "ondrop": "onDrop",
 }
 BOOL_ATTRS = {"muted", "playsinline", "autoplay", "loop", "controls", "required", "disabled", "checked",
               "hidden", "selected", "readonly", "multiple"}
@@ -183,6 +185,7 @@ class Compiler(HTMLParser):
         self.skip = 0  # inside <helmet>
         self.helmet = []
         self.depth = 0
+        self.uses_date = False
 
     def emit(self, s):
         self.out.append(s)
@@ -243,9 +246,17 @@ class Compiler(HTMLParser):
             self.scope.loops.append(name)
             self.stack.append("sc-for")
             return
+        if tag == "input" and a.get("type") == "date":
+            # The site uses its own branded calendar (src/components/ui/KvDate.tsx) instead of
+            # the browser's date picker; it takes the same id/value/min/onChange/class.
+            self.uses_date = True
+            rest = [(k, v) for k, v in attrs if k != "type"]
+            self.emit("<KvDate" + self.attrs_jsx(tag, rest) + " />")
+            return
         jtag = tag
         href = a.get("href")
-        if tag == "a" and href and rewrite_href(href) is not None:
+        # Links that carry a query (e.g. Shop filters) stay plain <a> so the page reloads and reads it.
+        if tag == "a" and href and rewrite_href(href) is not None and "?" not in href:
             jtag = "Link"
         self.emit("<" + jtag + self.attrs_jsx(tag, attrs) + (" />" if (selfclose or tag in VOID) else ">"))
         if not (selfclose or tag in VOID):
@@ -282,7 +293,9 @@ class Compiler(HTMLParser):
             return
         if not data:
             return
-        text = re.sub(r"\s+", " ", data)
+        # Collapse only HTML whitespace. Python's \s also matches U+00A0, which would turn
+        # &nbsp; into a plain space that the browser then drops at the edge of an element.
+        text = re.sub(r"[ \t\n\r\f]+", " ", data)
         if text == " ":
             # whitespace between tags: keep one space unless it is pure indentation
             if "\n" in data:
@@ -323,7 +336,14 @@ def port(fname, comp):
     if c.stack:
         sys.exit(f"{fname}: unclosed tags {c.stack[-5:]}")
     jsx = "".join(c.out)
+    date_import = 'import KvDate from "@/components/ui/KvDate";\n' if c.uses_date else ""
     script = script.replace("class Component extends DCLogic", f"class {comp} extends DCLogic")
+    # Page links written as string literals in the logic ('Shop.dc.html#x') become site routes ('/shop#x').
+    script = re.sub(
+        r"(['\"])([A-Za-z]+\.dc\.html(?:#[^'\"]*)?)\1",
+        lambda m: m.group(1) + rewrite_href(m.group(2)) + m.group(1) if m.group(2).split("#")[0] in PAGES else m.group(0),
+        script,
+    )
     for old, new in PATCHES.get(fname, []):
         if old not in script:
             sys.exit(f"{fname}: patch target not found: {old[:60]}")
@@ -337,7 +357,7 @@ def port(fname, comp):
 import React from "react";
 import Link from "next/link";
 import {{ DCLogic, css }} from "@/lib/dc";
-
+{date_import}
 const PAGE_CSS = {js_str(css)};
 {script}
 {comp}.prototype.render = function render() {{
@@ -358,7 +378,39 @@ export default {comp};
     return title
 
 
+# Shared pieces kept identical across artboards: (name, source file, first tag of its markup).
+# Each artboard holds the markup between <!-- name --> markers and the styles between /* name */ markers.
+SHARED = [
+    ("site-footer", os.path.join(DESIGN, "_site-footer.html"), "<footer"),
+    ("site-nav", os.path.join(DESIGN, "_site-nav.html"), "<nav"),
+]
+
+
+def sync_shared():
+    """Copy each shared piece (design/_site-*.html) into every artboard between its markers,
+    so each artboard still previews on its own but no page can drift from the others.
+    In the site nav, the link to the artboard's own page is marked aria-current="page"."""
+    for name, source, tag in SHARED:
+        shared = open(source, encoding="utf-8").read()
+        css = re.search(r"<style>\n(.*?)\n</style>", shared, re.S).group(1)
+        markup = shared[shared.index(tag):].rstrip("\n")
+        mark = re.compile(r"(<!-- " + name + r" -->\n)(?:.*?\n)?(<!-- /" + name + r" -->)", re.S)
+        css_mark = re.compile(r"(/\* " + name + r" \*/\n)(?:.*?\n)?(/\* /" + name + r" \*/)", re.S)
+        for f in PAGES:
+            path = os.path.join(DESIGN, f)
+            src = open(path, encoding="utf-8").read()
+            if not mark.search(src) or not css_mark.search(src):
+                sys.exit(f"{f}: missing {name} markers (see {os.path.relpath(source)})")
+            own = markup.replace(f'<a href="{f}">', f'<a href="{f}" aria-current="page">') if name == "site-nav" else markup
+            new = mark.sub(lambda m: m.group(1) + own + "\n" + m.group(2), src)
+            new = css_mark.sub(lambda m: m.group(1) + css + "\n" + m.group(2), new)
+            if new != src:
+                open(path, "w", encoding="utf-8").write(new)
+                print(f"synced {name} into", f)
+
+
 if __name__ == "__main__":
+    sync_shared()
     titles = {}
     for f, (comp, route) in PAGES.items():
         titles[route] = port(f, comp)

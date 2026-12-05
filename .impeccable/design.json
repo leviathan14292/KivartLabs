@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T21:25:49.255432+00:00",
+  "title": "Design System: Kivart Labs",
+  "extensions": {
+    "colorMeta": {
+      "kivart-rose": {
+        "role": "primary",
+        "displayName": "Kivart Rose",
+        "canonical": "#C22B54",
+        "tonalRamp": [
+          "#220004",
+          "#470015",
+          "#730B2B",
+          "#A62146",
+          "#D24867",
+          "#EE7C8F",
+          "#FFADB9",
+          "#FFDAE2"
+        ]
+      },
+      "rose-deep": {
+        "role": "primary",
+        "displayName": "Rose Deep",
+        "canonical": "#A8214A",
+        "tonalRamp": [
+          "#210005",
+          "#440218",
+          "#6E152F",
+          "#A02B4B",
+          "#CB506C",
+          "#E88193",
+          "#FFB0BD",
+          "#FFDBE4"
+        ]
+      },
+      "rose-petal": {
+        "role": "primary",
+        "displayName": "Rose Petal",
+        "canonical": "#F4C6D3",
+        "tonalRamp": [
+          "#13070B",
+          "#2E1B21",
+          "#4F343C",
+          "#75525D",
+          "#9A747F",
+          "#BB9AA4",
+          "#DDC2CA",
+          "#FDE8EE"
+        ]
+      },
+      "blush-wash": {
+        "role": "neutral",
+        "displayName": "Blush Wash",
+        "canonical": "#FBEFF2",
+        "tonalRamp": [
+          "#0D0A0B",
+          "#252021",
+          "#423B3D",
+          "#645B5D",
+          "#877D80",
+          "#AAA2A4",
+          "#CFC8CA",
+          "#F2EDEE"
+        ]
+      },
+      "blush-mist": {
+        "role": "neutral",
+        "displayName": "Blush Mist",
+        "canonical": "#F6E6EB",
+        "tonalRamp": [
+          "#0E0A0B",
+          "#262022",
+          "#433A3D",
+          "#665A5E",
+          "#897C80",
+          "#ACA1A5",
+          "#D1C8CB",
+          "#F3ECEE"
+        ]
+      },
+      "blush-line": {
+        "role": "neutral",
+        "displayName": "Blush Line",
+        "canonical": "#EBD5DB",
+        "tonalRamp": [
+          "#0F090B",
+          "#281F21",
+          "#46393D",
+          "#69585D",
+          "#8D7B80",
+          "#B0A0A4",
+          "#D3C7CA",
+          "#F5ECEE"
+        ]
+      },
+      "blush-hairline": {
+        "role": "neutral",
+        "displayName": "Blush Hairline",
+        "canonical": "#F1E3E7",
+        "tonalRamp": [
+          "#0E0A0B",
+          "#252022",
+          "#433B3D",
+          "#655A5D",
+          "#887D80",
+          "#ABA2A4",
+          "#D0C8CA",
+          "#F3EDEE"
+        ]
+      },
+      "blush-stroke": {
+        "role": "neutral",
+        "displayName": "Blush Stroke",
+        "canonical": "#E3C9D0",
+        "tonalRamp": [
+          "#10090B",
+          "#291E21",
+          "#47383D",
+          "#6B575D",
+          "#8F797F",
+          "#B29FA4",
+          "#D5C6CA",
+          "#F6EBEE"
+        ]
+      },
+      "chip-stroke": {
+        "role": "neutral",
+        "displayName": "Chip Stroke",
+        "canonical": "#DCCDD2",
+        "tonalRamp": [
+          "#0E0A0B",
+          "#262022",
+          "#433A3D",
+          "#665A5E",
+          "#897C81",
+          "#ACA1A5",
+          "#D0C8CB",
+          "#F3ECEF"
+        ]
+      },
+      "showroom-floor": {
+        "role": "neutral",
+        "displayName": "Showroom Floor",
+        "canonical": "#FBF4F6",
+        "tonalRamp": [
+          "#0C0B0B",
+          "#242122",
+          "#403C3D",
+          "#615C5D",
+          "#847E80",
+          "#A8A3A4",
+          "#CDC9CA",
+          "#F0EDEE"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#222222",
+          "#3D3D3D",
+          "#5D5D5D",
+          "#808080",
+          "#A4A4A4",
+          "#CACACA",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1E1B1D",
+        "tonalRamp": [
+          "#0C0B0B",
+          "#232122",
+          "#3F3C3E",
+          "#605C5F",
+          "#827F81",
+          "#A6A3A5",
+          "#CCCACB",
+          "#F0EEEF"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#3D3438",
+        "tonalRamp": [
+          "#0D0A0B",
+          "#252022",
+          "#423B3E",
+          "#645B5F",
+          "#877D81",
+          "#AAA2A5",
+          "#CFC8CB",
+          "#F2EDEF"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#6B5A60",
+        "tonalRamp": [
+          "#0F090B",
+          "#271F22",
+          "#45393E",
+          "#68595E",
+          "#8C7B81",
+          "#AEA0A5",
+          "#D2C7CB",
+          "#F4ECEF"
+        ]
+      },
+      "ink-fog": {
+        "role": "neutral",
+        "displayName": "Ink Fog",
+        "canonical": "#CFC3C7",
+        "tonalRamp": [
+          "#0D0A0B",
+          "#252022",
+          "#423B3D",
+          "#645B5E",
+          "#877D80",
+          "#ABA2A5",
+          "#CFC8CB",
+          "#F2EDEF"
+        ]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#4A4246",
+        "tonalRamp": [
+          "#0D0A0C",
+          "#242022",
+          "#413B3E",
+          "#635B5F",
+          "#867D82",
+          "#A9A2A6",
+          "#CEC9CB",
+          "#F1EDEF"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#F5C518",
+        "tonalRamp": [
+          "#160800",
+          "#331D00",
+          "#553700",
+          "#7E5600",
+          "#A47900",
+          "#C3A137",
+          "#E3C87F",
+          "#FFEDB9"
+        ]
+      },
+      "maroon-deep": {
+        "role": "secondary",
+        "displayName": "Maroon Deep",
+        "canonical": "#5E1029",
+        "tonalRamp": [
+          "#1A0308",
+          "#39131C",
+          "#5F2935",
+          "#8C4353",
+          "#B46575",
+          "#D28F9B",
+          "#F0BAC3",
+          "#FFE2E9"
+        ]
+      },
+      "maroon-warm": {
+        "role": "secondary",
+        "displayName": "Maroon Warm",
+        "canonical": "#8E2F3B",
+        "tonalRamp": [
+          "#1D0104",
+          "#3D0F15",
+          "#65252B",
+          "#933E46",
+          "#BC6067",
+          "#DA8B8F",
+          "#F7B7BA",
+          "#FFE1E2"
+        ]
+      },
+      "saffron-cream": {
+        "role": "secondary",
+        "displayName": "Saffron Cream",
+        "canonical": "#FBE9C6",
+        "tonalRamp": [
+          "#0F0A03",
+          "#282112",
+          "#463C27",
+          "#6A5C40",
+          "#8D7E61",
+          "#B0A38A",
+          "#D3C9B6",
+          "#F5EEDF"
+        ]
+      },
+      "leaf-green": {
+        "role": "status",
+        "displayName": "Leaf Green",
+        "canonical": "#1E5E36",
+        "tonalRamp": [
+          "#001004",
+          "#0A2915",
+          "#1E472C",
+          "#356B46",
+          "#568F67",
+          "#84B290",
+          "#B1D5BA",
+          "#DCF7E2"
+        ]
+      },
+      "error-red": {
+        "role": "status",
+        "displayName": "Error Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#220000",
+          "#460101",
+          "#72140F",
+          "#A52B22",
+          "#D05043",
+          "#ED8273",
+          "#FFB1A4",
+          "#FFDCD2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero over video, once per site."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "festive-display": {
+        "displayName": "Festive Display",
+        "purpose": "Shubh Aarambh and festive titles, Marcellus on maroon."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs under headlines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Product names, descriptions, form text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrows, panel titles, status lines; uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-rest",
+        "value": "0 2px 12px rgba(30,27,29,0.06)",
+        "purpose": "Sticky header separation."
+      },
+      {
+        "name": "menu-drop",
+        "value": "0 18px 30px rgba(30,27,29,0.14)",
+        "purpose": "Dropdown and mobile menu panels."
+      },
+      {
+        "name": "drawer",
+        "value": "-12px 0 32px rgba(30,27,29,0.2)",
+        "purpose": "Shortlist and kit side drawers."
+      },
+      {
+        "name": "lift",
+        "value": "0 12px 40px rgba(30,27,29,0.25)",
+        "purpose": "One-off floating marks."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(.4,0,.2,1)",
+        "purpose": "Menu and curtain clip-path reveals (.55–.6s)."
+      },
+      {
+        "name": "state-fade",
+        "value": ".2s ease",
+        "purpose": "Colour, background and border changes on hover and selection."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity .35s ease, transform .35s ease",
+        "purpose": "Content entrance; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "820px"
+      },
+      {
+        "name": "nav",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on every page: quotes, shortlist, booking.",
+      "html": "<button class=\"ds-btn-primary\">Get a quote in 24 hrs</button>",
+      "css": ".ds-btn-primary{font-family:Poppins,system-ui,sans-serif;background:#C22B54;color:#FFFFFF;border:none;border-radius:999px;padding:14px 24px;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease}.ds-btn-primary:hover{background:#A8214A}.ds-btn-primary:focus-visible{outline:2px solid #C22B54;outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Second action beside a primary.",
+      "html": "<button class=\"ds-btn-outline\">Order a sample kit</button>",
+      "css": ".ds-btn-outline{font-family:Poppins,system-ui,sans-serif;background:#FFFFFF;color:#C22B54;border:1.5px solid #C22B54;border-radius:999px;padding:14px 24px;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,color .2s ease}.ds-btn-outline:hover{background:#C22B54;color:#FFFFFF}.ds-btn-outline:focus-visible{outline:2px solid #C22B54;outline-offset:2px}"
+    },
+    {
+      "name": "Festive Button",
+      "kind": "button",
+      "refersTo": "button-festive",
+      "description": "Shubh Aarambh and festive-campaign actions, on maroon only.",
+      "html": "<div class=\"ds-festive-ground\"><button class=\"ds-btn-festive\">Plan your wedding gifting</button></div>",
+      "css": ".ds-festive-ground{background:#5E1029;padding:24px;border-radius:24px}.ds-btn-festive{font-family:Poppins,system-ui,sans-serif;background:#F5C518;color:#5E1029;border:none;border-radius:999px;padding:14px 24px;min-height:48px;font-size:15px;font-weight:700;cursor:pointer;transition:filter .2s ease}.ds-btn-festive:hover{filter:brightness(1.06)}.ds-btn-festive:focus-visible{outline:2px solid #FBE9C6;outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Shop and finder filters; selected state is tinted with a check.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\">Drinkware</button><button class=\"ds-chip ds-chip-on\" aria-pressed=\"true\">✓ Under ₹500</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap}.ds-chip{font-family:Poppins,system-ui,sans-serif;background:#FFFFFF;color:#1E1B1D;border:1px solid #DCCDD2;border-radius:999px;padding:7px 14px;min-height:38px;font-size:13px;cursor:pointer;transition:border-color .2s ease}.ds-chip:hover{border-color:#C22B54}.ds-chip-on{background:#FBEFF2;color:#A8214A;border:1.5px solid #C22B54;font-weight:600}.ds-chip:focus-visible{outline:2px solid #C22B54;outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with label above, used in quote, booking and checkout forms.",
+      "html": "<label class=\"ds-field\"><span>Work email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field{font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#1E1B1D;max-width:320px}.ds-input{font:inherit;font-weight:400;font-size:14px;height:42px;padding:0 12px;border:1px solid #E3C9D0;border-radius:10px;background:#FFFFFF;color:#1E1B1D}.ds-input:focus-visible{outline:2px solid #C22B54;outline-offset:1px;border-color:#C22B54}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Catalogue card: photo on top, name, price or 'price on request', shortlist action.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\">[Kivart product photo]</div><div class=\"ds-card-body\"><span class=\"ds-card-brand\">KIVART</span><span class=\"ds-card-name\">Vibe+ Bluetooth Speaker</span><span class=\"ds-card-price\">₹1,249 <small>/ unit + GST</small></span><button class=\"ds-card-btn\">Add to shortlist</button></div></article>",
+      "css": ".ds-card{font-family:Poppins,system-ui,sans-serif;background:#FFFFFF;border:1px solid #EBD5DB;border-radius:22px;overflow:hidden;width:260px;display:flex;flex-direction:column}.ds-card-img{aspect-ratio:480/553;background:#EED7DD;display:flex;align-items:center;justify-content:center;color:#6B5A60;font-size:13px}.ds-card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}.ds-card-brand{font-size:11px;font-weight:700;letter-spacing:.14em;color:#6B5A60}.ds-card-name{font-size:15px;font-weight:700;color:#1E1B1D;line-height:1.3}.ds-card-price{font-size:18px;font-weight:800;color:#C22B54}.ds-card-price small{font-size:12px;font-weight:400;color:#6B5A60}.ds-card-btn{font:inherit;margin-top:6px;background:#FFFFFF;color:#C22B54;border:1.5px solid #C22B54;border-radius:999px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer}.ds-card-btn:hover{background:#C22B54;color:#FFFFFF}.ds-card-btn:focus-visible{outline:2px solid #C22B54;outline-offset:2px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky white header with tagline, text links and the primary pill CTA.",
+      "html": "<header class=\"ds-hdr\"><span class=\"ds-logo\">Kivart<em>CORPORATE &amp; WEDDING GIFTING</em></span><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-on\">Shop</a><a href=\"#\">Shubh Aarambh</a><a href=\"#\">Bespoke Gifting</a></nav><a class=\"ds-hdr-cta\" href=\"#\">Get a quote in 24 hrs</a></header>",
+      "css": ".ds-hdr{font-family:Poppins,system-ui,sans-serif;display:flex;align-items:center;gap:24px;justify-content:space-between;background:#FFFFFF;border-bottom:1px solid #EBD5DB;box-shadow:0 2px 12px rgba(30,27,29,0.06);padding:14px 24px}.ds-logo{font-weight:800;font-size:20px;color:#C22B54;display:flex;align-items:center;gap:12px}.ds-logo em{font-style:normal;font-size:11px;letter-spacing:.22em;color:#6B5A60;font-weight:500;border-left:1px solid #EBD5DB;padding-left:12px}.ds-nav{display:flex;gap:26px;font-size:15px;font-weight:500}.ds-nav a{color:#1E1B1D;text-decoration:none;transition:color .2s ease}.ds-nav a:hover,.ds-nav a.ds-on{color:#C22B54}.ds-nav a:focus-visible{outline:2px solid #C22B54;outline-offset:2px}.ds-hdr-cta{background:#C22B54;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;font-size:15px}.ds-hdr-cta:hover{background:#A8214A}"
+    },
+    {
+      "name": "Eyebrow + Section Title",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Signature heading pair: rose eyebrow label above an 800 uppercase title and a light lead.",
+      "html": "<div class=\"ds-sec\"><span class=\"ds-eyebrow\">BESPOKE GIFTING AS A SERVICE</span><h2 class=\"ds-title\">Give us a budget. We send a moodboard.</h2><p class=\"ds-lead\">For product launches, dealer meets, onboarding kits and festive campaigns.</p></div>",
+      "css": ".ds-sec{font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column;gap:8px;max-width:640px;color:#1E1B1D}.ds-eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:#C22B54}.ds-title{margin:0;font-size:36px;line-height:1.05;font-weight:800;text-transform:uppercase}.ds-lead{margin:0;font-size:17px;line-height:1.6;font-weight:300;color:#3D3438}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Festive Showroom",
+    "overview": "**Creative North Star: \"The Festive Showroom\"**\n\nThe site works like the Experience Zone in Rohini: a lit, well-kept showroom where the product wall is the spectacle and everything is in reach. The energy is festive, but it's curated festivity. The real products, photos and videos bring the colour and the celebration. Surfaces, spacing and type stay calm, the way good shelving stays quiet so the goods can speak.\n\nThe mood is **premium and restrained**. Large white and blush surfaces, generous gutters, and one rose accent used with intent. The boldness lives in two places only: heavy uppercase Poppins headlines, and chunky, tactile pill buttons that feel pressable. Everything else steps back. The wedding palette (marigold on maroon, with the Marcellus serif) is the festive accent. It belongs to Shubh Aarambh and to festive campaigns, and it appears as an occasion, not as decoration.",
+    "keyCharacteristics": [
+      "One brand accent, Kivart Rose, on white and blush surfaces with warm ink-grey text.",
+      "Poppins throughout: 800-weight uppercase headlines, light (300) lead copy, bold small-caps labels.",
+      "Fully rounded pills for every action and filter; 22–24px rounded cards and panels.",
+      "Flat surfaces; soft shadows only on things that float (header, menus, drawers).",
+      "Real photography and video carry the colour; the interface stays quiet around them."
+    ],
+    "rules": [
+      {
+        "name": "The One Rose Rule",
+        "body": "Kivart Rose is the only brand accent on corporate pages. A second hue appears only as status (green or red) or as the festive palette.",
+        "section": "colors"
+      },
+      {
+        "name": "The Festive Occasion Rule",
+        "body": "Marigold and maroon may appear anywhere, but only to mark an occasion: Shubh Aarambh, Diwali or a festive campaign. Marigold always sits on maroon, never on white, and never as a general highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Loud-Over-Light Rule",
+        "body": "Headlines are 800 uppercase; the paragraph under them is 300. Never set a headline in mixed case or a lead paragraph in bold.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ceremonial Serif Rule",
+        "body": "Marcellus appears only with the festive palette. On corporate pages, every headline is Poppins.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only-What-Floats Rule",
+        "body": "If an element doesn't overlap other content, it gets no shadow. Cards are separated by borders and tone, not lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Kivart Rose (#C22B54) as the single accent on corporate pages, and use it for actions, active states and eyebrows.",
+      "Do set headlines in Poppins 800 uppercase and lead paragraphs in Poppins 300 at 16–17px with 1.6 line height.",
+      "Do make every button and chip a full pill (999px) at least 44px tall (chips at least 38px).",
+      "Do separate cards with 1px Blush Line borders and tone (white on #FBF4F6), not shadows.",
+      "Do use real product photos, client logos and Kivart's own event footage. Show a calm Blush Mist placeholder when a product has no photo.",
+      "Do use the marigold-on-maroon palette with Marcellus for Shubh Aarambh and festive occasions."
+    ],
+    "donts": [
+      "Don't add sale badges, slashed prices, countdowns or crowded deal grids. Kivart must never look like a discount marketplace.",
+      "Don't use gradient blobs, glassmorphism cards or generic SaaS-landing patterns.",
+      "Don't use stock photography of offices, handshakes or models. Use real products and real events only.",
+      "Don't introduce a second brand hue on corporate pages, or put Marigold on white.",
+      "Don't add shadows to cards or sections that don't float.",
+      "Don't use #9C8F94 or lighter greys for text on white; use Ink Muted (#6B5A60) for secondary text."
+    ]
+  }
+}

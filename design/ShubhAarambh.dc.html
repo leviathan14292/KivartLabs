@@ -18,7 +18,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 @media (max-width:600px){h1{font-size:34px!important;line-height:1.1!important}h2{font-size:24px!important}.kv-pad{padding:24px 20px!important}}
 .kv-burger{display:inline-flex!important;order:3}.kv-mnav{display:flex!important}
 .kv-hdr{flex-wrap:nowrap!important}.kv-cta{order:2;margin-left:auto}
-@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, calc((100% - 1280px) / 2 + 24px))!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
+@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, 5vw)!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
 @media (max-width:900px){.kv-cta{display:none!important}.kv-burger{margin-left:auto}.kv-hdr{padding:10px 16px!important}}
 @media (max-width:600px){.kv-tag{display:none!important}}
 .kv-mnav{position:absolute;top:100%;left:0;right:0;z-index:40;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1) .3s,visibility 0s linear .85s}
@@ -29,14 +29,73 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 .kv-mnav.is-open>:nth-child(1){transition-delay:.12s}.kv-mnav.is-open>:nth-child(2){transition-delay:.2s}.kv-mnav.is-open>:nth-child(3){transition-delay:.28s}.kv-mnav.is-open>:nth-child(4){transition-delay:.36s}.kv-mnav.is-open>:nth-child(5){transition-delay:.44s}.kv-mnav.is-open>:nth-child(6){transition-delay:.52s}
 .kv-mnav>:nth-child(6){transition-delay:0s}.kv-mnav>:nth-child(5){transition-delay:.05s}.kv-mnav>:nth-child(4){transition-delay:.1s}.kv-mnav>:nth-child(3){transition-delay:.15s}.kv-mnav>:nth-child(2){transition-delay:.2s}.kv-mnav>:nth-child(1){transition-delay:.25s}
 @media (prefers-reduced-motion: reduce){.kv-mnav,.kv-mnav>*{transition:none!important}}
+/* Wedding enquiry */
+.sa-enq{background:#5E1029;border:1.5px solid #D9A441;border-radius:28px;padding:32px;color:#FBE9C6}
+.sa-kick{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#F5C518}
+.sa-enqhd h2,.sa-done h2{margin:6px 0 6px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;color:#F5C518;text-wrap:balance}
+.sa-enqhd p,.sa-done p{margin:0;font-size:15px;line-height:1.6;font-weight:300;max-width:620px}
+.sa-enqgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;margin-top:24px;align-items:start}
+.sa-sub{display:block;font-size:13px;font-weight:600;margin-bottom:10px}
+.sa-picks ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sa-picks li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:#7A2532;border-radius:14px;padding:8px 10px 8px 8px}
+.sa-picks img{width:52px;height:52px;border-radius:10px;object-fit:cover;display:block}
+.sa-picks strong{display:block;font-size:14px;color:#FBE9C6}.sa-picks em{display:block;font-style:normal;font-size:12px;color:#EBC9B0}
+.sa-picks button{font:inherit;font-size:13px;background:none;border:none;color:#F5C518;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px}
+.sa-none{margin:0;font-size:14px;line-height:1.6;color:#EBC9B0;border:1px dashed #D9A441;border-radius:14px;padding:14px}
+.sa-form{display:flex;flex-direction:column;gap:12px}
+.sa-fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sa-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.sa-f label{font-size:13px;font-weight:600}.sa-f label em{font-style:normal;font-weight:400;color:#EBC9B0}
+.sa-f input,.sa-f textarea,.sa-f .kvdp-trig{font:inherit;font-size:15px;min-height:46px;padding:0 12px;border:1px solid #D9A441;border-radius:12px;background:#FFFFFF;color:#1E1B1D;width:100%;box-sizing:border-box}
+.sa-f textarea{padding:10px 12px;resize:vertical;line-height:1.5}
+.sa-f input:focus,.sa-f textarea:focus{outline:2px solid #F5C518;outline-offset:1px}
+.sa-err{font-size:13px;color:#FFD6D1}
+.sa-fail{display:flex;flex-direction:column;gap:4px;background:#FFF8F8;color:#3D3438;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5}.sa-fail strong{color:#B3261E}.sa-fail a{color:#C22B54;font-weight:600}
+.sa-send{font:inherit;font-weight:700;font-size:16px;min-height:52px;border:none;border-radius:999px;background:#F5C518;color:#5E1029;cursor:pointer;align-self:flex-start;padding:0 28px}
+.sa-send:focus-visible,.sa-again:focus-visible,.sa-bar:focus-visible{outline:2px solid #FBE9C6;outline-offset:3px}
+.sa-done{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.sa-again{font:inherit;margin-top:10px;background:none;border:1.5px solid #F5C518;color:#F5C518;font-weight:600;padding:0 20px;min-height:44px;border-radius:999px;cursor:pointer}
+.sa-bar{display:none}
+@media (max-width:900px){.sa-enqgrid{grid-template-columns:1fr}.sa-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F5C518;color:#5E1029;text-decoration:none;border-radius:999px;padding:0 20px;min-height:54px;box-shadow:0 10px 30px rgba(30,27,29,0.3);font-size:14px;animation:saUp .35s cubic-bezier(.16,1,.3,1)}}
+@media (max-width:600px){.sa-enq{padding:22px 18px;border-radius:22px}.sa-fgrid{grid-template-columns:1fr}.sa-enqhd h2,.sa-done h2{font-size:26px}.sa-send{align-self:stretch}}
+@keyframes saUp{from{transform:translateY(120%)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){.sa-bar{animation:none}}
+/* Form states shared by the enquiry forms */
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#B3261E!important;background:#FFF8F8!important}
+button:disabled{cursor:progress!important;opacity:.85}
+/* site-nav */
+.kv-dnav{display:none;align-items:center;gap:clamp(14px, 1.8vw, 28px);margin:0 auto 0 clamp(8px, 2vw, 28px);font-size:15px;font-weight:500}
+.kv-dnav a{color:#1E1B1D;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}
+.kv-dnav a:hover,.kv-dnav a:focus-visible{color:#C22B54}
+.kv-dnav a[aria-current="page"]{color:#C22B54;border-bottom-color:#C22B54;font-weight:600}
+@media (min-width:1100px){.kv-hdr .kv-dnav{display:flex!important}.kv-hdr .kv-burger{display:none!important}header .kv-mnav{display:none!important}}
+@media (min-width:1100px) and (max-width:1439px){.kv-hdr .kv-tag{display:none!important}}
+/* /site-nav */
+/* site-footer */
+.kv-fh{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#FFFFFF;margin-bottom:4px}
+.kv-flink{transition:color .2s ease}.kv-flink:hover,.kv-flink:focus-visible{color:#F4C6D3!important}
+@media (max-width:900px){.kv-fgrid{grid-template-columns:1fr 1fr!important}.kv-fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:600px){.kv-fgrid{gap:28px 16px!important;padding:36px 20px 24px!important}.kv-fcta>div{padding:32px 20px!important}.kv-fcta h2{font-size:24px!important}.kv-fbar{padding:16px 20px!important}}
+.kv-soc{transition:background-color .2s ease,border-color .2s ease}.kv-soc:hover,.kv-soc:focus-visible{background-color:#C22B54;border-color:#C22B54!important;color:#FFFFFF!important}
+@media (max-width:600px){.kv-mfull{width:100%!important;align-self:stretch!important}}
+/* /site-footer */
 </style>
 </helmet>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #FBE9C6; background: #8E2F3B; min-height: 100vh">
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #EBD5DB; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(30,27,29,0.06); color: #1E1B1D">
-<div class="kv-hdr" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 16px; align-items: center">
+<div class="kv-hdr" style="max-width: none; margin: 0 auto; padding: 14px max(24px, 5vw); display: flex; gap: 16px; align-items: center">
 <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto"><span class="kv-tag" style="font-size: 11px; letter-spacing: 0.22em; color: #6B5A60; font-weight: 500; border-left: 1px solid #EBD5DB; padding-left: 12px">CORPORATE &amp; WEDDING GIFTING</span></a>
-<a class="kv-cta" href="Bespoke.dc.html" style="background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; font-size: 15px; white-space: nowrap">Enquiry list ({{count}})</a>
+<!-- site-nav -->
+<nav class="kv-dnav" aria-label="Main">
+<a href="Shop.dc.html">Shop</a>
+<a href="Bespoke.dc.html">Bespoke Gifting</a>
+<a href="ShubhAarambh.dc.html" aria-current="page">Shubh Aarambh</a>
+<a href="Partner.dc.html">KataLogKraft</a>
+<a href="Unboxed.dc.html">KivartKlicks</a>
+</nav>
+<!-- /site-nav -->
+<a class="kv-cta" href="#enquiry" style="background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; font-size: 15px; white-space: nowrap">Enquiry list ({{count}})</a>
 <button type="button" class="kv-burger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="font: inherit; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #EBD5DB; background: #FFFFFF; color: #1E1B1D; cursor: pointer; align-items: center; justify-content: center; padding: 0">
 <sc-if value="{{menuShut}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#1E1B1D" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="#C22B54" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
@@ -48,7 +107,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <a href="Bespoke.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px; color: #1E1B1D">Bespoke Gifting</a>
 <a href="Partner.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px; color: #1E1B1D">KataLogKraft</a>
 <a href="Unboxed.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px; color: #1E1B1D">KivartKlicks</a>
-<a class="kv-mcta" href="Bespoke.dc.html" style="margin-top: 14px; background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 20px; border-radius: 999px; text-align: center">Enquiry list ({{count}})</a>
+<a class="kv-mcta" href="#enquiry" onClick="{{closeMenu}}" style="margin-top: 14px; background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 20px; border-radius: 999px; text-align: center">Enquiry list ({{count}})</a>
 </nav>
 </header>
 
@@ -56,19 +115,19 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <img src="/_blob/ba15319ebcee15059ee811f177b2ce8e" alt="Shubh Aarambh Collection artwork with elephants, lotus and peacocks" style="width: 100%; height: 420px; object-fit: cover; display: block">
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<section style="max-width: none; margin: 0 auto; padding: 40px max(24px, 5vw) 0; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <span style="align-self: flex-start; background: #F5C518; color: #5E1029; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; padding: 6px 14px; border-radius: 999px">WEDDING GIFTING · 2026 COLLECTION</span>
 <h1 style="margin: 0; font-family: Marcellus, Georgia, serif; font-size: 56px; line-height: 1.02; font-weight: 400; color: #F5C518">Shubh Aarambh</h1>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; font-weight: 300; max-width: 640px">Heirloom gifting for every wedding ritual, from the first invite to the last thank-you. Silver keepsakes, handcrafted décor, mithai and hampers, curated, branded and delivered by one team.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="Bespoke.dc.html" style="background: #F5C518; color: #5E1029; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px">Plan your wedding gifting</a>
-<a href="Main.dc.html" style="color: #FBE9C6; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FBE9C6">Book an Experience Zone visit</a>
+<a href="#enquiry" style="background: #F5C518; color: #5E1029; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px">Plan your wedding gifting</a>
+<a href="Main.dc.html#experience" style="color: #FBE9C6; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FBE9C6">Book an Experience Zone visit</a>
 </div>
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 0">
+<section style="max-width: none; margin: 0 auto; padding: 32px max(24px, 5vw) 0">
 <div style="display: flex; flex-wrap: wrap; gap: 8px" role="group" aria-label="Filter by ritual">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
 <sc-if value="{{t.active}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{t.pick}}" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; min-height: 42px; border-radius: 999px; border: 1.5px solid #F5C518; background: #F5C518; color: #5E1029; cursor: pointer">{{t.label}}</button></sc-if>
@@ -78,12 +137,12 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <p style="margin: 14px 0 0; font-size: 14px; color: #EBC9B0">{{summary}}</p>
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 20px 24px 72px">
+<section style="max-width: none; margin: 0 auto; padding: 20px max(24px, 5vw) 72px">
 <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
 <div class="kv-pad" style="border: 1.5px dashed #D9A441; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
 <span style="font-family: Marcellus, Georgia, serif; font-size: 26px; color: #F5C518">{{emptyTitle}}</span>
-<span style="font-size: 15px; line-height: 1.6; font-weight: 300; max-width: 620px">We curate these to your guest list, budget and region. Share your brief and we'll send options within 48 hours.</span>
-<a href="Bespoke.dc.html" style="background: #F5C518; color: #5E1029; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">Share your brief</a>
+<span style="font-size: 15px; line-height: 1.6; font-weight: 300; max-width: 620px">We curate these to your guest list, budget and region. Tell us what you need and we'll send options within 48 hours.</span>
+<a href="#enquiry" onClick="{{askAbout}}" style="background: #F5C518; color: #5E1029; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">Ask about {{tabName}}</a>
 </div>
 </sc-if>
 <div class="kv-prod" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
@@ -105,18 +164,83 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<footer style="background: #5E1029; color: #EBC9B0; font-size: 14px">
-<div style="max-width: 1280px; margin: 0 auto; padding: 36px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
-<span>Shubh Aarambh by Kivart · Plot 10, Sector 23, Block C1, Rohini, Delhi 110042</span>
-<span style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap"><a href="tel:+919209700003" style="color: #F5C518">+91 92097 00003</a> <a href="mailto:connect@kivartlabs.com" style="color: #F5C518">connect@kivartlabs.com</a>
-<span style="display: flex; gap: 8px">
-<a href="https://www.instagram.com/kivartlabs" target="_blank" rel="noopener" aria-label="Kivart on Instagram" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #8E2F3B; color: #FBE9C6; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg></a>
-<a href="https://www.facebook.com/kivartlabs/" target="_blank" rel="noopener" aria-label="Kivart on Facebook" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #8E2F3B; color: #FBE9C6; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5h3l.6-3.5h-3.6V7.8c0-.5.4-.8.8-.8H15z"></path></svg></a>
-<a href="https://www.youtube.com/@kivartlabs" target="_blank" rel="noopener" aria-label="Kivart on YouTube" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #8E2F3B; color: #FBE9C6; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"></path></svg></a>
-<a href="https://www.linkedin.com/company/kivartlabs/" target="_blank" rel="noopener" aria-label="Kivart on LinkedIn" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #8E2F3B; color: #FBE9C6; display: inline-flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"></path></svg></a>
-</span></span>
+<!-- WEDDING ENQUIRY: the gifts picked above plus the family's details, sent to the sales team as a Zoho Lead. -->
+<section id="enquiry" style="max-width: none; margin: 0 auto; padding: 0 max(24px, 5vw) 72px; scroll-margin-top: 80px">
+<div class="sa-enq">
+<sc-if value="{{enqForm}}" hint-placeholder-val="{{true}}">
+<div class="sa-enqhd"><span class="sa-kick">YOUR ENQUIRY</span><h2>Tell us about the wedding</h2><p>We call within 2 working hours with options, prices and timelines. No payment now.</p></div>
+<div class="sa-enqgrid">
+<div class="sa-picks">
+<span class="sa-sub">{{enqCountTxt}}</span>
+<sc-if value="{{hasPicks}}" hint-placeholder-val="{{true}}"><ul><sc-for list="{{picks}}" as="g" hint-placeholder-count="2"><li><img src="{{g.img}}" alt=""><span><strong>{{g.name}}</strong><em>{{g.ritual}}</em></span><button type="button" onClick="{{g.remove}}" aria-label="Remove {{g.name}}">Remove</button></li></sc-for></ul></sc-if>
+<sc-if value="{{noPicks}}" hint-placeholder-val="{{false}}"><p class="sa-none">No gifts picked yet. Add some above, or just describe what you need below: we curate mithai, sarees and hampers to order.</p></sc-if>
 </div>
+<div class="sa-form">
+<div class="sa-fgrid"><div class="sa-f"><label for="saname">Full name</label><input id="saname" type="text" value="{{ef.name}}" onChange="{{onEf.name}}" autocomplete="name" aria-invalid="{{einv.name}}"></div><div class="sa-f"><label for="saphone">Phone</label><input id="saphone" type="tel" value="{{ef.phone}}" onChange="{{onEf.phone}}" autocomplete="tel" placeholder="+91" aria-invalid="{{einv.phone}}"></div><div class="sa-f"><label for="saemail">Email <em>Optional</em></label><input id="saemail" type="email" value="{{ef.email}}" onChange="{{onEf.email}}" autocomplete="email" aria-invalid="{{einv.email}}"></div><div class="sa-f"><label for="sacity">Wedding city <em>Optional</em></label><input id="sacity" type="text" value="{{ef.city}}" onChange="{{onEf.city}}"></div><div class="sa-f"><label for="sadate">Wedding date <em>Optional</em></label><input id="sadate" type="date" min="{{today}}" value="{{ef.date}}" onChange="{{onEf.date}}"></div><div class="sa-f"><label for="saguests">Number of guests <em>Optional</em></label><input id="saguests" type="number" value="{{ef.guests}}" onChange="{{onEf.guests}}" min="1" placeholder="e.g. 150"></div></div>
+<div class="sa-f"><label for="sanotes">Rituals, budget or anything else <em>Optional</em></label><textarea id="sanotes" rows="3" value="{{ef.notes}}" onChange="{{onEf.notes}}" placeholder="e.g. Return favours for the sangeet, around ₹1,500 each"></textarea></div>
+<sc-if value="{{enqErr}}" hint-placeholder-val="{{false}}"><span role="alert" class="sa-err">Add your name and a 10-digit phone number so we can call you.</span></sc-if>
+<sc-if value="{{enqFail}}" hint-placeholder-val="{{false}}"><div role="alert" class="sa-fail"><strong>We couldn’t send your enquiry just now.</strong><span>Your picks are still here. Try again, or reach us on <a href="https://wa.me/919209700003" target="_blank" rel="noopener">WhatsApp</a> or <a href="tel:+919209700003">+91 92097 00003</a>.</span></div></sc-if>
+<button type="button" class="sa-send" onClick="{{sendEnq}}" disabled="{{enqSending}}" aria-busy="{{enqBusy}}">{{sendLabel}}</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{enqDone}}" hint-placeholder-val="{{false}}">
+<div class="sa-done" role="status"><span class="sa-kick">ENQUIRY RECEIVED · {{enqRef}}</span><h2>Thank you, we’ll call you soon</h2><p>{{doneTxt}}</p><button type="button" class="sa-again" onClick="{{enqAgain}}">Start another enquiry</button></div>
+</sc-if>
+</div>
+</section>
+
+<sc-if value="{{showBar}}" hint-placeholder-val="{{false}}"><a class="sa-bar" href="#enquiry"><span>{{barTxt}}</span><strong>Send enquiry →</strong></a></sc-if>
+
+<!-- site-footer -->
+<footer class="kv-foot" style="background: #1E1B1D; color: #CFC3C7; font-size: 14px; overflow: hidden">
+<div class="kv-fcta" style="background: #C22B54; color: #FFFFFF">
+<div style="max-width: none; margin: 0 auto; padding: 44px max(24px, 5vw); display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #FBEFF2">READY WHEN YOU ARE</span>
+<h2 style="margin: 8px 0 0; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.05; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Let’s plan your next gifting moment.</h2></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a class="kv-mfull" href="Bespoke.dc.html" style="background: #FFFFFF; color: #C22B54; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Get a quote in 24 hrs</a>
+<a class="kv-mfull" href="Main.dc.html#experience" style="background: transparent; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Book an Experience Zone visit</a>
+</div>
+</div>
+</div>
+<div class="kv-fgrid" style="max-width: none; margin: 0 auto; padding: 52px max(24px, 5vw) 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto; align-self: flex-start"><span style="line-height: 1.6; max-width: 300px">Made in India, for the world. Crafted gifts, homegrown tech and the brands you love, all from one partner.</span>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px"><span style="color: #FFFFFF; font-weight: 600; font-size: 13px">Follow us · @kivartlabs</span>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a href="https://www.instagram.com/kivartlabs" target="_blank" rel="noopener" aria-label="Kivart on Instagram" class="kv-soc" style="width: 42px; height: 42px; border-radius: 999px; border: 1px solid #4A4246; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"></circle></svg></a>
+<a href="https://www.facebook.com/kivartlabs/" target="_blank" rel="noopener" aria-label="Kivart on Facebook" class="kv-soc" style="width: 42px; height: 42px; border-radius: 999px; border: 1px solid #4A4246; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5h3l.6-3.5h-3.6V7.8c0-.5.4-.8.8-.8H15z"></path></svg></a>
+<a href="https://www.youtube.com/@kivartlabs" target="_blank" rel="noopener" aria-label="Kivart on YouTube" class="kv-soc" style="width: 42px; height: 42px; border-radius: 999px; border: 1px solid #4A4246; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"></path></svg></a>
+<a href="https://www.linkedin.com/company/kivartlabs/" target="_blank" rel="noopener" aria-label="Kivart on LinkedIn" class="kv-soc" style="width: 42px; height: 42px; border-radius: 999px; border: 1px solid #4A4246; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"></path></svg></a>
+</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">SHOP</span>
+<a class="kv-flink" href="Shop.dc.html?grp=Tech+%26+Gadgets" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Tech &amp; Gadgets</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Drinkware" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Drinkware</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Home+D%C3%A9cor" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Home Décor</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Pooja+%26+Spiritual" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Pooja &amp; Spiritual</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Sets+%26+Hampers" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Sets &amp; Hampers</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Cards" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Cards</a>
+<a class="kv-flink" href="ShubhAarambh.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Shubh Aarambh weddings</a>
+<a class="kv-flink" href="Main.dc.html#sample-kits" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Sample kits</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">COMPANY</span>
+<a class="kv-flink" href="Bespoke.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Bespoke Gifting</a>
+<a class="kv-flink" href="Main.dc.html#experience" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Experience Zone</a>
+<a class="kv-flink" href="Partner.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">KataLogKraft for partners</a>
+<a class="kv-flink" href="Unboxed.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">KivartKlicks</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">CONTACT</span>
+<span style="line-height: 1.55">Plot 10, Sector 23, Block C1, Rohini, Delhi 110042</span>
+<a class="kv-flink" href="tel:+919209700003" style="color: #CFC3C7; text-decoration: none">+91 92097 00003</a>
+<a class="kv-flink" href="mailto:connect@kivartlabs.com" style="color: #CFC3C7; text-decoration: none">connect@kivartlabs.com</a>
+<span style="font-size: 13px; color: #9C8F94">Mon–Sat, 10 AM–7 PM</span>
+</div>
+</div>
+<div class="kv-fbar" style="max-width: none; margin: 0 auto; padding: 18px max(24px, 5vw); border-top: 1px solid #3D3438; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 13px; color: #9C8F94; box-sizing: border-box"><span>© 2026 Kivart Labs. All rights reserved.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a class="kv-flink" href="https://kivartlabs.com/policies/privacy-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Privacy &amp; Cookies</a><a class="kv-flink" href="https://kivartlabs.com/policies/terms-of-service" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Terms &amp; Conditions</a><a class="kv-flink" href="https://kivartlabs.com/pages/shipping-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Shipping Policy</a><a class="kv-flink" href="https://kivartlabs.com/policies/refund-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Return &amp; Refund</a></span></div>
+<div aria-hidden="true" style="max-width: none; margin: 12px auto 0; padding: 0 max(24px, 5vw); box-sizing: border-box; line-height: 0"><img src="/_blob/6189322c7ee5cc7b1b5c65bd6f2508ca" alt="" style="width: 100%; height: auto; display: block; margin-bottom: -2%; user-select: none"></div>
 </footer>
+<!-- /site-footer -->
 
 </div>
 </x-dc>
@@ -127,7 +251,7 @@ const GIFTS = [
 { id: 'royal-affair', name: 'The Royal Affair', ritual: 'Return Favours', img: B + '8cfe2af752c900fbfec80f9ae74140ca', blurb: 'A silver set for welcoming the families, paired with rich dry fruits and Indian sweets.', inside: 'Silver thali, bell, spoon, agarbatti stand, 2 bowls' },
 { id: 'heritage-blessings', name: 'Heritage Blessings', ritual: 'Return Favours', img: B + '6a8dc2c2a1a234e740e6090d9a4b2b62', blurb: 'A silver gift set for grand weddings, housewarmings and auspicious occasions.', inside: 'Carved silver thali, 2 bowls, spoon, Lakshmi and Ganesh idols' },
 { id: 'guardians', name: 'Guardians of Prosperity', ritual: 'Return Favours', img: B + '2cef22e16bf523e3799e1330018ae4a1', blurb: 'Handcrafted elephants that stand for prosperity, wisdom and abundance.', inside: 'Elephant trio, heritage story card, emerald satin box' },
-{ id: 'treasure', name: 'Treasure of Happiness', ritual: 'Return Favours', img: B + 'b90261b3ecddad111f617cef107f5db8', blurb: 'Traditional mithai and dry fruits in festive packaging.', inside: 'California almonds, gulab gur shakkar, chana burfi, golden tin, potli bag' },
+{ id: 'treasure', name: 'Treasure of Happiness', ritual: 'Return Favours', img: B + 'b90261b3ecddad111f617cef107f5db8', blurb: 'Traditional mithai and dry fruits in festive packaging.', inside: 'California almonds, gulab gur shakkar, chana burfi, golden tin, potli bag', also: ['Assorted Mithai'] },
 { id: 'aabhar', name: 'Aabhar – The Gift of Tradition', ritual: 'Return Favours', img: B + 'f403f3549fcfb98150c10591366fd618', blurb: 'Decorative keepsakes inspired by India\'s artistic heritage.', inside: 'Hariba sweets, 2 dry fruit boxes, Jaipur candle, presentation box' },
 { id: 'festive-serenity', name: 'Festive Serenity Hamper', ritual: 'Return Favours', img: B + '3a50d00b52940016cb4de44f9d791da8', blurb: 'A calm, earthy hamper with handcrafted décor and wholesome treats.', inside: 'Farmley date bites, clay trinket tray, incense set, plantable seeds' },
 { id: 'divine-blessings', name: 'Divine Blessings', ritual: 'Return Favours', img: B + 'ba3e3b4a68caefb737cf2134d0d4b7c1', blurb: 'Modern Kivart tech meets traditional décor and festive sweets.', inside: 'Kivart Vibe+ speaker, 3-in-1 wireless charger, golden diya, décor piece, sweets' },
@@ -140,25 +264,70 @@ const GIFTS = [
 { id: 'golden-grace', name: 'The Glow of Golden Grace', ritual: 'Return Favours', img: B + '851915d47cd6c68a15bfd9b55db63c3f', blurb: 'A peach-toned diya and candle stand with elephant dry fruit boxes.', inside: 'Candle / diya stand, 2 elephant-shaped dry fruit boxes' },
 { id: 'royal-indulgence', name: 'The Royal Indulgence', ritual: 'Return Favours', img: B + '109669f7584889866618c5105c996240', blurb: 'Silver-toned platters and golden accents in a keepsake box.', inside: '3 silver-toned platters, 2 dry fruit boxes, 2 pumpkin seed boxes' },
 { id: 'roshan', name: 'Roshan Parampara', ritual: 'Return Favours', img: B + 'b3dde0bb47a7c56384cf9b274fe1299d', blurb: 'Hammered copper craftsmanship with everyday utility.', inside: 'Copper water dispenser with tap, peacock copper bottle' },
-{ id: 'royal-crest', name: 'The Royal Crest', ritual: 'Return Favours', img: B + '41e4cf9e3857c60f1be64e3223e82bb4', blurb: 'A luxurious cutlery collection for the newlyweds\' new home.', inside: '90-piece cutlery set, navy-blue presentation box' }
+{ id: 'royal-crest', name: 'The Royal Crest', ritual: 'Return Favours', img: B + '41e4cf9e3857c60f1be64e3223e82bb4', blurb: 'A luxurious cutlery collection for the newlyweds\' new home.', inside: '90-piece cutlery set, navy-blue presentation box' },
+{ id: 'silver-basket', name: 'Silver Filigree Basket', ritual: 'Fruit Baskets', img: B + '3d324c2e1c7878d7733e3f5c3c7e9658', blurb: 'A round silver basket with floral filigree and a raised rim, filled with seasonal fruit for the ritual.', inside: 'Silver filigree basket, seasonal fruit filled to order' },
+{ id: 'green-gold-basket', name: 'Pastel Green-Gold Basket', ritual: 'Fruit Baskets', img: B + '123ec7ec14e447f314f09ca760155c08', blurb: 'A pastel green basket with gold trim and an arched handle, easy to carry from home to home.', inside: 'Green-gold basket with handle, seasonal fruit filled to order' },
+{ id: 'palace-trays', name: 'Palace Procession Trays', ritual: 'Fruit Baskets', img: B + 'e87b73b87362c4b2ccf7450c21bdb04b', blurb: 'Three nesting trays painted with a royal procession, for fruit, mithai and sagan platters.', inside: '3 nesting trays, antique gold borders, side grip handles' },
+{ id: 'raj-abhishek', name: 'Raj Abhishek Box', ritual: 'Assorted Mithai', img: B + 'e8a22fbe65d6e520b392cef0104a4f6e', blurb: 'A grand festive box of sweets and puja essentials for welcoming the families.', inside: 'Sweets, aagman diya and ghanti, puja essentials, attar, evil eye shield' },
+{ id: 'resham-rani', name: 'Resham Rani Kanjivaram', ritual: 'Kanjivaram Sarees', img: B + '421c95bd5ef5e0ea26629619e368afc3', blurb: 'A Kanjivaram weave saree with intricate zari detailing and a contrasting border.', inside: 'Kanjivaram saree, zari work, contrasting border' }
 ];
 const RITUALS = ['All gifts', 'First Invites', 'Return Favours', 'Fruit Baskets', 'Assorted Mithai', 'Kanjivaram Sarees'];
 const slug = (r) => r.toLowerCase().replace(/[^a-z]+/g, '-');
 const tabFromHash = () => { try { const h = (window.location.hash || '').slice(1); return RITUALS.find(r => slug(r) === h) || 'All gifts'; } catch (e) { return 'All gifts'; } };
 function menuVals(self) { const m = !!self.state.menu; return { menuOpen: m, menuShut: !m, menuCls: m ? 'is-open' : '', menuLabel: m ? 'Close menu' : 'Open menu', toggleMenu: () => self.setState({ menu: !m }) }; }
+function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const SA_LIST_KEY = 'kv-sa-enquiry-list';
+const EF_BLANK = { name: '', phone: '', email: '', city: '', date: '', guests: '', notes: '' };
 class Component extends DCLogic {
-constructor(p){ super(p); this.state = { tab: tabFromHash(), list: [] }; }
+constructor(p){ super(p); this.state = { tab: 'All gifts', list: [], ef: Object.assign({}, EF_BLANK), einv: {}, enqErr: false, enqFail: false, enqSending: false, enqDone: false, enqRef: '', enqSent: null, barHidden: false }; try { if (window.location.hash && window.location.hash !== '#enquiry') this.setState({ tab: tabFromHash() }); } catch (e) {} }
+componentDidMount() {
+  super.componentDidMount();
+  // The enquiry list is kept in the browser, so it survives moving to another page, a refresh or a second tab.
+  try { const saved = JSON.parse(window.localStorage.getItem(SA_LIST_KEY) || '[]'); const ok = Array.isArray(saved) ? saved.filter(id => GIFTS.some(g => g.id === id)) : []; if (ok.length) this.setState({ list: ok }); } catch (e) {}
+  this._onStorage = (e) => { if (e.key !== SA_LIST_KEY) return; try { const v = JSON.parse(e.newValue || '[]'); this.setState({ list: Array.isArray(v) ? v.filter(id => GIFTS.some(g => g.id === id)) : [] }); } catch (err) {} };
+  try { window.addEventListener('storage', this._onStorage); } catch (e) {}
+  // Hide the phone's sticky enquiry bar while the enquiry form itself is on screen.
+  try { const el = document.getElementById('enquiry'); if (el && window.IntersectionObserver) { this._io = new IntersectionObserver(es => this.setState({ barHidden: es[0].isIntersecting }), { rootMargin: '0px 0px -30% 0px' }); this._io.observe(el); } } catch (e) {}
+}
+componentDidUpdate(pp, ps) { if (ps && ps.list !== this.state.list) { try { window.localStorage.setItem(SA_LIST_KEY, JSON.stringify(this.state.list)); } catch (e) {} } }
+componentWillUnmount() { super.componentWillUnmount(); try { this._io && this._io.disconnect(); window.removeEventListener('storage', this._onStorage); } catch (e) {} }
 renderVals() {
 const s = this.state;
-const shown = GIFTS.filter(g => s.tab === 'All gifts' || g.ritual === s.tab);
-const items = shown.map(g => { const inList = s.list.includes(g.id); return Object.assign({}, g, { ritualUpper: g.ritual.toUpperCase(), inList, notInList: !inList, toggle: () => this.setState({ list: inList ? s.list.filter(x => x !== g.id) : s.list.concat([g.id]) }) }); });
+const shown = GIFTS.filter(g => s.tab === 'All gifts' || g.ritual === s.tab || (g.also || []).includes(s.tab));
+const items = shown.map(g => { const inList = s.list.includes(g.id); return Object.assign({}, g, { ritualUpper: (s.tab === 'All gifts' ? g.ritual : s.tab).toUpperCase(), inList, notInList: !inList, toggle: () => this.setState({ list: inList ? s.list.filter(x => x !== g.id) : s.list.concat([g.id]), enqDone: false }) }); });
 const empty = items.length === 0;
+const picked = s.list.map(id => GIFTS.find(g => g.id === id)).filter(Boolean);
+const ef = s.ef;
+const onEf = Object.keys(EF_BLANK).reduce((o, k) => { o[k] = (e) => this.setState({ ef: Object.assign({}, this.state.ef, { [k]: e.target.value }), enqFail: false, einv: Object.assign({}, this.state.einv, { [k]: false }) }); return o; }, {});
+const n = picked.length;
 return {
 ...menuVals(this),
-tabs: RITUALS.map(r => ({ label: r, active: s.tab === r, idle: s.tab !== r, pick: () => this.setState({ tab: r }) })),
-items, empty, count: s.list.length,
-emptyTitle: s.tab + ', curated on request',
-summary: empty ? '' : (s.tab === 'All gifts' ? GIFTS.length + ' gifts across First Invites and Return Favours. Prices on request.' : items.length + (items.length === 1 ? ' gift' : ' gifts') + ' for ' + s.tab + '.')
+tabs: RITUALS.map(r => ({ label: r, active: s.tab === r, idle: s.tab !== r, pick: () => { this.setState({ tab: r }); try { const L = window.location; if (!/\.dc\.html$/.test(L.pathname)) window.history.replaceState(window.history.state, '', L.pathname + L.search + (r === 'All gifts' ? '' : '#' + slug(r))); } catch (e) {} } })),
+items, empty, count: n, closeMenu: () => this.setState({ menu: false }),
+emptyTitle: s.tab + ', curated on request', tabName: s.tab.toLowerCase(),
+askAbout: () => { if (!ef.notes.trim()) this.setState({ ef: Object.assign({}, ef, { notes: s.tab + ': ' }) }); },
+summary: empty ? '' : (s.tab === 'All gifts' ? GIFTS.length + ' gifts across every ritual. Prices on request.' : items.length + (items.length === 1 ? ' gift' : ' gifts') + ' for ' + s.tab + '.'),
+// enquiry
+today: todayStr(), ef, onEf, einv: { name: !!s.einv.name, phone: !!s.einv.phone, email: !!s.einv.email },
+picks: picked.map(g => ({ name: g.name, ritual: g.ritual, img: g.img, remove: () => this.setState({ list: this.state.list.filter(x => x !== g.id) }) })),
+hasPicks: n > 0, noPicks: n === 0, enqCountTxt: n ? n + (n === 1 ? ' gift' : ' gifts') + ' in your enquiry' : 'Your picks',
+enqForm: !s.enqDone, enqDone: s.enqDone, enqRef: s.enqRef, enqErr: s.enqErr, enqFail: s.enqFail,
+enqSending: s.enqSending, enqBusy: s.enqSending ? 'true' : 'false', sendLabel: s.enqSending ? 'Sending…' : 'Send wedding enquiry',
+showBar: n > 0 && !s.enqDone && !s.barHidden, barTxt: n + (n === 1 ? ' gift' : ' gifts') + ' in your enquiry',
+doneTxt: s.enqSent ? 'We have ' + s.enqSent + '. Our team will call ' + (s.enqPhone || 'you') + ' within 2 working hours (Mon–Sat, 10 AM–7 PM) with options and prices.' : '',
+sendEnq: () => {
+  if (s.enqSending) return;
+  const inv = { name: !ef.name.trim(), phone: ef.phone.replace(/\D/g, '').length < 10, email: !!ef.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ef.email.trim()) };
+  const bad = ['name', 'phone', 'email'].find(k => inv[k]);
+  if (bad) { this.setState({ enqErr: true, einv: inv }); try { requestAnimationFrame(() => { const el = document.getElementById('sa' + bad); if (el) el.focus(); }); } catch (e) {} return; }
+  this.setState({ enqSending: true, enqErr: false, enqFail: false, einv: {} });
+  const body = { kind: 'wedding', name: ef.name, phone: ef.phone, email: ef.email, city: ef.city, items: picked.map(g => g.name + ' · ' + g.ritual), details: [['Wedding date', ef.date], ['Guests', ef.guests], ['Notes', ef.notes]], fields: { weddingDate: ef.date, guests: ef.guests, notes: ef.notes } };
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { this.setState({ enqSending: false, enqDone: true, enqRef: d.ref || '', enqPhone: ef.phone, enqSent: n ? 'your enquiry for ' + n + (n === 1 ? ' gift' : ' gifts') : 'your enquiry', list: [] }); try { document.getElementById('enquiry').scrollIntoView({ block: 'start' }); } catch (e) {} })
+    .catch(() => this.setState({ enqSending: false, enqFail: true }));
+},
+enqAgain: () => this.setState({ enqDone: false, ef: Object.assign({}, EF_BLANK, { name: ef.name, phone: ef.phone, email: ef.email }) })
 };
 }
 }

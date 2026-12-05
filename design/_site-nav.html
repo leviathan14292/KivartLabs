@@ -1,0 +1,19 @@
+<!-- The desktop header links. scripts/port_design.py copies them into every artboard's header between the
+     site-nav markers (markup) and the site-nav CSS markers (styles), and marks the current page's link.
+     From 1100px wide these links replace the menu button; below that the menu button and drop-down menu are used.
+     Edit it here, then run npm run port-design. -->
+<style>
+.kv-dnav{display:none;align-items:center;gap:clamp(14px, 1.8vw, 28px);margin:0 auto 0 clamp(8px, 2vw, 28px);font-size:15px;font-weight:500}
+.kv-dnav a{color:#1E1B1D;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}
+.kv-dnav a:hover,.kv-dnav a:focus-visible{color:#C22B54}
+.kv-dnav a[aria-current="page"]{color:#C22B54;border-bottom-color:#C22B54;font-weight:600}
+@media (min-width:1100px){.kv-hdr .kv-dnav{display:flex!important}.kv-hdr .kv-burger{display:none!important}header .kv-mnav{display:none!important}}
+@media (min-width:1100px) and (max-width:1439px){.kv-hdr .kv-tag{display:none!important}}
+</style>
+<nav class="kv-dnav" aria-label="Main">
+<a href="Shop.dc.html">Shop</a>
+<a href="Bespoke.dc.html">Bespoke Gifting</a>
+<a href="ShubhAarambh.dc.html">Shubh Aarambh</a>
+<a href="Partner.dc.html">KataLogKraft</a>
+<a href="Unboxed.dc.html">KivartKlicks</a>
+</nav>

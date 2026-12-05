@@ -38,16 +38,15 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 @media print{body *{visibility:hidden!important}.kv-slpanel,.kv-slpanel *{visibility:visible!important}.kv-slpanel{position:absolute!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100%!important;max-height:none!important;box-shadow:none!important;animation:none!important}.kv-slpanel>div{overflow:visible!important}.kv-noprint{display:none!important}.kv-printonly{display:block!important}}
 .kv-dettog{display:none!important}
 @media (max-width:600px){.kv-prod{display:block!important;column-count:2;column-gap:10px}.kv-prod>div{display:inline-flex!important;width:100%;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 10px;vertical-align:top}.kv-dettog{display:inline-block!important}.kv-det{display:none!important}.kv-det.is-open{display:flex!important}.kv-prod>div{border-radius:16px!important}.kv-prod>div>div:last-child{padding:10px 10px 12px!important;gap:4px!important}.kv-pname{font-size:13px!important;line-height:1.25!important}.kv-prod [style*="font-size: 22px"]{font-size:16px!important}.kv-prod [style*="text-decoration: line-through"]{font-size:11px!important}.kv-prod [style*="letter-spacing: 0.08em"]{font-size:10px!important}.kv-prod button[style*="width: 100%"]{min-height:36px!important;font-size:12px!important;padding:6px 8px!important}.kv-prod [style*="Deal price per unit"]{display:none}}
-.kv-fh{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#FFFFFF;margin-bottom:4px}
-.kv-flink{transition:color .2s ease}.kv-flink:hover,.kv-flink:focus-visible{color:#F4C6D3!important}
-@media (max-width:900px){.kv-fgrid{grid-template-columns:1fr 1fr!important}.kv-fgrid>div:first-child{grid-column:1/-1}}
-@media (max-width:600px){.kv-fgrid{gap:28px 16px!important;padding:36px 20px 24px!important}.kv-fcta>div{padding:32px 20px!important}.kv-fcta h2{font-size:24px!important}.kv-fbar{padding:16px 20px!important}}
-.kv-soc{transition:background-color .2s ease,border-color .2s ease}.kv-soc:hover,.kv-soc:focus-visible{background-color:#C22B54;border-color:#C22B54!important;color:#FFFFFF!important}
 @media (max-width:600px){.kv-heye{display:none!important}.kv-hh1{font-size:32px!important;line-height:1!important}}
-@media (max-width:600px){.kv-mfull{width:100%!important;align-self:stretch!important}}
 .kv-hero2 video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .kv-hero2 video::-webkit-media-controls{display:none!important}
 .kv-hcontent{text-shadow:0 1px 14px rgba(0,0,0,0.35)}
+.kv-paths{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kv-path{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.85);background:rgba(30,27,29,0.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;text-shadow:none;white-space:nowrap;box-sizing:border-box;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.kv-path:hover,.kv-path:focus-visible{background:#FFFFFF;border-color:#FFFFFF;color:#C22B54}
+@media (max-width:600px){.kv-paths{gap:6px;flex-wrap:nowrap}.kv-path{min-height:40px;padding:0 11px;font-size:13px}.kv-hero2 .kv-hrot{display:none!important}}
+@media (prefers-reduced-motion: reduce){.kv-path{transition:none!important}}
 @media (max-width:600px){
 .kv-hide-m{display:none}
 .kv-hero2 .kv-hov{background:linear-gradient(180deg, rgba(30,27,29,0.15) 0%, rgba(30,27,29,0) 45%, rgba(60,10,26,0.55) 72%, rgba(40,8,18,0.9) 100%)!important}
@@ -102,10 +101,18 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 .kv-date::-webkit-datetime-edit-fields-wrapper{padding:0}
 .kv-date::-webkit-calendar-picker-indicator{margin:0 0 0 auto;align-self:center}
 @media (max-width:600px){.kv-bk{padding:18px 16px!important;border-radius:18px!important}}
+@keyframes kvBkIn{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes kvBkItem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes kvBkPhoto{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+.kv-bk{animation:kvBkIn .5s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 60%}
+.kv-bk>*{animation:kvBkItem .4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--kv-i,0) * 35ms)}
+.kv-bk>:nth-child(2){--kv-i:1}.kv-bk>:nth-child(3){--kv-i:2}.kv-bk>:nth-child(4){--kv-i:3}.kv-bk>:nth-child(5){--kv-i:4}.kv-bk>:nth-child(6){--kv-i:5}.kv-bk>:nth-child(7){--kv-i:6}.kv-bk>:nth-child(8){--kv-i:7}.kv-bk>:nth-child(9){--kv-i:8}.kv-bk>:nth-child(n+10){--kv-i:9}
+.kv-bkphoto{animation:kvBkPhoto .45s ease-out both}
+@media (prefers-reduced-motion: reduce){.kv-bk,.kv-bk>*,.kv-bkphoto{animation:none!important}}
 .kv-statnum{font-size:clamp(26px, 3.4vw, 36px)!important;line-height:1.1;overflow-wrap:anywhere}
-.kv-nav{display:none!important}.kv-burger{display:inline-flex!important;order:3}.kv-mnav{display:flex!important}
+.kv-burger{display:inline-flex!important;order:3}.kv-mnav{display:flex!important}
 .kv-hdr{justify-content:flex-start!important;flex-wrap:nowrap!important}.kv-cta{order:2;margin-left:auto}
-@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, calc((100% - 1280px) / 2 + 24px))!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
+@media (min-width:901px){.kv-mnav{left:auto!important;width:340px;right:max(24px, 5vw)!important;border-radius:0 0 20px 20px;border-left:1px solid #EBD5DB;border-right:1px solid #EBD5DB}.kv-mcta{display:none!important}}
 @media (max-width:900px){.kv-cta{display:none!important}.kv-burger{margin-left:auto}.kv-hdr{padding:10px 16px!important}}
 @media (max-width:600px){.kv-tag{display:none!important}}
 .kv-mnav{position:absolute;top:100%;left:0;right:0;z-index:40;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1) .3s,visibility 0s linear .85s}
@@ -121,30 +128,66 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 .kv-megalink:hover,.kv-megalink:focus-visible{color:#C22B54!important;text-decoration:underline}
 @media (max-width:1024px){.kv-mega{grid-template-columns:1fr!important}.kv-megaside{border-left:none!important;border-top:1px solid #EBD5DB}.kv-megacats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:600px){.kv-megacats{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:16px!important;gap:14px!important}.kv-megaside{padding:16px!important}.kv-catview h2{font-size:24px!important}}
+.kv-sl{border:1.5px solid #E3C9D0;background:#FFFFFF;color:#C22B54;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.kv-sl:hover{background:#C22B54;border-color:#C22B54;color:#FFFFFF}
+.kv-sl:focus-visible{outline:2px solid #C22B54;outline-offset:2px}
+.kv-sl.kv-sl-on{background:#C22B54;border-color:#C22B54;color:#FFFFFF}
+.kv-sl.kv-sl-on:hover{background:#A8214A;border-color:#A8214A}
+@media (prefers-reduced-motion: reduce){.kv-sl{transition:none}}
+.kv-reelplay{position:absolute;left:12px;bottom:12px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(30,27,29,0.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFFFFF;font:inherit;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:0 14px 0 11px;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,opacity .2s ease,transform .2s ease}
+.kv-reeldur{font-weight:400;opacity:.85}
+.kv-reelbox video{cursor:pointer}.kv-reelbox[data-playing] video{cursor:auto}
+.kv-reelbox:hover .kv-reelplay,.kv-reelplay:focus-visible{background:#C22B54;border-color:#C22B54}
+.kv-reelplay:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+.kv-reelbox[data-playing] .kv-reelplay{opacity:0;transform:translateY(4px);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.kv-reelplay{transition:none}}
+.kv-me{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:#1E5E36;background:#EEF6F1;border-radius:10px;padding:8px 12px}
+.kv-meclear{font:inherit;font-size:12px;background:none;border:none;padding:0;color:#C22B54;text-decoration:underline;cursor:pointer}
+/* Form states shared by the enquiry forms */
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#B3261E!important;background:#FFF8F8!important}
+button:disabled{cursor:progress!important;opacity:.85}
+/* site-nav */
+.kv-dnav{display:none;align-items:center;gap:clamp(14px, 1.8vw, 28px);margin:0 auto 0 clamp(8px, 2vw, 28px);font-size:15px;font-weight:500}
+.kv-dnav a{color:#1E1B1D;text-decoration:none;white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent;transition:color .2s ease,border-color .2s ease}
+.kv-dnav a:hover,.kv-dnav a:focus-visible{color:#C22B54}
+.kv-dnav a[aria-current="page"]{color:#C22B54;border-bottom-color:#C22B54;font-weight:600}
+@media (min-width:1100px){.kv-hdr .kv-dnav{display:flex!important}.kv-hdr .kv-burger{display:none!important}header .kv-mnav{display:none!important}}
+@media (min-width:1100px) and (max-width:1439px){.kv-hdr .kv-tag{display:none!important}}
+/* /site-nav */
+/* site-footer */
+.kv-fh{font-size:12px;font-weight:700;letter-spacing:0.16em;color:#FFFFFF;margin-bottom:4px}
+.kv-flink{transition:color .2s ease}.kv-flink:hover,.kv-flink:focus-visible{color:#F4C6D3!important}
+@media (max-width:900px){.kv-fgrid{grid-template-columns:1fr 1fr!important}.kv-fgrid>div:first-child{grid-column:1/-1}}
+@media (max-width:600px){.kv-fgrid{gap:28px 16px!important;padding:36px 20px 24px!important}.kv-fcta>div{padding:32px 20px!important}.kv-fcta h2{font-size:24px!important}.kv-fbar{padding:16px 20px!important}}
+.kv-soc{transition:background-color .2s ease,border-color .2s ease}.kv-soc:hover,.kv-soc:focus-visible{background-color:#C22B54;border-color:#C22B54!important;color:#FFFFFF!important}
+@media (max-width:600px){.kv-mfull{width:100%!important;align-self:stretch!important}}
+/* /site-footer */
 </style>
 </helmet>
 <div style="font-family: Poppins, system-ui, sans-serif; color: #1E1B1D; background: #FBF4F6; min-height: 100vh">
 
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #EBD5DB; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 12px rgba(30,27,29,0.06)">
-<div class="kv-hdr" style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="Main.dc.html" onClick="{{logoHome}}" aria-label="Kivart home" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto"><span class="kv-tag" style="font-size: 11px; letter-spacing: 0.22em; color: #6B5A60; font-weight: 500; border-left: 1px solid #EBD5DB; padding-left: 12px">CORPORATE &amp; WEDDING GIFTING</span></a>
+<div class="kv-hdr" style="max-width: none; margin: 0 auto; padding: 14px max(24px, 5vw); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="Main.dc.html" aria-label="Kivart home" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto"><span class="kv-tag" style="font-size: 11px; letter-spacing: 0.22em; color: #6B5A60; font-weight: 500; border-left: 1px solid #EBD5DB; padding-left: 12px">CORPORATE &amp; WEDDING GIFTING</span></a>
+<!-- site-nav -->
+<nav class="kv-dnav" aria-label="Main">
+<a href="Shop.dc.html">Shop</a>
+<a href="Bespoke.dc.html">Bespoke Gifting</a>
+<a href="ShubhAarambh.dc.html">Shubh Aarambh</a>
+<a href="Partner.dc.html">KataLogKraft</a>
+<a href="Unboxed.dc.html">KivartKlicks</a>
+</nav>
+<!-- /site-nav -->
 <button type="button" class="kv-burger" onClick="{{toggleMenu}}" aria-label="{{menuLabel}}" aria-expanded="{{menuOpen}}" style="font: inherit; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #EBD5DB; background: #FFFFFF; color: #1E1B1D; cursor: pointer; align-items: center; justify-content: center; padding: 0">
 <sc-if value="{{menuShut}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="#1E1B1D" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="#C22B54" stroke-width="2" stroke-linecap="round" fill="none"></path></svg></sc-if>
 </button>
-<nav class="kv-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500">
-<button type="button" onClick="{{goShopNav}}" style="font: inherit; font-weight: 500; font-size: 15px; background: none; border: none; padding: 0; cursor: pointer; color: {{shopNavColor}}">Shop</button>
-<button type="button" onClick="{{goShubhAll}}" style="font: inherit; font-weight: 500; font-size: 15px; background: none; border: none; padding: 0; cursor: pointer; color: {{shubhNavColor}}">Shubh Aarambh</button>
-<a href="Bespoke.dc.html" style="text-decoration: none">Bespoke Gifting</a>
-<a href="Partner.dc.html" style="text-decoration: none">KataLogKraft</a>
-<a href="Unboxed.dc.html" style="text-decoration: none">KivartKlicks</a>
-</nav>
 <a class="kv-cta" href="Bespoke.dc.html" style="background: #C22B54; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 999px; font-size: 15px">Get a quote in 24 hrs</a>
 </div>
 <nav class="kv-mnav {{menuCls}}" aria-label="Main menu" aria-hidden="{{menuShut}}" style="flex-direction: column; border-top: 1px solid #EBD5DB; border-bottom: 1px solid #EBD5DB; padding: 8px 16px 18px; font-size: 16px; font-weight: 500; background: #FFFFFF; box-shadow: 0 18px 30px rgba(30,27,29,0.14)">
-<button type="button" onClick="{{mShop}}" style="font: inherit; text-align: left; background: none; border: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px; cursor: pointer; color: {{shopNavColor}}">Shop</button>
-<button type="button" onClick="{{mShubh}}" style="font: inherit; text-align: left; background: none; border: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px; cursor: pointer; color: {{shubhNavColor}}">Shubh Aarambh</button>
+<a href="Shop.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px">Shop</a>
+<a href="ShubhAarambh.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px">Shubh Aarambh</a>
 <a href="Bespoke.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px">Bespoke Gifting</a>
 <a href="Partner.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px">KataLogKraft</a>
 <a href="Unboxed.dc.html" style="text-decoration: none; border-bottom: 1px solid #F1E3E7; padding: 14px 4px">KivartKlicks</a>
@@ -152,27 +195,28 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </nav>
 </header>
 
-<sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}"><div class="kv-curtain" aria-hidden="true" style="position: fixed; inset: 0; z-index: 200; background: #C22B54; display: flex; align-items: center; justify-content: center"><div class="kv-curtain-logo" style="background: #FFFFFF; border-radius: 999px; padding: 18px 32px; box-shadow: 0 12px 40px rgba(30,27,29,0.25)"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="" style="height: 42px; width: auto; display: block"></div></div></sc-if>
 <section class="kv-hero2" aria-label="Kivart — made in India, for the world" style="position: relative; height: calc(100vh - 72px); min-height: 600px; max-height: 940px; overflow: hidden; background: #1E1B1D; --base: {{heroBase}}">
-<video ref="{{heroRef}}" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="/_blob/cf8995bbb7a5daf8a227f4f4dded2ee8" aria-label="Kivart brand film" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><source src="/_blob/20a0d5fb282bb123d90846bc4c935548" type="video/mp4"></video>
+<video ref="{{heroRef}}" autoplay="" muted="" loop="" playsinline="" preload="auto" poster="/_blob/cf8995bbb7a5daf8a227f4f4dded2ee8" aria-label="Kivart brand film" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"><source src="/_blob/800d04bd2a952c484a00bbbee41fd8b9" type="video/mp4" media="(max-width: 900px)"><source src="/_blob/db1d17803e8afe6d7b986daf1a261d6f" type="video/mp4"></video>
 <div class="kv-hov" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,27,29,0.25) 0%, rgba(30,27,29,0.05) 30%, rgba(94,16,41,0.55) 62%, rgba(60,10,26,0.92) 100%); pointer-events: none"></div>
 <sc-if value="{{heroPlaying}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{toggleHero}}" aria-label="Pause background video" style="font: inherit; position: absolute; top: 20px; right: 24px; z-index: 3; background: rgba(255,255,255,0.18); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; min-height: 36px; font-size: 13px; font-weight: 600; cursor: pointer">❚❚ Pause</button></sc-if>
 <sc-if value="{{heroPaused}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{toggleHero}}" aria-label="Play background video" style="font: inherit; position: absolute; top: 20px; right: 24px; z-index: 3; background: rgba(255,255,255,0.18); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 8px 14px; min-height: 36px; font-size: 13px; font-weight: 600; cursor: pointer">▶ Play</button></sc-if>
 <div class="kv-hcontent" style="position: absolute; left: 0; right: 0; bottom: 118px; z-index: 2">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="max-width: none; margin: 0 auto; padding: 0 max(24px, 5vw); display: flex; flex-direction: column; gap: 18px">
 <span class="kv-fade kv-heye" style="animation-delay: calc(var(--base) + 0s); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: #F4C6D3">CORPORATE &amp; WEDDING GIFTING</span>
-<h1 class="kv-hh1" style="margin: 0; font-size: clamp(44px, 7.4vw, 108px); line-height: 0.95; font-weight: 800; color: #FFFFFF; text-transform: uppercase; letter-spacing: -0.01em"><span class="kv-w" style="animation-delay: calc(var(--base) + 0.05s)">Made</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.13s)">in</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.21s)">India,</span><br><span class="kv-w" style="animation-delay: calc(var(--base) + 0.33s); color: #F4C6D3">for</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.41s); color: #F4C6D3">the</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.49s); color: #F4C6D3">world.</span></h1>
+<h1 class="kv-hh1" style="margin: 0; font-size: clamp(44px, 7.4vw, 108px); line-height: 0.95; font-weight: 800; color: #FFFFFF; text-transform: uppercase; letter-spacing: -0.01em"><span class="kv-w" style="animation-delay: calc(var(--base) + 0.03s)">Gifts</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.09s)">made</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.15s)">in</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.21s)">India,</span><br><span class="kv-w" style="animation-delay: calc(var(--base) + 0.33s); color: #F4C6D3">for</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.41s); color: #F4C6D3">the</span> <span class="kv-w" style="animation-delay: calc(var(--base) + 0.49s); color: #F4C6D3">world.</span></h1>
 <div class="kv-fade kv-hrot" style="animation-delay: calc(var(--base) + 0.7s); font-size: clamp(18px, 2vw, 26px); font-weight: 300; color: #FFFFFF; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap">Gifts for <span class="kv-rot" aria-hidden="true"><span class="kv-rot-in"><span>Diwali</span><span>weddings</span><span>dealer meets</span><span>new joiners</span><span>product launches</span><span>your clients</span><span>Diwali</span></span></span><span class="kv-sr">Diwali, weddings, dealer meets, new joiners, product launches and your clients</span></div>
 <p class="kv-fade kv-hp" style="animation-delay: calc(var(--base) + 0.85s); margin: 0; max-width: 560px; font-size: 16px; line-height: 1.55; color: #F1E3E7">Crafted gifts, homegrown tech and the brands you love, all from one partner.</p>
-<div class="kv-herobtns kv-fade" style="animation-delay: calc(var(--base) + 1s); display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
-<button type="button" onClick="{{goShopAll}}" style="font: inherit; background: #C22B54; color: #FFFFFF; border: 1.5px solid #C22B54; cursor: pointer; font-weight: 600; padding: 14px 26px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Shop now</button>
-<a href="#experience" onClick="{{goExperience}}" style="background: #FFFFFF; color: #C22B54; text-decoration: none; font-weight: 600; padding: 14px 26px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><span class="kv-hide-m">Visit the&nbsp;</span>Experience Zone</a>
-</div>
+<!-- One equal path per audience: companies, wedding families, resellers. -->
+<nav class="kv-paths kv-fade" aria-label="Choose your gifting" style="animation-delay: calc(var(--base) + 1s)">
+<a class="kv-path" href="Shop.dc.html">Corporate gifts</a>
+<a class="kv-path" href="ShubhAarambh.dc.html">Wedding gifts</a>
+<a class="kv-path" href="Partner.dc.html">For resellers</a>
+</nav>
 </div>
 </div>
 <div class="kv-hstats" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; background: rgba(30,27,29,0.42); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid rgba(255,255,255,0.16)">
-<div class="kv-hstats-in" style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; box-sizing: border-box">
+<div class="kv-hstats-in" style="max-width: none; margin: 0 auto; padding: 18px max(24px, 5vw); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="kv-hnum" style="font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; color: #FFFFFF; line-height: 1.1">{{cuA}}</span><span style="font-size: 13px; color: #F1E3E7">distributors</span></div>
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="kv-hnum" style="font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; color: #FFFFFF; line-height: 1.1">{{cuB}}</span><span style="font-size: 13px; color: #F1E3E7">products, 10 categories</span></div>
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="kv-hnum" style="font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; color: #FFFFFF; line-height: 1.1">{{cuC}}</span><span style="font-size: 13px; color: #F1E3E7">corporates served</span></div>
@@ -181,7 +225,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section id="experience" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section id="experience" style="scroll-margin-top: 80px; max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <div ref="{{expRef}}" class="kv-pad" style="scroll-margin-top: 90px; background: #C22B54; color: #FFFFFF; border-radius: 32px; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <span style="align-self: flex-start; background: #FFFFFF; color: #C22B54; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; padding: 6px 14px; border-radius: 999px">KIVART EXPERIENCE ZONE</span>
@@ -198,15 +242,16 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </div>
 <div style="flex: 1 1 400px; min-width: 0; display: flex">
-<sc-if value="{{showPhoto}}" hint-placeholder-val="{{true}}"><div style="flex: 1; position: relative; min-height: 440px; border-radius: 24px; overflow: hidden; background: #A8214A"><video src="/_blob/083bf9a4b02e2f853af4a1b336d97823" poster="/_blob/1b1ab9f390b1ec943633876a510fe946" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the Kivart Experience Zone in Rohini" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></video><span style="position: absolute; left: 16px; bottom: 16px; background: rgba(30,27,29,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 12px 6px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; display: block"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#FFFFFF"/></svg>NEW DELHI, INDIA</span></div></sc-if>
+<sc-if value="{{showPhoto}}" hint-placeholder-val="{{true}}"><div class="kv-bkphoto" style="flex: 1; position: relative; min-height: 440px; border-radius: 24px; overflow: hidden; background: #A8214A"><video src="/_blob/083bf9a4b02e2f853af4a1b336d97823" poster="/_blob/1b1ab9f390b1ec943633876a510fe946" autoplay muted loop playsinline preload="metadata" aria-label="Walkthrough of the Kivart Experience Zone in Rohini" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></video><span style="position: absolute; left: 16px; bottom: 16px; background: rgba(30,27,29,0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 12px 6px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; display: block"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" fill="#FFFFFF"/></svg>NEW DELHI, INDIA</span></div></sc-if>
 <sc-if value="{{showForm}}" hint-placeholder-val="{{false}}"><div class="kv-bk" style="flex: 1; background: #FFFFFF; color: #1E1B1D; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 800; font-size: 18px; text-transform: uppercase; color: #C22B54">Book your walkthrough</span><button type="button" onClick="{{closeBook}}" aria-label="Close booking form" style="font: inherit; background: none; border: none; cursor: pointer; font-size: 22px; color: #6B5A60; min-width: 44px; min-height: 44px">×</button></div>
+<sc-if value="{{meNote}}" hint-placeholder-val="{{false}}"><span class="kv-me"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>We remembered your details on this device. <button type="button" class="kv-meclear" onClick="{{forgetMe}}">Not you? Clear them</button></span></sc-if>
 <label for="bkname" style="font-size: 13px; font-weight: 600">Your name and company</label>
-<input id="bkname" type="text" value="{{bkName}}" onChange="{{setBkName}}" placeholder="Priya Mehta, JK Tyre" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px">
+<input id="bkname" aria-invalid="{{bkInv.name}}" type="text" value="{{bkName}}" onChange="{{setBkName}}" placeholder="Priya Mehta, JK Tyre" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px">
 <label for="bkphone" style="font-size: 13px; font-weight: 600">Phone or WhatsApp</label>
-<input id="bkphone" type="tel" value="{{bkPhone}}" onChange="{{setBkPhone}}" placeholder="+91" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px">
+<input id="bkphone" aria-invalid="{{bkInv.phone}}" type="tel" value="{{bkPhone}}" onChange="{{setBkPhone}}" placeholder="+91" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px">
-<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="bkdate" style="font-size: 13px; font-weight: 600">Date</label><input id="bkdate" class="kv-date" type="date" value="{{bkDate}}" onChange="{{setBkDate}}" style="font: inherit; font-size: 14px; display: block; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; background: #FFFFFF; color: #1E1B1D; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="bkdate" style="font-size: 13px; font-weight: 600">Date</label><input id="bkdate" class="kv-date" type="date" data-closed="sun" value="{{bkDate}}" onChange="{{setBkDate}}" style="font: inherit; font-size: 14px; display: block; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; background: #FFFFFF; color: #1E1B1D; box-sizing: border-box"></div>
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="bkppl" style="font-size: 13px; font-weight: 600">People visiting</label><select id="bkppl" value="{{bkPeople}}" onChange="{{setBkPeople}}" style="font: inherit; font-size: 14px; display: block; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; background: #FFFFFF; color: #1E1B1D; box-sizing: border-box"><option value="1–2">1–2</option><option value="3–5">3–5</option><option value="6+">6+</option></select></div>
 </div>
 <span style="font-size: 13px; font-weight: 600">Time slot (Mon–Sat)</span>
@@ -216,8 +261,9 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <sc-if value="{{s.idle}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{s.pick}}" style="font: inherit; font-size: 13px; padding: 7px 14px; min-height: 40px; border-radius: 999px; border: 1px solid #E3C9D0; background: #FFFFFF; color: #1E1B1D; cursor: pointer">{{s.label}}</button></sc-if>
 </sc-for>
 </div>
-<button type="button" onClick="{{submitBook}}" style="font: inherit; font-weight: 700; font-size: 15px; min-height: 48px; border: none; border-radius: 999px; background: #C22B54; color: #FFFFFF; cursor: pointer; margin-top: 4px">Confirm request</button>
-<sc-if value="{{bkError}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E">Add your name, phone and a date so we can confirm.</span></sc-if>
+<button type="button" onClick="{{submitBook}}" disabled="{{bkSending}}" aria-busy="{{bkBusy}}" style="font: inherit; font-weight: 700; font-size: 15px; min-height: 48px; border: none; border-radius: 999px; background: #C22B54; color: #FFFFFF; cursor: pointer; margin-top: 4px">{{bkLabel}}</button>
+<sc-if value="{{bkFail}}" hint-placeholder-val="{{false}}"><div role="alert" style="display: flex; flex-direction: column; gap: 6px; background: #FFF8F8; border: 1px solid #F0C9C6; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #3D3438"><strong style="color: #B3261E">We couldn’t send your request just now.</strong><span>Your details are still here. Try again, or reach us on <a href="https://wa.me/919209700003" target="_blank" rel="noopener" style="color: #C22B54; font-weight: 600">WhatsApp</a> or <a href="tel:+919209700003" style="color: #C22B54; font-weight: 600">+91 92097 00003</a>.</span></div></sc-if>
+<sc-if value="{{bkError}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #B3261E">Add your name, phone and a date so we can confirm.</span></sc-if>
 </div></sc-if>
 <sc-if value="{{showDone}}" hint-placeholder-val="{{false}}"><div class="kv-bk" style="flex: 1; background: #FFFFFF; color: #1E1B1D; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
 <span style="font-weight: 800; font-size: 22px; text-transform: uppercase; color: #C22B54">Request received</span>
@@ -230,7 +276,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </section>
 
 <section aria-label="Our clients" style="padding: 48px 0 0">
-<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<div style="max-width: none; margin: 0 auto; padding: 0 max(24px, 5vw) 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <h2 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; color: #C22B54; text-transform: uppercase">Our clients</h2>
 <span style="font-size: 14px; color: #6B5A60">25+ brands across banking, tyres, cement, FMCG, pharma and education</span>
 </div>
@@ -251,7 +297,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </section>
 
 
-<section aria-label="Kivart videos" class="kv-pad" style="max-width: 1280px; margin: 56px max(24px, calc((100% - 1280px) / 2)) 0; padding: 40px; background: #1E1B1D; color: #FFFFFF; border-radius: 32px; box-sizing: border-box">
+<section aria-label="Kivart videos" class="kv-pad" style="max-width: none; margin: 56px max(24px, 5vw) 0; padding: 40px; background: #1E1B1D; color: #FFFFFF; border-radius: 32px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 20px">
 <div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #F4C6D3">KIVARTKLICKS · STRAIGHT FROM OUR CAMERA ROLL</span>
 <h2 style="margin: 6px 0 0; font-size: 36px; line-height: 1.1; font-weight: 800; text-transform: uppercase">See Kivart in action</h2></div>
@@ -266,8 +312,9 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <div ref="{{reelTrackRef}}" class="kv-reels" role="region" aria-label="Kivart reels, scroll sideways" style="display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px">
 <sc-for list="{{reels}}" as="r" hint-placeholder-count="7">
 <figure class="kv-reel" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #1E1B1D; box-shadow: 0 6px 20px rgba(194,43,84,0.12)">
-<video ref="{{r.ref}}" controls="" preload="none" playsinline="" poster="{{r.poster}}" src="{{r.src}}" aria-label="{{r.title}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<div class="kv-reelbox" style="position: relative; aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #1E1B1D; box-shadow: 0 6px 20px rgba(194,43,84,0.12)">
+<video ref="{{r.ref}}" preload="none" playsinline="" poster="{{r.poster}}" src="{{r.src}}" aria-label="{{r.title}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<button type="button" class="kv-reelplay" onClick="{{r.play}}" aria-label="Play video: {{r.title}}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg><span>Watch</span><span class="kv-reeldur" aria-hidden="true">· {{r.dur}}</span></button>
 <span style="position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 6px; background: rgba(30,27,29,0.55); color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 5px 10px 5px 5px; border-radius: 999px; pointer-events: none"><span style="width: 20px; height: 20px; border-radius: 999px; background: #C22B54; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">K</span>kivartlabs</span>
 </div>
 <figcaption style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px"><span style="font-weight: 700; font-size: 15px">{{r.title}}</span><span style="font-size: 13px; color: #CFC3C7; line-height: 1.45">{{r.sub}}</span></figcaption>
@@ -288,7 +335,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section id="shubh-aarambh" aria-label="Shubh Aarambh wedding collection" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section id="shubh-aarambh" aria-label="Shubh Aarambh wedding collection" style="max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <div class="kv-sa" style="background: #91313D; color: #FBE9C6; border-radius: 32px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap; align-items: stretch">
 <div class="kv-sa-imgwrap" style="flex: 0 0 380px; min-width: 0; padding: 28px 0 28px 36px; box-sizing: border-box; display: flex; align-items: center"><img class="kv-sa-big" src="/_blob/71a3ad59a3a3718039cf3eb8f1be6d00" alt="Shubh Aarambh Collection emblem with twin elephants" style="width: 100%; height: auto; display: block"><img class="kv-sa-small" src="/_blob/da38e901b35285b9935ba5c2d95d0ede" alt="Shubh Aarambh Collection" style="margin: 0 auto"></div>
@@ -307,10 +354,10 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section style="max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <div class="kv-pad" style="background: #F6D9E1; border-radius: 28px; padding: 32px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #A8214A">FIND THE RIGHT GIFT</span>
-<p class="kv-sentence" style="margin: 12px 0 0; font-size: 32px; line-height: 1.75; font-weight: 300; color: #1E1B1D">I’m looking for <button type="button" onClick="{{sbGrp.toggle}}" aria-expanded="{{sbGrp.open}}" aria-label="Product category: {{sbGrp.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbGrp.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbGrp.label}} ▾</button> gifts <button type="button" onClick="{{sbPrice.toggle}}" aria-expanded="{{sbPrice.open}}" aria-label="Budget: {{sbPrice.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbPrice.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbPrice.label}} ▾</button>, for <button type="button" onClick="{{sbInd.toggle}}" aria-expanded="{{sbInd.open}}" aria-label="Industry: {{sbInd.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbInd.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbInd.label}} ▾</button>.</p>
+<p class="kv-sentence" style="margin: 12px 0 0; font-size: 32px; line-height: 1.75; font-weight: 300; color: #1E1B1D">I’m looking for <button type="button" onClick="{{sbGrp.toggle}}" aria-expanded="{{sbGrp.open}}" aria-label="Product category: {{sbGrp.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbGrp.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbGrp.label}} ▾</button> gifts <button type="button" onClick="{{sbPrice.toggle}}" aria-expanded="{{sbPrice.open}}" aria-label="Budget: {{sbPrice.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbPrice.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbPrice.label}} ▾</button>, for <button type="button" onClick="{{sbInd.toggle}}" aria-expanded="{{sbInd.open}}" aria-label="Audience: {{sbInd.label}}" style="font: inherit; font-weight: 700; color: #C22B54; background: {{sbInd.bg}}; border: none; border-bottom: 2px dashed #C22B54; border-radius: 10px 10px 4px 4px; padding: 0 12px; cursor: pointer; line-height: 1.4">{{sbInd.label}} ▾</button>.</p>
 <sc-if value="{{sbHasOpen}}" hint-placeholder-val="{{false}}">
 <div style="margin-top: 14px; background: #FBF4F6; border: 1px solid #EBD5DB; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #6B5A60">{{sbTitle}} · PICK ONE OR MORE</span><button type="button" onClick="{{sbClose}}" style="font: inherit; font-size: 14px; font-weight: 700; background: #1E1B1D; color: #FFFFFF; border: none; border-radius: 999px; padding: 8px 16px; min-height: 40px; cursor: pointer">Done</button></div>
@@ -329,7 +376,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section id="brands" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section id="brands" style="max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <div class="kv-pad" style="background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div class="kv-brandcopy" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">SHOP BY BRAND</span>
@@ -357,7 +404,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section style="max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <h2 style="margin: 0 0 22px; font-size: 40px; font-weight: 800; color: #C22B54; text-transform: uppercase">Why us?</h2>
 <div class="kv-cols" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
 <div style="background: #5E1029; color: #FFFFFF; border-radius: 24px; padding: 26px"><div style="font-weight: 800; font-size: 18px; margin-bottom: 8px; color: #F4C6D3">ONE STOP SHOP</div><div style="font-weight: 300; line-height: 1.6; font-size: 15px">We manage everything from concept to doorstep, across electronics, employee kits and custom merch. No need for multiple vendors.</div></div>
@@ -366,11 +413,11 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section id="sample-kits" aria-label="Sample kits" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 0">
+<section id="sample-kits" aria-label="Sample kits" style="scroll-margin-top: 80px; max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px">
 <div><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">TRY BEFORE YOU BULK ORDER</span>
 <h2 style="margin: 6px 0 0; font-size: 36px; line-height: 1.1; font-weight: 800; text-transform: uppercase">Order a sample kit</h2></div>
-<span style="font-size: 14px; color: #6B5A60; max-width: 460px; line-height: 1.5">Our highest-selling SKUs in one box. Pick a kit, pay online and it ships to your desk. No calls needed.</span>
+<span style="font-size: 14px; color: #6B5A60; max-width: 460px; line-height: 1.5">Our highest-selling SKUs in one box. Pick a kit, we confirm by phone and send a payment link, and it ships to your desk.</span>
 </div>
 <div class="kv-kitpanel" style="background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 24px">
 <div role="tablist" aria-label="Sample kits" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #EBD5DB; border-radius: 24px 24px 0 0; overflow: hidden">
@@ -437,41 +484,36 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <sc-if value="{{ckForm}}" hint-placeholder-val="{{false}}">
 <div class="kv-pad" style="margin-top: 16px; background: #FFFFFF; border: 1.5px solid #C22B54; border-radius: 24px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">YOUR ORDER</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">YOUR KIT</span>
 <span style="font-size: 22px; font-weight: 800; text-transform: uppercase">{{ckKit.name}} sample kit · {{ckKit.count}}</span>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); gap: 8px">
 <sc-for list="{{ckKit.items}}" as="i" hint-placeholder-count="7"><div style="position: relative; background: #FBF4F6; border-radius: 12px; overflow: hidden; min-width: 0"><img src="{{i.img}}" alt="" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #F6E6EB"><sc-if value="{{i.isNew}}" hint-placeholder-val="{{false}}"><span style="position: absolute; top: 6px; left: 6px; background: {{i.tagBg}}; color: #FFFFFF; font-size: 9px; font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 999px">{{i.tag}}</span></sc-if><span style="display: block; padding: 6px 8px 8px; font-size: 12px; font-weight: 600; line-height: 1.25">{{i.name}}</span></div></sc-for>
 </div>
 <div style="display: flex; justify-content: space-between; border-top: 1px solid #EBD5DB; padding-top: 12px; margin-top: 4px; font-weight: 800; font-size: 18px"><span>Total</span><span>₹{{ckKit.priceFmt}}</span></div>
-<span style="font-size: 12px; color: #6B5A60; line-height: 1.5">1 unit of each SKU, unbranded. GST invoice emailed after payment.</span>
+<span style="font-size: 12px; color: #6B5A60; line-height: 1.5">1 unit of each SKU, unbranded. You pay only after we confirm, by a payment link with your GST invoice.</span>
 <button type="button" onClick="{{ckCancel}}" style="font: inherit; align-self: flex-start; background: none; border: none; color: #C22B54; text-decoration: underline; cursor: pointer; min-height: 44px; padding: 0">Change or cancel</button>
 </div>
 <div style="flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">DELIVERY &amp; PAYMENT</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #C22B54">DELIVERY DETAILS</span>
+<sc-if value="{{meNote}}" hint-placeholder-val="{{false}}"><span class="kv-me"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>We remembered your details on this device. <button type="button" class="kv-meclear" onClick="{{forgetMe}}">Not you? Clear them</button></span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckname" style="font-size: 13px; font-weight: 600">Full name</label><input id="ckname" type="text" value="{{ck.name}}" onChange="{{onCk.name}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckname" style="font-size: 13px; font-weight: 600">Full name</label><input id="ckname" aria-invalid="{{ckInv.name}}" type="text" value="{{ck.name}}" onChange="{{onCk.name}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckco" style="font-size: 13px; font-weight: 600">Company</label><input id="ckco" type="text" value="{{ck.company}}" onChange="{{onCk.company}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckemail" style="font-size: 13px; font-weight: 600">Work email</label><input id="ckemail" type="email" value="{{ck.email}}" onChange="{{onCk.email}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckphone" style="font-size: 13px; font-weight: 600">Phone</label><input id="ckphone" type="tel" value="{{ck.phone}}" onChange="{{onCk.phone}}" placeholder="+91" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckemail" style="font-size: 13px; font-weight: 600">Work email</label><input id="ckemail" aria-invalid="{{ckInv.email}}" type="email" value="{{ck.email}}" onChange="{{onCk.email}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="ckphone" style="font-size: 13px; font-weight: 600">Phone</label><input id="ckphone" aria-invalid="{{ckInv.phone}}" type="tel" value="{{ck.phone}}" onChange="{{onCk.phone}}" placeholder="+91" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
 </div>
 <label for="ckaddr" style="font-size: 13px; font-weight: 600">Delivery address</label>
-<textarea id="ckaddr" rows="2" value="{{ck.address}}" onChange="{{onCk.address}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px; resize: vertical"></textarea>
+<textarea id="ckaddr" aria-invalid="{{ckInv.address}}" rows="2" value="{{ck.address}}" onChange="{{onCk.address}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px; resize: vertical"></textarea>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px"><label for="ckpin" style="font-size: 13px; font-weight: 600">PIN code</label><input id="ckpin" type="text" inputmode="numeric" maxlength="6" value="{{ck.pin}}" onChange="{{onCk.pin}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
+<div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 6px"><label for="ckpin" style="font-size: 13px; font-weight: 600">PIN code</label><input id="ckpin" aria-invalid="{{ckInv.pin}}" type="text" inputmode="numeric" maxlength="6" value="{{ck.pin}}" onChange="{{onCk.pin}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
 <div style="flex: 2 1 220px; display: flex; flex-direction: column; gap: 6px"><label for="ckgst" style="font-size: 13px; font-weight: 600">GSTIN (optional, for input credit)</label><input id="ckgst" type="text" value="{{ck.gst}}" onChange="{{onCk.gst}}" style="font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid #E3C9D0; border-radius: 10px"></div>
 </div>
-<span style="font-size: 13px; font-weight: 600">Pay with</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{payOpts}}" as="o" hint-placeholder-count="3">
-<sc-if value="{{o.active}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{o.pick}}" aria-pressed="true" style="font: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FBEFF2; color: #A8214A; cursor: pointer">✓ {{o.label}}</button></sc-if>
-<sc-if value="{{o.idle}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{o.pick}}" aria-pressed="false" style="font: inherit; font-size: 13px; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #DCCDD2; background: #FFFFFF; color: #1E1B1D; cursor: pointer">{{o.label}}</button></sc-if>
-</sc-for>
-</div>
-<button type="button" onClick="{{ckPlace}}" style="font: inherit; font-weight: 700; font-size: 16px; min-height: 52px; border: none; border-radius: 999px; background: #C22B54; color: #FFFFFF; cursor: pointer; margin-top: 6px">Pay ₹{{ckKit.priceFmt}} and place order</button>
-<sc-if value="{{ckErr}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E">Fill in your name, email, phone, address and a 6-digit PIN code to continue.</span></sc-if>
-<span style="font-size: 12px; color: #6B5A60">Secure payment. Ships in 3–5 working days.</span>
+<button type="button" onClick="{{ckPlace}}" disabled="{{ckSending}}" aria-busy="{{ckBusy}}" style="font: inherit; font-weight: 700; font-size: 16px; min-height: 52px; border: none; border-radius: 999px; background: #C22B54; color: #FFFFFF; cursor: pointer; margin-top: 6px">{{ckLabel}}</button>
+<sc-if value="{{ckErr}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; color: #B3261E">Fill in your name, email, phone, address and a 6-digit PIN code to continue.</span></sc-if>
+<sc-if value="{{ckFail}}" hint-placeholder-val="{{false}}"><div role="alert" style="display: flex; flex-direction: column; gap: 6px; background: #FFF8F8; border: 1px solid #F0C9C6; border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #3D3438"><strong style="color: #B3261E">We couldn’t send your request just now.</strong><span>Your details are still here. Try again, or reach us on <a href="https://wa.me/919209700003" target="_blank" rel="noopener" style="color: #C22B54; font-weight: 600">WhatsApp</a> or <a href="tel:+919209700003" style="color: #C22B54; font-weight: 600">+91 92097 00003</a>.</span></div></sc-if>
+<span style="font-size: 12px; color: #6B5A60; line-height: 1.5">No payment now. We call within 2 working hours to confirm, then send a payment link. Ships in 3–5 working days after payment.</span>
 </div>
 </div>
 </sc-if>
@@ -479,8 +521,8 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <sc-if value="{{ckDone}}" hint-placeholder-val="{{false}}">
 <div class="kv-pad" style="margin-top: 16px; background: #FFFFFF; border: 1.5px solid #1E5E36; border-radius: 24px; padding: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px; min-width: 0">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #1E5E36">PAYMENT RECEIVED · ORDER {{ckOrderId}}</span>
-<span style="font-size: 22px; font-weight: 800; text-transform: uppercase">Your {{ckKit.name}} kit is on its way</span>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #1E5E36">REQUEST RECEIVED · {{ckOrderId}}</span>
+<span style="font-size: 22px; font-weight: 800; text-transform: uppercase">We have your {{ckKit.name}} kit request</span>
 <span style="font-size: 15px; line-height: 1.6; color: #3D3438">{{ckSummary}}</span>
 </div>
 <button type="button" onClick="{{goShopAll}}" style="font: inherit; background: #C22B54; color: #FFFFFF; border: none; cursor: pointer; font-weight: 600; padding: 14px 24px; border-radius: 999px; min-height: 48px">Browse the full range</button>
@@ -488,7 +530,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </sc-if>
 </section>
 
-<section class="kv-pad" style="max-width: 1280px; margin: 56px max(24px, calc((100% - 1280px) / 2)) 0; padding: 40px; background: #F6D9E1; border-radius: 32px; box-sizing: border-box">
+<section class="kv-pad" style="max-width: none; margin: 56px max(24px, 5vw) 0; padding: 40px; background: #F6D9E1; border-radius: 32px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 24px">
 <div style="flex: 1 1 560px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #A8214A">BESPOKE GIFTING AS A SERVICE</span>
 <h2 style="margin: 8px 0 0; font-size: 36px; line-height: 1.1; font-weight: 800; text-transform: uppercase">Give us a budget, a headcount and an audience. We send a moodboard.</h2></div>
@@ -504,7 +546,7 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-<section id="partners" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 64px">
+<section id="partners" style="max-width: none; margin: 0 auto; padding: 56px max(24px, 5vw) 64px">
 <div class="kv-pad" style="background: #5E1029; color: #FFFFFF; border-radius: 32px; padding: 52px 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #F4A9BE">DEALERS · DISTRIBUTORS · GIFTING RESELLERS</span>
@@ -521,245 +563,21 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div>
 </section>
 
-</sc-if>
-<sc-if value="{{isShop}}" hint-placeholder-val="{{false}}">
-<div style="max-width: 1280px; margin: 0 auto; padding: 36px 24px 72px">
-<h1 style="margin: 0 0 4px; font-size: 44px; font-weight: 800; color: #C22B54; text-transform: uppercase">Shop</h1>
-<p style="margin: 0 0 20px; color: #6B5A60; font-size: 15px">Deal prices are per unit, excluding GST and logo branding. Orders ship in full cartons.</p>
 
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<button type="button" class="kv-megabtn" onClick="{{toggleMega}}" aria-expanded="{{megaOpen}}" style="font: inherit; font-size: 14px; font-weight: 700; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: none; background: #C22B54; color: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h5v5H3zM12 4h5v5h-5zM3 11h5v5H3zM12 11h5v5h-5z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path></svg>All categories <sc-if value="{{megaShut}}" hint-placeholder-val="{{true}}">▾</sc-if><sc-if value="{{megaOpen}}" hint-placeholder-val="{{false}}">▴</sc-if></button>
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="5">
-<sc-if value="{{g.isOpen}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{g.toggle}}" aria-expanded="true" style="font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1.5px solid #1E1B1D; background: #1E1B1D; color: #FFFFFF; cursor: pointer">{{g.btn}} ▴</button></sc-if>
-<sc-if value="{{g.isShutSel}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{g.toggle}}" aria-expanded="false" style="font: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FBEFF2; color: #A8214A; cursor: pointer">{{g.btn}} ▾</button></sc-if>
-<sc-if value="{{g.isShut}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{g.toggle}}" aria-expanded="false" style="font: inherit; font-size: 14px; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1px solid #DCCDD2; background: #FFFFFF; color: #1E1B1D; cursor: pointer">{{g.btn}} ▾</button></sc-if>
-</sc-for>
-</div>
-<sc-if value="{{hasOpen}}" hint-placeholder-val="{{false}}">
-<div style="margin-top: 12px; background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 20px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{openChips}}" as="c" hint-placeholder-count="6">
-<sc-if value="{{c.active}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{c.pick}}" aria-pressed="true" style="font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FBEFF2; color: #A8214A; cursor: pointer; min-height: 38px">✓ {{c.label}}</button></sc-if>
-<sc-if value="{{c.idle}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-pressed="false" style="font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid #DCCDD2; background: #FFFFFF; color: #1E1B1D; cursor: pointer; min-height: 38px">{{c.label}}</button></sc-if>
-</sc-for>
-</div>
-</sc-if>
-<sc-if value="{{megaOpen}}" hint-placeholder-val="{{false}}">
-<div class="kv-mega" style="margin-top: 12px; background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr)">
-<div class="kv-megacats" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 20px; padding: 22px 24px">
-<sc-for list="{{megaCats}}" as="mc" hint-placeholder-count="12">
-<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-<button type="button" onClick="{{mc.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 0 0 4px; font-size: 14px; font-weight: 700; color: #C22B54; cursor: pointer">{{mc.name}}</button>
-<sc-for list="{{mc.subs}}" as="sb" hint-placeholder-count="4"><button type="button" class="kv-megalink" onClick="{{sb.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; font-size: 13px; color: #3D3438; cursor: pointer">{{sb.label}}</button></sc-for>
-</div>
-</sc-for>
-</div>
-<div class="kv-megaside" style="background: #FBF4F6; border-left: 1px solid #EBD5DB; padding: 22px 22px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #6B5A60; margin-bottom: 4px">SHOP BY COLLECTION</span>
-<sc-for list="{{megaCols}}" as="mo" hint-placeholder-count="6"><button type="button" class="kv-megalink" onClick="{{mo.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; font-size: 13px; color: #3D3438; cursor: pointer">{{mo.label}}</button></sc-for>
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #6B5A60; margin: 12px 0 4px">SHOP BY PRICE</span>
-<sc-for list="{{megaPrices}}" as="mp" hint-placeholder-count="5"><button type="button" class="kv-megalink" onClick="{{mp.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; font-size: 13px; color: #3D3438; cursor: pointer">{{mp.label}}</button></sc-for>
-<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #6B5A60; margin: 12px 0 4px">SHOP BY BRAND</span>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{megaBrands}}" as="mb" hint-placeholder-count="6"><button type="button" class="kv-megalink" onClick="{{mb.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; font-size: 13px; color: #3D3438; cursor: pointer">{{mb.label}}</button></sc-for></div>
-<button type="button" onClick="{{megaGift}}" style="font: inherit; margin-top: 14px; align-self: flex-start; background: #1E1B1D; color: #FFFFFF; border: none; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer">Gift cards →</button>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{hasPicked}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-<sc-for list="{{pickedPills}}" as="x" hint-placeholder-count="2"><button type="button" onClick="{{x.remove}}" aria-label="Remove filter {{x.label}}" style="font: inherit; font-size: 12px; padding: 5px 12px; min-height: 32px; border-radius: 999px; border: none; background: #F6E6EB; color: #3D3438; cursor: pointer">{{x.label}} ×</button></sc-for>
-</div>
-</sc-if>
-<sc-if value="{{hasCatView}}" hint-placeholder-val="{{false}}">
-<div class="kv-catview" style="margin-top: 22px">
-<div style="font-size: 13px; color: #6B5A60; margin-bottom: 4px">Shop › {{catTitle}}</div>
-<h2 style="margin: 0 0 10px; font-size: 30px; font-weight: 800; text-transform: uppercase; line-height: 1.1">{{catTitle}}</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{subChips}}" as="sc" hint-placeholder-count="5">
-<sc-if value="{{sc.active}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{sc.pick}}" aria-pressed="true" style="font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; min-height: 38px; border-radius: 999px; border: 1.5px solid #C22B54; background: #C22B54; color: #FFFFFF; cursor: pointer">{{sc.label}}</button></sc-if>
-<sc-if value="{{sc.idle}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{sc.pick}}" aria-pressed="false" style="font: inherit; font-size: 13px; padding: 7px 14px; min-height: 38px; border-radius: 999px; border: 1px solid #DCCDD2; background: #FFFFFF; color: #1E1B1D; cursor: pointer">{{sc.label}}</button></sc-if>
-</sc-for>
-</div>
-</div>
-</sc-if>
-
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 20px 0 14px">
-<span style="font-weight: 600">{{resultLabel}}</span>
-<button type="button" onClick="{{clearAll}}" style="font: inherit; font-size: 14px; background: none; border: none; color: #C22B54; text-decoration: underline; cursor: pointer; min-height: 44px">Clear all filters</button>
-</div>
-
-<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #E3C9D0; border-radius: 24px; padding: 48px; text-align: center; color: #6B5A60">Nothing in ready stock matches all of these filters. <a href="Bespoke.dc.html">Send a bespoke brief</a> and we'll source it.</div>
-</sc-if>
-
-<div class="kv-prod" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-<sc-for list="{{items}}" as="p" hint-placeholder-count="8">
-<div style="background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
-<div style="position: relative; aspect-ratio: 480 / 553; background: #EED7DD">
-<sc-if value="{{p.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{p.img}}" alt="{{p.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
-<sc-if value="{{p.isGc}}" hint-placeholder-val="{{false}}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: #F6E6EB"><div style="width: 100%; aspect-ratio: 1.586 / 1; border-radius: 14px; background: {{p.gcBg}}; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 16px; box-sizing: border-box; box-shadow: 0 8px 20px rgba(30,27,29,0.18)"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: #F4C6D3">E-GIFT CARD</span><span style="font-size: 20px; font-weight: 800; line-height: 1.1">{{p.brand}}</span><span style="font-size: 11px; color: #F1E3E7">Issued via Kivart</span></div></div></sc-if>
-<sc-if value="{{p.hasSp}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{p.name}}" class="{{p.spCls}}" style="width: 100%; height: 100%; background-position: {{p.spPos}}"></div></sc-if>
-<sc-if value="{{p.noImg}}" hint-placeholder-val="{{false}}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #6B5A60; font-size: 13px">[{{p.brand}} product photo]</div></sc-if>
-<span style="position: absolute; top: 12px; left: 12px; background: #FFFFFF; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: #C22B54">{{p.brand}}</span>
-</div>
-<div style="padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
-<span style="font-size: 11px; color: #6B5A60; letter-spacing: 0.08em; text-transform: uppercase">{{p.cardTag}}</span>
-<span class="kv-pname" style="font-weight: 800; font-size: 18px; line-height: 1.2; text-transform: uppercase">{{p.name}}</span>
-<div class="kv-det {{p.detCls}}" style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{p.feats}}" as="f" hint-placeholder-count="3"><span style="font-size: 12px; color: #3D3438; font-weight: 300">· {{f}}</span></sc-for></div>
-<sc-if value="{{p.hasPrice}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-direction: column; gap: 2px; margin-top: 4px"><div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-size: 22px; font-weight: 800; color: #C22B54">₹{{p.dealFmt}}</span><span style="font-size: 13px; color: #6B5A60; text-decoration: line-through">MRP ₹{{p.mrpFmt}}</span></div></div></sc-if>
-<sc-if value="{{p.noPrice}}" hint-placeholder-val="{{false}}"><span style="font-size: 18px; font-weight: 800; color: #C22B54; margin-top: 4px">Price on request</span></sc-if>
-<sc-if value="{{p.isGc}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 2px; margin-top: 4px"><span style="font-size: 18px; font-weight: 800; color: #C22B54">Choose any value</span><span style="font-size: 11px; color: #6B5A60">Delivered by email · bulk codes, one invoice</span></div></sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
-<sc-if value="{{p.notGc}}" hint-placeholder-val="{{true}}"><span style="background: #F6E6EB; color: #3D3438; padding: 4px 8px; border-radius: 6px">Carton size: {{p.carton}} pcs</span></sc-if>
-<sc-if value="{{p.isGc}}" hint-placeholder-val="{{false}}"><span style="background: #F6E6EB; color: #3D3438; padding: 4px 8px; border-radius: 6px">Digital gift card</span></sc-if>
-<sc-if value="{{p.hasColors}}" hint-placeholder-val="{{false}}"><span class="kv-det {{p.detCls}}" style="background: #F6E6EB; color: #3D3438; padding: 4px 8px; border-radius: 6px">{{p.colors}} colours</span></sc-if>
-</div>
-<button type="button" class="kv-dettog" onClick="{{p.toggleDet}}" aria-expanded="{{p.detOpen}}" style="font: inherit; align-self: flex-start; background: none; border: none; padding: 4px 0; color: #A8214A; font-size: 12px; font-weight: 600; cursor: pointer">{{p.detLabel}}</button>
-<div style="margin-top: auto; padding-top: 10px">
-<sc-if value="{{p.inList}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{p.toggle}}" style="font: inherit; width: 100%; min-height: 44px; border-radius: 999px; border: 1px solid #C22B54; background: #F6E6EB; color: #C22B54; font-weight: 600; cursor: pointer">✓ In shortlist</button></sc-if>
-<sc-if value="{{p.notInList}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{p.toggle}}" style="font: inherit; width: 100%; min-height: 44px; border-radius: 999px; border: none; background: #C22B54; color: #FFFFFF; font-weight: 600; cursor: pointer">Add to shortlist</button></sc-if>
-</div>
-</div>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{hasMore}}" hint-placeholder-val="{{true}}"><div style="display: flex; justify-content: center; margin-top: 28px"><button type="button" onClick="{{showMore}}" style="font: inherit; font-weight: 600; font-size: 15px; padding: 14px 28px; min-height: 48px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FFFFFF; color: #C22B54; cursor: pointer">{{moreTxt}}</button></div></sc-if>
-</div>
-
-</sc-if>
-<sc-if value="{{isShubh}}" hint-placeholder-val="{{false}}">
-<div style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 72px">
-<div class="kv-pad" style="background: #8E2F3B; color: #FBE9C6; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch; margin-top: 6px">
-<div style="flex: 1 1 320px; min-width: 0; min-height: 180px"><img src="/_blob/ba15319ebcee15059ee811f177b2ce8e" alt="Shubh Aarambh artwork with elephants, lotus and peacocks" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block"></div>
-<div style="flex: 2 1 520px; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; justify-content: center">
-<span style="align-self: flex-start; background: #F5C518; color: #5E1029; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; padding: 5px 12px; border-radius: 999px">WEDDING GIFTING · 2026 COLLECTION</span>
-<h1 style="margin: 0; font-family: Marcellus, Georgia, serif; font-size: 44px; line-height: 1.05; font-weight: 400; color: #F5C518">Shubh Aarambh</h1>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; font-weight: 300">Heirloom gifting for every wedding ritual. Add gifts to your shortlist and we'll send a quote for your guest count.</p>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px">
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #6B5A60; margin-right: 4px">RITUAL</span>
-<sc-for list="{{saChips}}" as="c" hint-placeholder-count="5">
-<sc-if value="{{c.active}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{c.pick}}" aria-pressed="true" style="font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FBEFF2; color: #A8214A; cursor: pointer">✓ {{c.label}} · {{c.n}}</button></sc-if>
-<sc-if value="{{c.idle}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{c.pick}}" aria-pressed="false" style="font: inherit; font-size: 14px; padding: 9px 16px; min-height: 44px; border-radius: 999px; border: 1px solid #DCCDD2; background: #FFFFFF; color: #1E1B1D; cursor: pointer">{{c.label}} · {{c.n}}</button></sc-if>
-</sc-for>
-</div>
-<sc-if value="{{saHasPicked}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-<sc-for list="{{saPills}}" as="x" hint-placeholder-count="1"><button type="button" onClick="{{x.remove}}" aria-label="Remove filter {{x.label}}" style="font: inherit; font-size: 12px; padding: 5px 12px; min-height: 32px; border-radius: 999px; border: none; background: #F6E6EB; color: #3D3438; cursor: pointer">{{x.label}} ×</button></sc-for>
-</div>
-</sc-if>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 18px 0 14px">
-<span style="font-weight: 600">{{saLabel}}</span>
-<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
-<sc-if value="{{saHasPicked}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{saClear}}" style="font: inherit; font-size: 14px; background: none; border: none; color: #C22B54; text-decoration: underline; cursor: pointer; min-height: 44px">Show all rituals</button></sc-if>
-<button type="button" onClick="{{slOpen}}" style="font: inherit; background: #C22B54; color: #FFFFFF; border: none; cursor: pointer; font-weight: 600; padding: 11px 18px; border-radius: 999px; font-size: 14px">View shortlist ({{slCount}})</button>
-</div>
-</div>
-<sc-if value="{{saHasNote}}" hint-placeholder-val="{{false}}">
-<div style="background: #FFFFFF; border: 1px dashed #D9A441; border-radius: 20px; padding: 20px 22px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
-<span style="font-size: 15px; line-height: 1.5; flex: 1 1 420px; min-width: 0"><strong>{{saNote}}</strong> curated to your guest list, budget and region. Share a brief and we'll send options within 48 hours.</span>
-<a href="Bespoke.dc.html" style="background: #8E2F3B; color: #FBE9C6; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 999px; font-size: 14px">Share your brief</a>
-</div>
-</sc-if>
-<div class="kv-prod" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
-<sc-for list="{{saItems}}" as="g" hint-placeholder-count="8">
-<div style="background: #FFFFFF; border: 1px solid #EBD5DB; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
-<div style="position: relative"><img src="{{g.img}}" alt="{{g.name}}" style="width: 100%; aspect-ratio: 520 / 538; object-fit: cover; display: block"><span style="position: absolute; top: 12px; left: 12px; background: #8E2F3B; color: #FBE9C6; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700">{{g.ritual}}</span></div>
-<div style="padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
-<span style="font-family: Marcellus, Georgia, serif; font-size: 20px; line-height: 1.15; color: #8E2F3B">{{g.name}}</span>
-<span style="font-size: 13px; line-height: 1.5; color: #3D3438">{{g.blurb}}</span>
-<span style="font-size: 12px; line-height: 1.5; color: #6B5A60">Inside: {{g.inside}}</span>
-<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 4px"><span style="font-size: 22px; font-weight: 800; color: #C22B54">₹{{g.mrpFmt}}</span><span style="font-size: 11px; color: #6B5A60">MRP per unit</span></div>
-<div style="margin-top: auto; padding-top: 10px">
-<sc-if value="{{g.inList}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{g.toggle}}" style="font: inherit; width: 100%; min-height: 44px; border-radius: 999px; border: 1px solid #C22B54; background: #F6E6EB; color: #C22B54; font-weight: 600; cursor: pointer">✓ In shortlist</button></sc-if>
-<sc-if value="{{g.notInList}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{g.toggle}}" style="font: inherit; width: 100%; min-height: 44px; border-radius: 999px; border: none; background: #C22B54; color: #FFFFFF; font-weight: 600; cursor: pointer">Add to shortlist</button></sc-if>
-</div>
-</div>
-</div>
-</sc-for>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{slFab}}" hint-placeholder-val="{{false}}"><button type="button" class="kv-slfab {{slBounce}}" onClick="{{slOpen}}" aria-label="Open shortlist, {{slCount}} items" style="font: inherit; position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #1E1B1D; color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 18px 10px 10px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 10px 28px rgba(30,27,29,0.3)"><span style="min-width: 28px; height: 28px; border-radius: 999px; background: #C22B54; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; padding: 0 6px; box-sizing: border-box">{{slCount}}</span>Shortlist</button></sc-if>
-<sc-if value="{{slShow}}" hint-placeholder-val="{{false}}">
-<div class="kv-kd-wrap" role="dialog" aria-modal="true" aria-label="Your shortlist" style="position: fixed; inset: 0; z-index: 90">
-<button type="button" class="kv-kd-backdrop kv-noprint" onClick="{{slClose}}" aria-label="Close shortlist" style="position: absolute; inset: 0; width: 100%; height: 100%; border: none; padding: 0; background: rgba(30,27,29,0.5); cursor: pointer"></button>
-<div class="kv-kd kv-slpanel" style="position: absolute; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: #FFFFFF; display: flex; flex-direction: column; box-shadow: -12px 0 32px rgba(30,27,29,0.2); color: #1E1B1D">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 4px solid #C22B54; background: #FBEFF2">
-<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #C22B54">YOUR SHORTLIST · KIVART</span><span style="font-size: 17px; font-weight: 700">{{slUnitsTxt}}</span></div>
-<button type="button" class="kv-noprint" onClick="{{slClose}}" aria-label="Close shortlist" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; border: none; background: #FFFFFF; color: #1E1B1D; font-size: 22px; cursor: pointer; flex: 0 0 auto">×</button>
-</div>
-<div style="flex: 1; overflow-y: auto; padding: 6px 20px 20px">
-<sc-if value="{{slEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 0; text-align: center; color: #6B5A60">Your shortlist is empty. Tap “Add to shortlist” on any product.</div></sc-if>
-<sc-if value="{{slForm}}" hint-placeholder-val="{{true}}">
-<sc-for list="{{slItems}}" as="it" hint-placeholder-count="3">
-<div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid #F1E3E7">
-<div style="width: 64px; height: 64px; flex: 0 0 auto; border-radius: 12px; overflow: hidden; background: #F6E6EB">
-<sc-if value="{{it.hasImg}}" hint-placeholder-val="{{true}}"><img src="{{it.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
-<sc-if value="{{it.hasSp}}" hint-placeholder-val="{{false}}"><div class="{{it.spCls}}" style="width: 100%; height: 100%; background-position: {{it.spPos}}"></div></sc-if>
-<sc-if value="{{it.isGc}}" hint-placeholder-val="{{false}}"><div style="width: 100%; height: 100%; background: {{it.gcBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px">{{it.gcInit}}</div></sc-if>
-</div>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<span style="font-weight: 700; font-size: 14px; line-height: 1.3">{{it.name}}</span>
-<span style="font-size: 12px; color: #6B5A60">{{it.unitTxt}}</span>
-<div class="kv-noprint" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px">
-<div style="display: inline-flex; align-items: center; border: 1px solid #E3C9D0; border-radius: 999px; overflow: hidden">
-<button type="button" onClick="{{it.dec}}" aria-label="Fewer" style="font: inherit; width: 34px; height: 34px; border: none; background: #FFFFFF; color: #C22B54; font-size: 18px; font-weight: 700; cursor: pointer">−</button>
-<span style="font-size: 12px; font-weight: 600; padding: 0 6px; white-space: nowrap">{{it.qtyTxt}}</span>
-<button type="button" onClick="{{it.inc}}" aria-label="More" style="font: inherit; width: 34px; height: 34px; border: none; background: #FFFFFF; color: #C22B54; font-size: 18px; font-weight: 700; cursor: pointer">+</button>
-</div>
-<button type="button" onClick="{{it.remove}}" style="font: inherit; background: none; border: none; padding: 6px 0; color: #6B5A60; text-decoration: underline; font-size: 12px; cursor: pointer">Remove</button>
-</div>
-<span class="kv-printonly" style="font-size: 12px; color: #3D3438">{{it.qtyTxt}}</span>
-</div>
-<span style="font-weight: 800; font-size: 14px; white-space: nowrap">{{it.lineTxt}}</span>
-</div>
-</sc-for>
-<sc-if value="{{slHas}}" hint-placeholder-val="{{true}}">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0 4px"><span style="font-weight: 700">Estimated total</span><span style="font-size: 22px; font-weight: 800; color: #C22B54">{{slTotalTxt}}</span></div>
-<sc-if value="{{slHasNote}}" hint-placeholder-val="{{false}}"><span style="display: block; font-size: 12px; color: #6B5A60">{{slNote}}</span></sc-if>
-<span style="display: block; font-size: 12px; color: #6B5A60; margin-top: 4px">Logo branding and delivery are quoted with your order.</span>
-<div class="kv-noprint" style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #C22B54">SUBMIT AN INQUIRY</span>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px">
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="slname" style="font-size: 13px; font-weight: 600">Full name</label><input id="slname" type="text" value="{{slf.name}}" onChange="{{onSl.name}}" style="font: inherit; font-size: 14px; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box"></div>
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="slco" style="font-size: 13px; font-weight: 600">Company</label><input id="slco" type="text" value="{{slf.company}}" onChange="{{onSl.company}}" style="font: inherit; font-size: 14px; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box"></div>
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="slemail" style="font-size: 13px; font-weight: 600">Work email</label><input id="slemail" type="email" value="{{slf.email}}" onChange="{{onSl.email}}" style="font: inherit; font-size: 14px; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box"></div>
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="slphone" style="font-size: 13px; font-weight: 600">Phone</label><input id="slphone" type="tel" value="{{slf.phone}}" onChange="{{onSl.phone}}" placeholder="+91" style="font: inherit; font-size: 14px; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box"></div>
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="slcity" style="font-size: 13px; font-weight: 600">Delivery city</label><input id="slcity" type="text" value="{{slf.city}}" onChange="{{onSl.city}}" style="font: inherit; font-size: 14px; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box"></div>
-<div style="display: flex; flex-direction: column; gap: 5px; min-width: 0"><label for="sldate" style="font-size: 13px; font-weight: 600">Needed by</label><input id="sldate" class="kv-date" type="date" value="{{slf.date}}" onChange="{{onSl.date}}" style="font: inherit; font-size: 14px; display: block; height: 42px; padding: 0 12px; border: 1px solid #E3C9D0; border-radius: 10px; width: 100%; box-sizing: border-box; background: #FFFFFF; color: #1E1B1D"></div>
-</div>
-<sc-if value="{{slErr}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3261E">Add your name, a work email and a 10-digit phone number so we can send the quote.</span></sc-if>
-</div>
-</sc-if>
-</sc-if>
-<sc-if value="{{slDone}}" hint-placeholder-val="{{false}}"><div style="padding: 28px 0; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #1E5E36">ENQUIRY RECEIVED · {{slRef}}</span>
-<span style="font-size: 22px; font-weight: 800; text-transform: uppercase">Thank you, we’re on it</span>
-<span style="font-size: 15px; line-height: 1.6; color: #3D3438">{{slSummary}}</span>
-<button type="button" class="kv-noprint" onClick="{{slAgain}}" style="font: inherit; align-self: flex-start; margin-top: 8px; background: #C22B54; color: #FFFFFF; border: none; border-radius: 999px; padding: 12px 22px; font-weight: 700; cursor: pointer; min-height: 44px">Continue shopping</button>
-</div></sc-if>
-</div>
-<sc-if value="{{slForm}}" hint-placeholder-val="{{true}}"><sc-if value="{{slHas}}" hint-placeholder-val="{{true}}"><div class="kv-noprint" style="border-top: 1px solid #EBD5DB; padding: 14px 20px; display: flex; gap: 10px; flex-wrap: wrap">
-<button type="button" onClick="{{slPrint}}" style="font: inherit; flex: 1 1 160px; min-height: 46px; border-radius: 999px; border: 1.5px solid #C22B54; background: #FFFFFF; color: #C22B54; font-weight: 700; cursor: pointer">Download PDF</button>
-<button type="button" onClick="{{slSubmit}}" style="font: inherit; flex: 2 1 200px; min-height: 46px; border-radius: 999px; border: none; background: #C22B54; color: #FFFFFF; font-weight: 700; cursor: pointer">Submit inquiry</button>
-</div></sc-if></sc-if>
-</div>
-</div>
-</sc-if>
-<footer class="kv-foot" style="background: #1E1B1D; color: #CFC3C7; font-size: 14px; overflow: hidden; margin-top: 56px">
+<div aria-hidden="true" style="height: 56px"></div>
+<!-- site-footer -->
+<footer class="kv-foot" style="background: #1E1B1D; color: #CFC3C7; font-size: 14px; overflow: hidden">
 <div class="kv-fcta" style="background: #C22B54; color: #FFFFFF">
-<div style="max-width: 1280px; margin: 0 auto; padding: 44px 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 520px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #F4C6D3">READY WHEN YOU ARE</span>
+<div style="max-width: none; margin: 0 auto; padding: 44px max(24px, 5vw); display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: #FBEFF2">READY WHEN YOU ARE</span>
 <h2 style="margin: 8px 0 0; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.05; font-weight: 800; text-transform: uppercase; color: #FFFFFF">Let’s plan your next gifting moment.</h2></div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
 <a class="kv-mfull" href="Bespoke.dc.html" style="background: #FFFFFF; color: #C22B54; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Get a quote in 24 hrs</a>
-<a class="kv-mfull" href="#experience" onClick="{{goExperience}}" style="background: transparent; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Book an Experience Zone visit</a>
+<a class="kv-mfull" href="Main.dc.html#experience" style="background: transparent; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px; border: 1.5px solid #FFFFFF; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box">Book an Experience Zone visit</a>
 </div>
 </div>
 </div>
-<div class="kv-fgrid" style="max-width: 1280px; margin: 0 auto; padding: 52px 24px 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; box-sizing: border-box">
+<div class="kv-fgrid" style="max-width: none; margin: 0 auto; padding: 52px max(24px, 5vw) 32px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0"><img src="/_blob/a83bf40e44e99b4dbe7762f8dff58a41" alt="Kivart" style="height: 30px; width: auto; align-self: flex-start"><span style="line-height: 1.6; max-width: 300px">Made in India, for the world. Crafted gifts, homegrown tech and the brands you love, all from one partner.</span>
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px"><span style="color: #FFFFFF; font-weight: 600; font-size: 13px">Follow us · @kivartlabs</span>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -770,13 +588,18 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 </div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">SHOP</span>
-<sc-for list="{{footShop}}" as="l" hint-placeholder-count="5"><button type="button" class="kv-flink" onClick="{{l.go}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; color: #CFC3C7; cursor: pointer">{{l.label}}</button></sc-for>
-<button type="button" class="kv-flink" onClick="{{goShubhAll}}" style="font: inherit; text-align: left; background: none; border: none; padding: 2px 0; color: #CFC3C7; cursor: pointer">Shubh Aarambh weddings</button>
-<a class="kv-flink" href="#sample-kits" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Sample kits</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Tech+%26+Gadgets" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Tech &amp; Gadgets</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Drinkware" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Drinkware</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Home+D%C3%A9cor" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Home Décor</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Pooja+%26+Spiritual" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Pooja &amp; Spiritual</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Sets+%26+Hampers" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Sets &amp; Hampers</a>
+<a class="kv-flink" href="Shop.dc.html?grp=Gift+Cards" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Gift Cards</a>
+<a class="kv-flink" href="ShubhAarambh.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Shubh Aarambh weddings</a>
+<a class="kv-flink" href="Main.dc.html#sample-kits" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Sample kits</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0"><span class="kv-fh">COMPANY</span>
 <a class="kv-flink" href="Bespoke.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Bespoke Gifting</a>
-<a class="kv-flink" href="#experience" onClick="{{goExperience}}" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Experience Zone</a>
+<a class="kv-flink" href="Main.dc.html#experience" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">Experience Zone</a>
 <a class="kv-flink" href="Partner.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">KataLogKraft for partners</a>
 <a class="kv-flink" href="Unboxed.dc.html" style="color: #CFC3C7; text-decoration: none; padding: 2px 0">KivartKlicks</a>
 </div>
@@ -787,14 +610,15 @@ a{color:#1E1B1D}a:hover{color:#C22B54}
 <span style="font-size: 13px; color: #9C8F94">Mon–Sat, 10 AM–7 PM</span>
 </div>
 </div>
-<div class="kv-fbar" style="max-width: 1280px; margin: 0 auto; padding: 18px 24px; border-top: 1px solid #3D3438; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 13px; color: #9C8F94; box-sizing: border-box"><span>© 2026 Kivart Labs. All rights reserved.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a class="kv-flink" href="https://kivartlabs.com/policies/privacy-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Privacy &amp; Cookies</a><a class="kv-flink" href="https://kivartlabs.com/policies/terms-of-service" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Terms &amp; Conditions</a><a class="kv-flink" href="https://kivartlabs.com/pages/shipping-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Shipping Policy</a><a class="kv-flink" href="https://kivartlabs.com/policies/refund-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Return &amp; Refund</a></span></div>
-<div aria-hidden="true" style="max-width: 1280px; margin: 12px auto 0; padding: 0 24px; box-sizing: border-box; line-height: 0"><img src="/_blob/6189322c7ee5cc7b1b5c65bd6f2508ca" alt="" style="width: 100%; height: auto; display: block; margin-bottom: -2%; user-select: none"></div>
+<div class="kv-fbar" style="max-width: none; margin: 0 auto; padding: 18px max(24px, 5vw); border-top: 1px solid #3D3438; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 13px; color: #9C8F94; box-sizing: border-box"><span>© 2026 Kivart Labs. All rights reserved.</span><span style="display: flex; gap: 18px; flex-wrap: wrap"><a class="kv-flink" href="https://kivartlabs.com/policies/privacy-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Privacy &amp; Cookies</a><a class="kv-flink" href="https://kivartlabs.com/policies/terms-of-service" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Terms &amp; Conditions</a><a class="kv-flink" href="https://kivartlabs.com/pages/shipping-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Shipping Policy</a><a class="kv-flink" href="https://kivartlabs.com/policies/refund-policy" target="_blank" rel="noopener" style="color: #9C8F94; text-decoration: none">Return &amp; Refund</a></span></div>
+<div aria-hidden="true" style="max-width: none; margin: 12px auto 0; padding: 0 max(24px, 5vw); box-sizing: border-box; line-height: 0"><img src="/_blob/6189322c7ee5cc7b1b5c65bd6f2508ca" alt="" style="width: 100%; height: auto; display: block; margin-bottom: -2%; user-select: none"></div>
 </footer>
+<!-- /site-footer -->
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5200}}'>
-const SKUS = [{"code": "KV-001", "name": "Magsafe 10", "cat": "Powerbanks", "brand": "Kivart", "mrp": 3999, "img": "/_blob/f64b46581fa347beae9489901414e313", "feats": ["Display LED Indicator", "1 USB A Port. 1 Type-C", "Power 22.5W"], "colors": 4, "desc": "", "carton": 50, "stock": 5200, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition"]}, {"code": "KV-002", "name": "Pebble", "cat": "Powerbanks", "brand": "Kivart", "mrp": 3999, "img": "/_blob/ca1eaeff11ad01a1b4f6a91ebe521990", "feats": ["Dual Output", "1 USB A Port. 1 Type-C", "Power 22.5W"], "colors": 2, "desc": "", "carton": 50, "stock": 4800, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits", "Rewards & recognition"]}, {"code": "KV-003", "name": "PowerX 20K", "cat": "Powerbanks", "brand": "Kivart", "mrp": 3499, "img": "/_blob/340e40e580ffb424d750522e705f7aab", "feats": ["Display LED Indicator", "1 USB A Port. 1 Type-C", "Power 22.5W"], "colors": 2, "desc": "", "carton": 50, "stock": 6100, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits", "Rewards & recognition"]}, {"code": "KV-004", "name": "PowerX 10K", "cat": "Powerbanks", "brand": "Kivart", "mrp": 3499, "img": "/_blob/e51e2a489dac4c974e391bcc70ec72fe", "feats": ["LED Indicator", "1 USB A Port. 1 Type-C", "Power 22.5W"], "colors": 2, "desc": "", "carton": 50, "stock": 5000, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits", "Rewards & recognition"]}, {"code": "KV-005", "name": "Surge", "cat": "Powerbanks", "brand": "Kivart", "mrp": 2999, "img": "/_blob/a05a2d12ffcc138268627e4da7ddf058", "feats": ["LED Indicator", "1 USB A Port. 1 Type-C", "Power 22.5W"], "colors": 4, "desc": "", "carton": 50, "stock": 4400, "aud": ["Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits"]}, {"code": "KV-006", "name": "Voltmax", "cat": "Powerbanks", "brand": "Kivart", "mrp": 2499, "img": "/_blob/f22c271393de1103e00f3ae8588e0793", "feats": ["LED Indicator", "1 USB A Port. 1 Type-C", "Power 12W"], "colors": 1, "desc": "", "carton": 50, "stock": 5600, "aud": ["Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Onboarding kits"]}, {"code": "KV-007", "name": "Play Plus", "cat": "TWS Earbuds", "brand": "Kivart", "mrp": 5999, "img": "/_blob/9b6cd9aae3206064e44a2f1d232b5fc9", "feats": ["Quad Mic Built-in", "ENC Technology", "IPX6 Rated"], "colors": 1, "desc": "", "carton": 50, "stock": 3900, "aud": ["Clients & CXOs", "Dealers & channel"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition"]}, {"code": "KV-008", "name": "Thrive", "cat": "TWS Earbuds", "brand": "Kivart", "mrp": 4999, "img": "/_blob/790787f8cbc3ba5b89df9691fcb42c1a", "feats": ["Quad Mic Built-in", "ENC Technology", "IPX6 Rated"], "colors": 2, "desc": "", "carton": 50, "stock": 5300, "aud": ["Clients & CXOs", "Dealers & channel", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition"]}, {"code": "KV-009", "name": "Spark", "cat": "TWS Earbuds", "brand": "Kivart", "mrp": 4799, "img": "/_blob/0b6cc62816981aacac9d1a385634dbca", "feats": ["Quad Mic Built-in", "ENC Technology", "IPX6 Rated"], "colors": 1, "desc": "", "carton": 50, "stock": 5200, "aud": ["Clients & CXOs", "Dealers & channel", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition"]}, {"code": "KV-010", "name": "Strike", "cat": "TWS Earbuds", "brand": "Kivart", "mrp": 3999, "img": "/_blob/4faa1a02e4d3e9a2d2a367b779d5de5b", "feats": ["Quad Mic Built-in", "ENC Technology", "IPX6 Rated"], "colors": 1, "desc": "", "carton": 50, "stock": 4800, "aud": ["Clients & CXOs", "Dealers & channel", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition"]}, {"code": "KV-011", "name": "Vibro", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/084ac5d13e6a925492d4e48794b35e6d", "feats": ["v5.3 Bluetooth", "60 Hours of Music Playtime", "10mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 6100, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-012", "name": "Classo", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/5bff4c8c1159ecc8ee71489470f271a7", "feats": ["v5.3 Bluetooth", "60 Hours of Music Playtime", "10mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 5000, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-013", "name": "Wave", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/1bb9616278e7fb7ca419d2873f788811", "feats": ["v5.4 Bluetooth", "60 Hours of Music Playtime", "10mm Graphene Drivers"], "colors": 4, "desc": "", "carton": 100, "stock": 4400, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-014", "name": "Elite", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/9bf033274efa2ac50e0e1cf5b3ce321b", "feats": ["v5.4 Bluetooth", "40 Hours of Music Playtime", "12mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 5600, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-015", "name": "Jazz", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/f8bec55673f9e421d8a8188ed97077f5", "feats": ["v5.3 Bluetooth", "60 Hours of Music Playtime", "12mm Graphene Drivers"], "colors": 2, "desc": "", "carton": 100, "stock": 3900, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-016", "name": "Flair", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/a49a2c5647f08231725bd26abdcd4031", "feats": ["v5.3 Bluetooth", "45 Hours of Music Playtime", "12mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 5300, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-017", "name": "Drift", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/34d85ab023af4681d928fd3736cbd385", "feats": ["v5.4 Bluetooth", "40 Hours of Music Playtime", "12mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 5200, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-018", "name": "Neo", "cat": "Neckbands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/e41f3427d152fc0f876d4edccbd2ed5b", "feats": ["v5.3 Bluetooth", "40 Hours of Music Playtime", "11mm Graphene Drivers"], "colors": 1, "desc": "", "carton": 100, "stock": 4800, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-019", "name": "Sync", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 2499, "img": "/_blob/f43e935f8fd733eab761652d4596efde", "feats": ["Wireless Bluetooth Connectivity", "Portable & Compact Design", "Convenient Carry Strap"], "colors": 2, "desc": "", "carton": 20, "stock": 6100, "aud": ["Dealers & channel", "Employees"], "occ": ["Dealer meets", "Diwali & festive"]}, {"code": "KV-020", "name": "Vibe+", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 1999, "img": "/_blob/9c318c35370a991c6c9d2cc8e3fdd8ba", "feats": ["Wireless Bluetooth Connectivity", "Portable & Compact Design", "Convenient Carry Strap"], "colors": 1, "desc": "", "carton": 20, "stock": 5000, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive"]}, {"code": "KV-021", "name": "Chime", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 1999, "img": "/_blob/36205ca98a7b157e32ce0c31a6f0ec3b", "feats": ["Wireless Bluetooth Connectivity", "Portable & Compact Design", "Convenient Carry Strap"], "colors": 1, "desc": "", "carton": 20, "stock": 4400, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive"]}, {"code": "KV-022", "name": "Reverb", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 1999, "img": "/_blob/deece97b824c9e21aa5e6617416644b1", "feats": ["Wireless Bluetooth Connectivity", "Portable & Compact Design", "Convenient Carry Strap"], "colors": 1, "desc": "", "carton": 20, "stock": 5600, "aud": ["Dealers & channel", "Employees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive"]}, {"code": "KV-023", "name": "GlowUp+", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 3999, "img": "/_blob/fee2081e2aa0a7b0c7f3c368b6602210", "feats": ["Immersive RGB Ambient Lighting", "Dual Full-Range Drivers", "Deep Bass Performance"], "colors": 1, "desc": "", "carton": 20, "stock": 3900, "aud": ["Clients & CXOs", "Dealers & channel", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-024", "name": "SB 180", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 11999, "img": "/_blob/d39e090f1f2381e19f9e68ac5d047b51", "feats": ["180W Powerful Sound Output", "Wired 100W Subwoofer", "Multiple Connectivity Options"], "colors": 1, "desc": "", "carton": 2, "stock": 600, "aud": ["Clients & CXOs", "Dealers & channel"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-025", "name": "Phantom", "cat": "Speakers & Soundbars", "brand": "Kivart", "mrp": 17999, "img": "/_blob/9b1a6f647eebf5e6662dba7fe99cd194", "feats": ["Dual Bass Drivers", "Dynamic LED Ring Lighting", "Portable Party Speaker Design"], "colors": 4, "desc": "", "carton": 2, "stock": 600, "aud": ["Clients & CXOs", "Dealers & channel"], "occ": ["Dealer meets", "Diwali & festive", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-026", "name": "Ether+", "cat": "Data Cables", "brand": "Kivart", "mrp": 2999, "img": "/_blob/96274b0495f88076157a9341e5cc789d", "feats": ["65W PD Output", "Tangle Free Wires", "Quad Design"], "colors": 1, "desc": "", "carton": 100, "stock": 4800, "aud": ["Employees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-027", "name": "Ether", "cat": "Data Cables", "brand": "Kivart", "mrp": 2499, "img": "/_blob/4c65e5553c94da1d472f57550005ee47", "feats": ["65W PD Output", "Tangle Free Wires", "Quad Design"], "colors": 1, "desc": "", "carton": 100, "stock": 6100, "aud": ["Employees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-028", "name": "Nexus A-to-C", "cat": "Data Cables", "brand": "Kivart", "mrp": 1999, "img": "/_blob/738315d2e315d8a52d36cc79a635367e", "feats": ["65W PD Output", "Tangle Free Wires", "10k Insertion Tested"], "colors": 1, "desc": "", "carton": 100, "stock": 5000, "aud": ["Employees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-029", "name": "Nexus A-to-L", "cat": "Data Cables", "brand": "Kivart", "mrp": 1999, "img": "/_blob/2cfbf19f097a988c0bd238d827981e54", "feats": ["65W PD Output", "Tangle Free Wires", "10k Insertion Tested"], "colors": 1, "desc": "", "carton": 100, "stock": 4400, "aud": ["Employees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-030", "name": "Wave C", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 1499, "img": "/_blob/99229a4b482a5389ed9065dd4e11fd1d", "feats": ["USB-C Connector", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 1, "desc": "", "carton": 200, "stock": 5600, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-031", "name": "Verve", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 999, "img": "/_blob/531bd8fcd1d306c78c359b851bd0397b", "feats": ["3.5mm Universal Audio Jack", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 2, "desc": "", "carton": 200, "stock": 3900, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-032", "name": "Blaze", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 599, "img": "/_blob/0e53c55ece362710a48a136ed56c8699", "feats": ["3.5mm Universal Audio Jack", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 1, "desc": "", "carton": 200, "stock": 5300, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-033", "name": "Zenith", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 499, "img": "/_blob/716eb1d486b45c2a4c333fb6203a3779", "feats": ["3.5mm Universal Audio Jack", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 1, "desc": "", "carton": 200, "stock": 5200, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-034", "name": "Hello", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 499, "img": "/_blob/1ef6fc4c521040610610f8856b22fd6d", "feats": ["3.5mm Universal Audio Jack", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 4, "desc": "", "carton": 200, "stock": 4800, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-035", "name": "Harmony", "cat": "Wired Earphones", "brand": "Kivart", "mrp": 499, "img": "/_blob/358212e90642363b3a2b5b66665fb3c3", "feats": ["3.5mm Universal Audio Jack", "In-Line Microphone", "Ergonomic In-Ear Design"], "colors": 1, "desc": "", "carton": 200, "stock": 6100, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-036", "name": "Carvolt", "cat": "Chargers", "brand": "Kivart", "mrp": 1499, "img": "/_blob/1878128b634cbac0febf70a8077a4421", "feats": ["51W Power", "Compact Design", "Dual Port Design"], "colors": 1, "desc": "", "carton": 100, "stock": 5000, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos"]}, {"code": "KV-037", "name": "M5 Flexi Fit", "cat": "Mobile Stands", "brand": "Kivart", "mrp": 1499, "img": "/_blob/c0703696baf4967c56dfac4f539126e7", "feats": ["Adjustable Height & Angle", "Foldable & Portable Design", "Sturdy Metal Build"], "colors": 1, "desc": "", "carton": 40, "stock": 4400, "aud": ["Doctors & pharma", "Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-038", "name": "M4 Flexi Fit", "cat": "Mobile Stands", "brand": "Kivart", "mrp": 999, "img": "/_blob/53758ab12c7c3dc302146917c71c07af", "feats": ["Adjustable Height & Angle", "Foldable & Portable Design", "Sturdy Metal Build"], "colors": 1, "desc": "", "carton": 40, "stock": 5600, "aud": ["Doctors & pharma", "Employees", "Event attendees", "Interns & students"], "occ": ["Conferences & expos", "Onboarding kits"]}, {"code": "KV-039", "name": "Elevate Pro", "cat": "Laptop Stands", "brand": "Kivart", "mrp": 2999, "img": "/_blob/8ba1012db781076714d6eb6530cfffc5", "feats": ["Multi-Angle Adjustability", "Sturdy & Stable Build", "Improved Airflow & Cooling"], "colors": 1, "desc": "", "carton": 20, "stock": 3900, "aud": ["Doctors & pharma", "Employees"], "occ": ["Onboarding kits"]}, {"code": "KV-040", "name": "Elevate", "cat": "Laptop Stands", "brand": "Kivart", "mrp": 2499, "img": "/_blob/de1430c511f93763ce5ca8430bf7ceba", "feats": ["Multi-Angle Adjustability", "Sturdy & Stable Build", "Improved Airflow & Cooling"], "colors": 1, "desc": "", "carton": 20, "stock": 5300, "aud": ["Doctors & pharma", "Employees"], "occ": ["Onboarding kits"]}, {"code": "KV-041", "name": "Matrix", "cat": "Extension Boards", "brand": "Kivart", "mrp": 1499, "img": "/_blob/90ab314d445a076696a81a69b0e06ab9", "feats": ["Multiple Power Outlets", "Sturdy & Durable Casing", "Individual Switch Control"], "colors": 1, "desc": "", "carton": 30, "stock": 5200, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Onboarding kits"]}, {"code": "KV-042", "name": "Circuit", "cat": "Extension Boards", "brand": "Kivart", "mrp": 1499, "img": "/_blob/83b1a2a961f8744040b5d5ef9deca1d4", "feats": ["Multiple Power Outlets", "Sturdy & Durable Casing", "Individual Switch Control"], "colors": 1, "desc": "", "carton": 30, "stock": 4800, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Onboarding kits"]}, {"code": "KV-043", "name": "Hub", "cat": "Extension Boards", "brand": "Kivart", "mrp": 1499, "img": "/_blob/8cb435f1001d5994f351ccfec01410f3", "feats": ["Multiple Power Outlets", "Sturdy & Durable Casing", "Individual Switch Control"], "colors": 1, "desc": "", "carton": 30, "stock": 6100, "aud": ["Employees", "Event attendees", "Interns & students"], "occ": ["Onboarding kits"]}, {"code": "KV-044", "name": "Rainbow Kettle", "cat": "Home Appliances", "brand": "Kivart", "mrp": 1799, "img": "/_blob/9aeb35af301bb028ad497d9ed11d6e8a", "feats": ["Double-Wall Insulated Body", "Cordless Design", "Fast Boiling Technology"], "colors": 4, "desc": "", "carton": 12, "stock": 5000, "aud": ["Dealers & channel", "Doctors & pharma", "Employees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-045", "name": "Basic Kettle", "cat": "Home Appliances", "brand": "Kivart", "mrp": 1499, "img": "/_blob/c721037d4558a1729961e1cdbff422e2", "feats": ["Stainless Steel Body", "Cordless Design", "Fast Boiling Technology"], "colors": 1, "desc": "", "carton": 12, "stock": 4400, "aud": ["Dealers & channel", "Doctors & pharma", "Employees", "Event attendees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-046", "name": "Tiffin Pro", "cat": "Home Appliances", "brand": "Kivart", "mrp": 3999, "img": "/_blob/8cf672df12a0605d4a01f2d0353cd682", "feats": ["Electric Heating Function", "Multi-Layer Compartments", "Sturdy Carry Handle"], "colors": 1, "desc": "", "carton": 12, "stock": 5600, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-047", "name": "Tiffin", "cat": "Home Appliances", "brand": "Kivart", "mrp": 2999, "img": "/_blob/71476a8c06692a591bbc5b022364b248", "feats": ["Electric Heating Function", "Multi-Layer Compartments", "Sturdy Carry Handle"], "colors": 1, "desc": "", "carton": 12, "stock": 3900, "aud": ["Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-048", "name": "Infra", "cat": "Home Appliances", "brand": "Kivart", "mrp": 4999, "img": "/_blob/c80b516654a76411c4b603bafe14bfea", "feats": ["Touch Control Panel", "Multiple Cooking Presets", "Safety Features"], "colors": 1, "desc": "", "carton": 12, "stock": 5300, "aud": ["Clients & CXOs", "Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-049", "name": "Ignite", "cat": "Home Appliances", "brand": "Kivart", "mrp": 2999, "img": "/_blob/605b7424c2284629049603d9f59b08ed", "feats": ["Touch Control Panel", "Multiple Cooking Presets", "Adjustable Power Settings"], "colors": 1, "desc": "", "carton": 12, "stock": 5200, "aud": ["Dealers & channel", "Doctors & pharma", "Employees"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-050", "name": "Glide", "cat": "Home Appliances", "brand": "Kivart", "mrp": 999, "img": "/_blob/b8f170d8be017d2229ae59d72fe4967e", "feats": ["Non-Stick Soleplate", "Fast Heating", "Adjustable Temperature Control"], "colors": 1, "desc": "", "carton": 12, "stock": 4800, "aud": ["Dealers & channel", "Doctors & pharma", "Employees", "Event attendees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-051", "name": "Flux", "cat": "Home Appliances", "brand": "Kivart", "mrp": 999, "img": "/_blob/82fe77b13d0aef15185bd3f71dc44f1b", "feats": ["Non-Stick Soleplate", "Fast Heating", "Adjustable Temperature Control"], "colors": 1, "desc": "", "carton": 12, "stock": 6100, "aud": ["Dealers & channel", "Doctors & pharma", "Employees", "Event attendees", "Interns & students"], "occ": ["Dealer meets", "Diwali & festive", "Wedding gifting"]}, {"code": "KV-052", "name": "Executive Edge", "cat": "Gift Boxes (BYOB)", "brand": "Kivart", "mrp": 12299, "img": "/_blob/2badbb20c2d8bff0300936e6cffa6ae2", "feats": ["Elevate Laptop Stand", "Pebble Powerbank", "Play+ TWS Earbuds", "In a Premium Gift Box"], "colors": null, "desc": "A complete everyday kit combining power, wireless audio, meal convenience, and ergonomic support for a seamless work routine.", "carton": 10, "stock": 600, "aud": ["Clients & CXOs", "Doctors & pharma"], "occ": ["Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-053", "name": "Smartdesk", "cat": "Gift Boxes (BYOB)", "brand": "Kivart", "mrp": 11799, "img": "/_blob/3f30a6a6f44c7cdcb29b015e66ce8f1b", "feats": ["Elevate Laptop Stand", "M4 Mobile Stand", "PowerX Powerbank", "Thrive TWS Earbuds"], "colors": null, "desc": "A premium tech kit featuring a laptop stand, mobile stand, TWS, and power bank, designed for seamless connectivity, comfort, and all-day power.", "carton": 10, "stock": 600, "aud": ["Clients & CXOs", "Doctors & pharma"], "occ": ["Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-054", "name": "Fusion", "cat": "Gift Boxes (BYOB)", "brand": "Kivart", "mrp": 7299, "img": "/_blob/28a846223ea8de55fbbfa6558570fb75", "feats": ["Elevate Laptop Stand", "M4 Mobile Stand", "Pebble Powerbank", "In a Premium Gift Box"], "colors": null, "desc": "Elevate your everyday workspace with a thoughtfully curated kit designed for comfort, productivity, and uninterrupted power. A perfect companion for professionals who work anywhere.", "carton": 10, "stock": 5600, "aud": ["Clients & CXOs", "Doctors & pharma"], "occ": ["Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-055", "name": "Pulse", "cat": "Gift Boxes (BYOB)", "brand": "Kivart", "mrp": 8799, "img": "/_blob/b5090cb05f19a5d90d85c02003d9cc16", "feats": ["Vibe+ Speaker", "Thrive TWS Earbuds", "M4 Mobile Stand", "In a Premium Gift Box"], "colors": null, "desc": "Keep the energy flowing with immersive audio and hands-free convenience. Whether it’s work calls, music, or content on the go, Pulse Kit is designed for every moment.", "carton": 10, "stock": 3900, "aud": ["Clients & CXOs", "Doctors & pharma"], "occ": ["Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "KV-056", "name": "Connect", "cat": "Gift Boxes (BYOB)", "brand": "Kivart", "mrp": 8299, "img": "/_blob/ac0a7f9d000780c361b817160cd7b598", "feats": ["Elevate Laptop Stand", "Flair Neckband", "M4 Mobile Stand", "Chime Speaker"], "colors": null, "desc": "Stay connected, productive, and entertained with a versatile combination of ergonomic workspace essentials and premium audio accessories. Ideal for hybrid work and travel.", "carton": 10, "stock": 5300, "aud": ["Clients & CXOs", "Doctors & pharma"], "occ": ["Diwali & festive", "Onboarding kits", "Product launch", "Rewards & recognition", "Wedding gifting"]}, {"code": "FE-01", "name": "Forest Essentials Gift Box (curated)", "cat": "Personal Care", "brand": "Forest Essentials", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 12, "stock": null, "aud": ["Clients & CXOs", "Employees"], "occ": ["Wedding gifting", "Diwali & festive"]}, {"code": "KT-01", "name": "Kent Kitchen Appliance (on request)", "cat": "Home Appliances", "brand": "Kent", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 6, "stock": null, "aud": ["Dealers & channel", "Employees"], "occ": ["Wedding gifting", "Dealer meets", "Diwali & festive"]}, {"code": "PH-01", "name": "Philips Grooming (on request)", "cat": "Personal Care", "brand": "Philips", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 10, "stock": null, "aud": ["Employees", "Dealers & channel"], "occ": ["Rewards & recognition", "Diwali & festive"]}, {"code": "PG-01", "name": "Pigeon Cookware Set (on request)", "cat": "Home Appliances", "brand": "Pigeon", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 6, "stock": null, "aud": ["Dealers & channel", "Employees"], "occ": ["Wedding gifting", "Dealer meets"]}, {"code": "AD-01", "name": "Adidas Duffel & Bottle Set (on request)", "cat": "Bags", "brand": "Adidas", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 10, "stock": null, "aud": ["Employees", "Clients & CXOs", "Dealers & channel"], "occ": ["Rewards & recognition", "Onboarding kits"]}, {"code": "FB-01", "name": "Fabindia Handcrafted Hamper (on request)", "cat": "Hampers", "grps": ["Gift Hampers", "Home & Lifestyle"], "brand": "Fabindia", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 6, "stock": null, "aud": ["Clients & CXOs", "Employees"], "occ": ["Diwali & festive", "Wedding gifting"]}, {"code": "PA-01", "name": "Park Avenue Grooming Kit (on request)", "cat": "Personal Care", "brand": "Park Avenue", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 12, "stock": null, "aud": ["Employees", "Dealers & channel"], "occ": ["Diwali & festive", "Rewards & recognition"]}, {"code": "CR-01", "name": "Cross Leather Wallet & Pen Set (on request)", "cat": "Wallets & Leather", "grps": ["Bags & Travel", "Stationery & Desk"], "brand": "Cross", "mrp": null, "img": "", "feats": ["Sourced through Kivart", "Single PO and invoice"], "colors": null, "desc": "", "carton": 10, "stock": null, "aud": ["Clients & CXOs", "Dealers & channel"], "occ": ["Rewards & recognition", "Diwali & festive", "Wedding gifting"]}];
+const SKUS = []; // filled from Zoho CRM by loadExtra()
 // Gift cards: digital, any value. Sold as their own Shop category.
 (function () {
   const GC = [["Amazon", "Shop almost anything", "#1E1B1D"], ["Tanishq", "Gold & diamond jewellery", "#8E2F3B"], ["CaratLane", "Diamond & gold jewellery", "#3E4A56"], ["Giva", "Silver & fine jewellery", "#C22B54"], ["Senco Gold & Diamonds", "Gold & diamond jewellery", "#8E2F3B"], ["Nykaa", "Beauty & wellness", "#C22B54"], ["Tira", "Beauty & skincare", "#1E1B1D"], ["AJIO Luxe", "Luxury fashion", "#3E4A56"], ["The Collective", "Luxury fashion & accessories", "#1E1B1D"], ["Darveys", "Luxury fashion marketplace", "#8E2F3B"], ["Galeries Lafayette", "Luxury department store", "#3E4A56"], ["Luxury Escapes", "Holidays & premium stays", "#C22B54"], ["Kapoor Watch Co.", "Luxury watches", "#1E1B1D"]];
@@ -830,7 +654,6 @@ const GRP_OF = { 'Home Appliances': ['Home & Lifestyle'], 'Personal Care': ['Wel
 const OCC_OF = { 'Diwali & festive': ['Diwali', 'New Year'], 'Wedding gifting': ['Weddings'], 'Onboarding kits': ['Employee Onboarding'], 'Dealer meets': ['Dealer Meets'], 'Conferences & expos': ['Conferences & Expos'], 'Product launch': ['Product Launches'], 'Rewards & recognition': ['Rewards & Recognition'] };
 SKUS.forEach(x => {
   x.grps = x.grps || GRP_OF[x.cat] || ['Tech & Electronics'];
-  if (x.deal == null && x.mrp) x.deal = Math.round(x.mrp * 0.65 / 10) * 10 - 1;
   const a = x.aud || [];
   if (!x.inds) {
     const s = new Set();
@@ -865,6 +688,8 @@ function kvBrandVals(self, list) {
     brandDots: Array.from({ length: pages }, (_, i) => ({ w: i === p ? '22px' : '8px', bg: i === p ? '#C22B54' : '#E3C9D0' })),
     brandPrev: () => goTo(p - 1), brandNext: () => goTo(p + 1) };
 }
+// Filters in the Shop URL: /shop?grp=Drinkware&price=Under%20%E2%82%B9500. A copy lives in Shop.dc.html; keep them in sync.
+function fToQuery(f) { const q = new URLSearchParams(); Object.keys(f || {}).forEach(k => (f[k] || []).forEach(v => q.append(k, v))); const t = q.toString(); return t ? '?' + t : ''; }
 function emptyF() { return { grp: [], sub: [], mat: [], col: [], ind: [], cat: [], price: [], aud: [], occ: [], brand: [] }; }
 function inBand(x, label) { if (x.gc) return true; const b = BANDS.find(z => z[0] === label); if (!b) return false; return b[1] < 0 ? x.mrp == null : (x.mrp != null && x.mrp >= b[1] && x.mrp <= b[2]); }
 function matches(x, f) {
@@ -885,7 +710,7 @@ function shopModel(self) {
   };
   const finderChips = (key) => DIMS[key][1].filter(o => o !== 'Price on request').map(o => { const on = f[key].includes(o); return { label: o, active: on, idle: !on, pick: () => setF(Object.assign({}, f, { [key]: on ? f[key].filter(v => v !== o) : f[key].concat([o]) })) }; });
   const openK = s.openF || null;
-  const groups = ['price', 'grp', 'col', 'mat', 'brand', 'occ', 'ind'].map(k => { const n = f[k].length; const isOpen = openK === k; return { label: DIMS[k][0], btn: DIMS[k][2] + (n ? ' · ' + n : ''), isOpen, isShut: !isOpen && !n, isShutSel: !isOpen && n > 0, toggle: () => self.setState({ openF: isOpen ? null : k }), chips: chipsFor(k).slice(1) }; });
+  const groups = ['price', 'grp', 'col', 'mat', 'brand', 'occ', 'aud'].map(k => { const n = f[k].length; const isOpen = openK === k; return { label: DIMS[k][0], btn: DIMS[k][2] + (n ? ' · ' + n : ''), isOpen, isShut: !isOpen && !n, isShutSel: !isOpen && n > 0, toggle: () => self.setState({ openF: isOpen ? null : k }), chips: chipsFor(k).slice(1) }; });
   const openG = groups.find(g => g.isOpen);
   const pickedPills = ['price', 'grp', 'sub', 'col', 'mat', 'ind', 'brand', 'occ', 'cat', 'aud'].flatMap(k => (f[k] || []).map(v => ({ label: v, remove: () => setF(Object.assign({}, f, { [k]: f[k].filter(z => z !== v) })) })));
   const list = SKUS.filter(x => matches(x, f));
@@ -893,7 +718,7 @@ function shopModel(self) {
   const items = list.slice(0, s.limit || 48).map(x => { const inList = short.includes(x.code); return Object.assign({}, x, {
     hasImg: !!x.img, noImg: !x.img && x.sp == null && !x.gc, hasSp: x.sp != null, spCls: 'kv-sp kv-sp' + x.sp, spPos: x.spPos || '0% 0%',
     priceTxt: x.mrp == null ? 'On request' : '₹' + fmt(x.mrp),
-    hasPrice: x.mrp != null && !x.gc, noPrice: x.mrp == null && !x.gc, isGc: !!x.gc, notGc: !x.gc, gcBg: x.gcBg || '#1E1B1D', mrpFmt: x.mrp != null ? fmt(x.mrp) : '', dealFmt: x.deal != null ? fmt(x.deal) : '', off: x.mrp && x.deal ? Math.round(100 - 100 * x.deal / x.mrp) : 0,
+    hasPrice: x.mrp != null && !x.gc, noPrice: x.mrp == null && !x.gc, isGc: !!x.gc, notGc: !x.gc, gcBg: x.gcBg || '#1E1B1D', mrpFmt: x.mrp != null ? fmt(x.mrp) : '', dealFmt: x.deal != null ? fmt(x.deal) : (x.mrp != null ? fmt(x.mrp) : ''), hasStrike: x.deal != null && x.mrp != null && x.deal < x.mrp, hasCarton: !x.gc && x.carton != null, off: x.mrp && x.deal ? Math.round(100 - 100 * x.deal / x.mrp) : 0,
     hasColors: !!(x.colors && x.colors > 1),
     inList, notInList: !inList,
     detOpen: (s.openDet || []).includes(x.code), detCls: (s.openDet || []).includes(x.code) ? 'is-open' : '', detLabel: (s.openDet || []).includes(x.code) ? 'Hide details ▴' : 'Details ▾',
@@ -923,7 +748,7 @@ function shopModel(self) {
     finder: [
       { title: 'By target price', chips: finderChips('price') },
       { title: 'By product category', chips: finderChips('grp') },
-      { title: 'By industry', chips: finderChips('ind') }
+      { title: 'By audience', chips: finderChips('aud') }
     ],
     matchCount: list.length,
     matchLabel: list.length === 1 ? '1 product matches' : list.length + ' products match',
@@ -934,31 +759,8 @@ function shopModel(self) {
 
 const CLIENTS = [{"name": "JK Tyre", "logo": "/_blob/25d2b380eaae112bc0cca430c0f28368"}, {"name": "India Gate", "logo": "/_blob/40f0cb9beb6fd0a5544f9a2fe9ca9695"}, {"name": "Central Bank of India", "logo": "/_blob/1838d86fa37c1a4e1a644e70b1cdd4cf"}, {"name": "Bank of Baroda", "logo": "/_blob/0de6dee88961c4dae69b45f4293ea2a6"}, {"name": "Tops", "logo": "/_blob/b04882e5960ba8a0e4df6d61c63b8308"}, {"name": "Diageo", "logo": "/_blob/116ecf211b3df1b1a5052f111025b53f"}, {"name": "Bacardi", "logo": "/_blob/60b245958c6dfc9bd591790dfdbd36ab"}, {"name": "Apollo Tyres", "logo": "/_blob/e4c7ded85e6e5c8c4219af33c14fe09f"}, {"name": "Canara Bank", "logo": "/_blob/a811bfe2b98d62e8ac8ce633b9997c62"}, {"name": "Tata BlueScope Steel", "logo": "/_blob/a9d4afca101fc5fdfe99142aafe3638a"}, {"name": "Columbus Sports", "logo": "/_blob/4739d92e365aa2690834f991d68a1579"}, {"name": "SSIEL", "logo": "/_blob/6c5e8ca764662856688f6b3135163417"}, {"name": "Kohinoor", "logo": "/_blob/0c86fa141be022cf3ac8a48e2d5dd61f"}, {"name": "Ralson", "logo": "/_blob/3a9126a64b847259f51d6073cbc28623"}, {"name": "Dr. Morepen", "logo": "/_blob/3a65810d441a829959655940bfafea80"}, {"name": "Fortune", "logo": "/_blob/572074f570f9ac238e8859c99d68b12f"}, {"name": "Nippon Paint", "logo": "/_blob/85a5313eef48aa1255daf98f3ad8fcdd"}, {"name": "Dolfin Tyres", "logo": "/_blob/ebbdd267375fef86866a013228cf2fe7"}, {"name": "Ivy Homes", "logo": "/_blob/afc978a422d395166170f553af006a3d"}, {"name": "Bedrock", "logo": "/_blob/aac5d7b6846936e37d239a3b6ae7dc4e"}, {"name": "Olam Agri", "logo": "/_blob/38de84065d308ef47e168a964859f889"}, {"name": "IIT Delhi", "logo": "/_blob/8d965874951a7991b62dcffbca0740bb"}, {"name": "S&P Global", "logo": "/_blob/401388fd5990b9ebcb8e1f84a716daad"}, {"name": "Hartex", "logo": "/_blob/1a4bd025b30220daab6bbde6ca2ae4a4"}, {"name": "Shree Cement", "logo": "/_blob/7d43c257e32b0f4f81f1736bae78c1c0"}];
 const CATS = [{"name": "Powerbanks", "img": "/_blob/b5f5ca4f230d243742570138524e1a5d"}, {"name": "TWS Earbuds", "img": "/_blob/95b60fd5a0b1873bffcbf4ffaf5e9838"}, {"name": "Neckbands", "img": "/_blob/88bed8b73c36903c926249c3841e8219"}, {"name": "Speakers & Soundbars", "img": "/_blob/2745354345dd7a280458fe4307ba6799"}, {"name": "Data Cables", "img": "/_blob/591525af28cb4760bd441f2671c24b0d"}, {"name": "Wired Earphones", "img": "/_blob/0b8aa8cc0d07ec8cc960d7cef1007ba5"}, {"name": "Chargers", "img": "/_blob/a88ecd281c3c0bdbd03abeccd731dd94"}, {"name": "Desktop Accessories", "img": "/_blob/d950e5c4f97d9f55a7339f96f807eee5"}, {"name": "Home Appliances", "img": "/_blob/44bf0bcb2abcefb26560b5b99fc14169"}, {"name": "Gift Boxes (BYOB)", "img": "/_blob/4d7cbf9d1cc8a75be99eda3cdf82e91a"}];
-// Shubh Aarambh wedding collection (same gifts as the Shubh Aarambh page), shown in-site with ritual filters.
-const SA_B = '/_blob/';
+// Wedding rituals shown as chips on Home; each opens the Shubh Aarambh page on that ritual.
 const SA_RITUALS = ['First Invites', 'Return Favours', 'Fruit Baskets', 'Assorted Mithai', 'Kanjivaram Sarees'];
-const SA_GIFTS = [
-['Divine Union', 'First Invites', 'fba504aa522e81fb74fb007e054db621', 'An heirloom silver frame that holds your wedding invitation, flanked by bride and groom figurines, elephants and Lord Ganesha.', 'Silver invitation frame on a wooden base'],
-['The Royal Affair', 'Return Favours', '8cfe2af752c900fbfec80f9ae74140ca', 'A silver set for welcoming the families, paired with rich dry fruits and Indian sweets.', 'Silver thali, bell, spoon, agarbatti stand, 2 bowls'],
-['Heritage Blessings', 'Return Favours', '6a8dc2c2a1a234e740e6090d9a4b2b62', 'A silver gift set for grand weddings, housewarmings and auspicious occasions.', 'Carved silver thali, 2 bowls, spoon, Lakshmi and Ganesh idols'],
-['Guardians of Prosperity', 'Return Favours', '2cef22e16bf523e3799e1330018ae4a1', 'Handcrafted elephants that stand for prosperity, wisdom and abundance.', 'Elephant trio, heritage story card, emerald satin box'],
-['Treasure of Happiness', 'Return Favours', 'b90261b3ecddad111f617cef107f5db8', 'Traditional mithai and dry fruits in festive packaging.', 'California almonds, gulab gur shakkar, chana burfi, golden tin, potli bag'],
-['Aabhar – The Gift of Tradition', 'Return Favours', 'f403f3549fcfb98150c10591366fd618', 'Decorative keepsakes inspired by India\'s artistic heritage.', 'Hariba sweets, 2 dry fruit boxes, Jaipur candle, presentation box'],
-['Festive Serenity Hamper', 'Return Favours', '3a50d00b52940016cb4de44f9d791da8', 'A calm, earthy hamper with handcrafted décor and wholesome treats.', 'Farmley date bites, clay trinket tray, incense set, plantable seeds'],
-['Divine Blessings', 'Return Favours', 'ba3e3b4a68caefb737cf2134d0d4b7c1', 'Modern Kivart tech meets traditional décor and festive sweets.', 'Kivart Vibe+ speaker, 3-in-1 wireless charger, golden diya, décor piece, sweets'],
-['The Regal Luxe', 'Return Favours', 'fd6e2632043ece9c6fbe50dd4fb1ce47', 'Hand-painted elephant figurines with pearl detailing and dry fruits.', 'Pearl elephant figurine, 2 gold-toned dry fruit containers, 2 hand-painted elephants'],
-['Virasat', 'Return Favours', '1629f0a051e29a8305530abae86ed845', 'Celebrating the artisans who keep India\'s heritage alive.', 'Decorated traditional thali, 4 golden diyas, leatherette box'],
-['Hariyali', 'Return Favours', '5f82fea7187b44b4ce52b854ccef7d0a', 'A nature-inspired hamper of natural skincare and sustainable treasures.', 'Kokum body butter, 3 body balms, sandalwood dhoop, date bites, playing cards, terracotta tray, face cleanser'],
-['Prakriti', 'Return Favours', '028cd94787f181fde2508128f18a39a2', 'A Kheoni natural skincare hamper for everyday self-care.', 'Body wash, eye mask, coconut candle, rose water spray, face pack, face cream'],
-['Chronicles of Heritage', 'Return Favours', 'fb904bf7cc25a59de30741c3a2df94fb', 'Engraved silver keepsakes rooted in symbolism and craftsmanship.', 'Engraved silver elephant, silver photo frame, silver candle holder'],
-['Gold Finish Cutlery Set', 'Return Favours', '2d14837790c0335fcc14aa344467fcf7', 'Handcrafted gold-tone cutlery for sharing meals with family and guests.', '24 pieces: forks, butter knives, teaspoons, tablespoons'],
-['The Glow of Golden Grace', 'Return Favours', '851915d47cd6c68a15bfd9b55db63c3f', 'A peach-toned diya and candle stand with elephant dry fruit boxes.', 'Candle / diya stand, 2 elephant-shaped dry fruit boxes'],
-['The Royal Indulgence', 'Return Favours', '109669f7584889866618c5105c996240', 'Silver-toned platters and golden accents in a keepsake box.', '3 silver-toned platters, 2 dry fruit boxes, 2 pumpkin seed boxes'],
-['Roshan Parampara', 'Return Favours', 'b3dde0bb47a7c56384cf9b274fe1299d', 'Hammered copper craftsmanship with everyday utility.', 'Copper water dispenser with tap, peacock copper bottle'],
-['The Royal Crest', 'Return Favours', '41e4cf9e3857c60f1be64e3223e82bb4', 'A luxurious cutlery collection for the newlyweds\' new home.', '90-piece cutlery set, navy-blue presentation box']
-].map((g, i) => ({ id: 'SA-' + String(i + 1).padStart(2, '0'), name: g[0], ritual: g[1], img: SA_B + g[2], blurb: g[3], inside: g[4], mrp: 51000 }));
-// Placeholder pricing: MRP ₹51,000 for every Shubh Aarambh gift. No discount on this collection.
-SA_GIFTS.forEach(g => { g.deal = g.mrp; });
 // Fixed sample kits: each tier includes the previous tier's SKUs plus 4 more.
 const KITS = [
   { id: 'silver', name: 'Silver', label: 'SILVER', price: 5000, codes: ['KV-002', 'KV-008', 'KV-020', 'KV-038', 'KV-027', 'KV-040', 'KV-044'], band: '#B8BCC2', ink: '#585D65', soft: '#F3F3F4', line: 'Our 7 bestselling SKUs' },
@@ -973,134 +775,71 @@ function loadExtra(self) {
   KV_EXTRA.subs.push(self);
   if (KV_EXTRA.state !== 'idle') return;
   KV_EXTRA.state = 'loading';
-  fetch('/_blob/f557227fbd35469822ea4766c6426f5e').then(r => r.json()).then(D => {
-    const pick = (s, L) => String(s).split('').filter(c => c !== '').map(c => L[+c]);
-    D.rows.forEach((r, i) => {
-      const occs = pick(r[7], D.occs);
-      const x = { code: 'SK-' + String(i + 1).padStart(3, '0'), name: r[0], cat: D.cats[r[1]], brand: D.brands[r[2]], mrp: r[3], deal: r[4], img: '', feats: occs.length ? ['Great for ' + occs.slice(0, 2).join(', ')] : [], colors: null, desc: '', carton: r[5], stock: null, aud: [], occ: [], grps: pick(r[6], D.groups), occs, inds: pick(r[8], D.inds), sp: r[9], spPos: r[10] + '% ' + r[11] + '%' };
-      SKUS.push(x); applyTax(x);
-      if (!BRAND_LIST.includes(x.brand)) BRAND_LIST.push(x.brand);
-    });
+  // Live catalog from Zoho CRM (server route /api/catalog). Prices are real; null = price on request.
+  fetch('/api/catalog').then(r => { if (!r.ok) throw new Error('catalog ' + r.status); return r.json(); }).then(D => {
+    const put = (a, v) => { if (Array.isArray(a)) a.splice(0, a.length, ...v); };
+    const gcCat = (a) => (a || []).includes('Gift Cards') ? ['Gift Cards'] : [];
+    if (typeof KV_TAX !== 'undefined') put(KV_TAX.cats, D.tax.cats.concat(gcCat(KV_TAX.cats)));
+    if (typeof GROUPS !== 'undefined') put(GROUPS, D.tax.cats.concat(gcCat(GROUPS)));
+    if (typeof ALL_SUBS !== 'undefined') put(ALL_SUBS, D.tax.subs.concat(ALL_SUBS.includes('Brand Gift Cards') ? ['Brand Gift Cards'] : []));
+    if (typeof MATS !== 'undefined') put(MATS, D.tax.mats);
+    if (typeof COLLS !== 'undefined') put(COLLS, D.tax.cols);
+    if (typeof AUDS !== 'undefined') put(AUDS, D.tax.auds);
+    if (typeof KV_SUBS_OF !== 'undefined') { const gc = KV_SUBS_OF['Gift Cards']; Object.keys(KV_SUBS_OF).forEach(k => { delete KV_SUBS_OF[k]; }); Object.assign(KV_SUBS_OF, D.tax.tree); if (gc) KV_SUBS_OF['Gift Cards'] = gc; }
+    const giftCards = SKUS.splice(0);
+    D.items.forEach(x => SKUS.push(x));
+    giftCards.forEach(x => SKUS.push(x));
+    if (typeof BRAND_LIST !== 'undefined') put(BRAND_LIST, D.tax.brands.concat(BRAND_LIST.filter(b => !D.tax.brands.includes(b) && SKUS.some(x => x.brand === b))));
     KV_EXTRA.state = 'done';
     KV_EXTRA.subs.forEach(c => { try { c.setState({ extraRev: SKUS.length }); } catch (e) {} });
   }).catch(() => { KV_EXTRA.state = 'idle'; });
 }
-// Builds a simple one-or-more-page PDF of the shortlist (no libraries) and offers it as a download.
-function kvAscii(t) { return String(t).replace(/₹\s?/g, 'Rs. ').replace(/[·•]/g, '-').replace(/[–—−]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7e]/g, ''); }
-function kvPdf(lines) {
-  const esc = (t) => kvAscii(t).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-  const pages = []; let cur = []; let y = 800;
-  lines.forEach(l => { const h = (l.size || 10) + (l.gap || 6); if (y - h < 50) { pages.push(cur); cur = []; y = 800; } y -= h; cur.push('BT /' + (l.bold ? 'F2' : 'F1') + ' ' + (l.size || 10) + ' Tf ' + (l.rgb || '0.12 0.11 0.11') + ' rg ' + (l.x || 50) + ' ' + y + ' Td (' + esc(l.t) + ') Tj ET'); });
-  pages.push(cur);
-  const objs = []; const n = pages.length;
-  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
-  objs[2] = '<< /Type /Pages /Count ' + n + ' /Kids [' + pages.map((p, i) => (5 + i * 2) + ' 0 R').join(' ') + '] >>';
-  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
-  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
-  pages.forEach((p, i) => { const body = p.join('\n'); objs[5 + i * 2] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + i * 2) + ' 0 R >>'; objs[6 + i * 2] = '<< /Length ' + body.length + ' >>\nstream\n' + body + '\nendstream'; });
-  let out = '%PDF-1.4\n'; const offs = [];
-  for (let k = 1; k < objs.length; k++) { offs[k] = out.length; out += k + ' 0 obj\n' + objs[k] + '\nendobj\n'; }
-  const xref = out.length;
-  out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n' + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
-  out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF';
-  return out;
+// Contact details remembered in this browser only (localStorage) so people don't retype them in
+// every form on the site. Saved when a form is sent successfully; this code never sends them anywhere.
+// The same helper is copied into Main, Shop and Bespoke; keep the copies in sync.
+const KV_ME_KEY = 'kv-me';
+const KV_ME_FIELDS = ['name', 'company', 'email', 'phone', 'city'];
+function kvMe() { try { const v = JSON.parse(window.localStorage.getItem(KV_ME_KEY) || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+function kvMeHas() { const m = kvMe(); return !!(m.name || m.phone || m.email); }
+function kvMeSave(d) { try { const cur = kvMe(); KV_ME_FIELDS.forEach(k => { const v = String(d[k] || '').trim(); if (v) cur[k] = v; }); window.localStorage.setItem(KV_ME_KEY, JSON.stringify(cur)); } catch (e) {} }
+function kvMeForget() { try { window.localStorage.removeItem(KV_ME_KEY); } catch (e) {} }
+// Fill only the empty fields of a form object from what's remembered.
+function kvMeFill(obj, keys) { const m = kvMe(); const r = Object.assign({}, obj || {}); keys.forEach(k => { if (!r[k] && m[k]) r[k] = m[k]; }); return r; }
+function kvMeBlank(obj, keys) { const r = Object.assign({}, obj || {}); keys.forEach(k => { r[k] = ''; }); return r; }
+// Home has three forms that ask for the same details: walkthrough booking, shortlist inquiry, sample-kit checkout.
+function meFields(self, blank) {
+  const s = self.state; const m = kvMe();
+  if (blank) return { bkName: '', bkPhone: '', slf: kvMeBlank(s.slf, ['name', 'company', 'email', 'phone', 'city']), ck: kvMeBlank(s.ck, ['name', 'company', 'email', 'phone']), meNote: false };
+  const p = { slf: kvMeFill(s.slf, ['name', 'company', 'email', 'phone', 'city']), ck: kvMeFill(s.ck, ['name', 'company', 'email', 'phone']), meNote: kvMeHas() };
+  if (!s.bkName && m.name) p.bkName = m.name + (m.company ? ', ' + m.company : '');
+  if (!s.bkPhone && m.phone) p.bkPhone = m.phone;
+  return p;
 }
-async function kvSavePdf(self, items, totalTxt, unitsTxt, f) {
-  const d = new Date();
-  const L = [{ t: 'KIVART', size: 22, bold: true, rgb: '0.76 0.17 0.33', gap: 4 }, { t: 'Shortlist - ' + d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), size: 12, bold: true, gap: 10 }];
-  if (f.company || f.name) L.push({ t: 'Prepared for: ' + [f.name, f.company].filter(Boolean).join(', '), size: 10 });
-  L.push({ t: unitsTxt, size: 10, gap: 14 });
-  items.forEach((it, i) => { L.push({ t: (i + 1) + '. ' + it.name, size: 11, bold: true, gap: 8 }); L.push({ t: it.qtyTxt + '   |   ' + it.unitTxt + '   |   ' + it.lineTxt, size: 10, x: 64, gap: 4 }); });
-  L.push({ t: 'Estimated total: ' + totalTxt, size: 13, bold: true, rgb: '0.76 0.17 0.33', gap: 20 });
-  L.push({ t: 'Prices are per unit and exclude GST. Logo branding and delivery are quoted with your order.', size: 9, gap: 10 });
-  L.push({ t: 'Kivart Labs - Plot 10, Sector 23, Block C1, Rohini, Delhi 110042', size: 9, gap: 10 });
-  L.push({ t: '+91 92097 00003 - connect@kivartlabs.com - kivartlabs.com', size: 9, gap: 4 });
-  const data = kvPdf(L);
-  try {
-    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
-    if (dl) { await dl.save({ filename: 'Kivart-shortlist.pdf', data }); return; }
-  } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) return; }
-  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/pdf' })); a.download = 'Kivart-shortlist.pdf'; a.click(); } catch (e) {}
-}
-// Shortlist panel: items, carton-based quantities, estimate, quote request and PDF.
-function slModel(self, show) {
-  const s = self.state;
-  const SAG = (typeof SA_GIFTS !== 'undefined') ? SA_GIFTS : [];
-  const short = s.short || []; const qmap = s.slQty || {}; const f = s.slf || {};
-  const fm = (n) => Math.round(n).toLocaleString('en-IN');
-  const items = short.map(code => {
-    const sa = SAG.find(z => z.id === code); const x = sa || SKUS.find(z => z.code === code); if (!x) return null;
-    const step = sa || x.gc ? 10 : (x.carton || 1);
-    const n = qmap[code] || 1; const units = n * step;
-    const unit = sa ? x.mrp : (x.gc ? null : (x.deal != null ? x.deal : x.mrp));
-    const setN = (v) => self.setState({ slQty: Object.assign({}, qmap, { [code]: Math.max(1, v) }) });
-    return {
-      code, name: x.name, img: x.img || '', hasImg: !!x.img, hasSp: !x.img && x.sp != null, spCls: 'kv-sp kv-sp' + x.sp, spPos: x.spPos || '0% 0%',
-      isGc: !!x.gc, gcBg: x.gcBg || '#1E1B1D', gcInit: (x.brand || 'K').slice(0, 1), plain: !x.img && x.sp == null && !x.gc,
-      unitTxt: unit != null ? '₹' + fm(unit) + ' / unit' : (x.gc ? 'Choose any value' : 'Price on request'),
-      qtyTxt: (sa || x.gc) ? units + ' units' : n + (n === 1 ? ' carton' : ' cartons') + ' · ' + units + ' pcs',
-      lineTxt: unit != null ? '₹' + fm(unit * units) : 'Quoted separately',
-      line: unit != null ? unit * units : 0, units, priced: unit != null,
-      inc: () => setN(n + 1), dec: () => setN(n - 1),
-      remove: () => self.setState({ short: short.filter(c => c !== code) })
-    };
-  }).filter(Boolean);
-  const total = items.reduce((t, i) => t + i.line, 0);
-  const units = items.reduce((t, i) => t + i.units, 0);
-  const unpriced = items.some(i => !i.priced);
-  const done = s.slStep === 'done';
-  const onSl = ['name', 'company', 'email', 'phone', 'city', 'date'].reduce((o, k) => { o[k] = (e) => self.setState({ slf: Object.assign({}, self.state.slf || {}, { [k]: e.target.value }) }); return o; }, {});
-  return {
-    slCount: items.length, slHas: items.length > 0, slEmpty: items.length === 0, slItems: items,
-    slFab: !!show && items.length > 0, slBounce: items.length % 2 ? 'kv-bnc-a' : 'kv-bnc-b',
-    slTotalTxt: '₹' + fm(total) + ' + GST', slUnitsTxt: units.toLocaleString('en-IN') + ' units across ' + items.length + (items.length === 1 ? ' product' : ' products'),
-    slHasNote: unpriced, slNote: 'Gift cards and price-on-request items are quoted separately.',
-    slShow: !!s.slOpen, slOpen: () => self.setState({ slOpen: true, menu: false }), slClose: () => self.setState({ slOpen: false }),
-    slForm: !done, slDone: done, slf: { name: f.name || '', company: f.company || '', email: f.email || '', phone: f.phone || '', city: f.city || '', date: f.date || '' }, onSl,
-    slErr: !!s.slErr, slRef: s.slRef || '',
-    slSubmit: () => { const ok = (f.name || '').trim() && /.+@.+\..+/.test(f.email || '') && (f.phone || '').replace(/\D/g, '').length >= 10 && items.length > 0; if (!ok) { self.setState({ slErr: true }); return; } self.setState({ slStep: 'done', slErr: false, slRef: 'KV-Q-' + String(Date.now()).slice(-6) }); },
-    slSummary: items.length + (items.length === 1 ? ' product' : ' products') + ', ' + units.toLocaleString('en-IN') + ' units, estimated ' + '₹' + fm(total) + ' + GST. Our team will email ' + (f.email || 'you') + ' a formal quote within 24 hours.',
-    slPrint: () => kvSavePdf(self, items, '₹' + fm(total) + ' + GST', units.toLocaleString('en-IN') + ' units across ' + items.length + (items.length === 1 ? ' product' : ' products'), f),
-    slAgain: () => self.setState({ slStep: 'list', slOpen: false })
-  };
-}
+// "Priya Mehta, JK Tyre" -> name + company
+function meFromBooking(v) { const i = String(v).indexOf(','); return i < 0 ? { name: v } : { name: v.slice(0, i), company: v.slice(i + 1) }; }
 class Component extends DCLogic {
+componentDidMount() {
+  super.componentDidMount();
+  // Footer links from other pages land here as /#experience or /#sample-kits: scroll there once the page has drawn.
+  try { const id = decodeURIComponent((window.location.hash || '').slice(1)); if (id) setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 120); } catch (e) {}
+}
 constructor(p){ super(p); loadExtra(this);
 const kvIntro = (() => { try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; if (window.sessionStorage.getItem('kvIntro')) return false; window.sessionStorage.setItem('kvIntro', '1'); return true; } catch (e) { return true; } })();
 this.heroBase = kvIntro ? '1.05s' : '0.15s';
 if (kvIntro) setTimeout(() => { try { this.setState({ intro: false }); } catch (e) {} }, 1800);
 setTimeout(() => { const t0 = Date.now(); const dur = 1600; const iv = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / dur); try { this.setState({ cu: p }); } catch (e) {} if (p >= 1) clearInterval(iv); }, 50); }, kvIntro ? 1300 : 300);
-this.state = { intro: kvIntro, cu: 0, screen: 'home', kit: null, ckStep: 'form', ckPay: 'UPI', ckErr: false, ckOrderId: '', ck: { name: '', company: '', email: '', phone: '', address: '', pin: '', gst: '' }, f: emptyF(), short: [], book: 'photo', bkName: '', bkPhone: '', bkDate: '', bkPeople: '3–5', bkSlot: '11:00 AM', bkSamples: true, bkError: false }; }
+this.state = { intro: kvIntro, cu: 0, kit: null, ckStep: 'form', ckErr: false, ckOrderId: '', ck: { name: '', company: '', email: '', phone: '', address: '', pin: '', gst: '' }, f: emptyF(), short: [], book: 'photo', bkName: '', bkPhone: '', bkDate: '', bkPeople: '3–5', bkSlot: '11:00 AM', bkSamples: true, bkError: false }; Object.assign(this.state, meFields(this)); }
 renderVals() {
 const s = this.state;
 const fmtDate = (d) => { if (!d) return ''; const x = new Date(d + 'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
-const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
-const go = (nf) => { this.setState(Object.assign({ screen: 'shop' }, nf ? { f: nf } : {})); top(); };
+const goShubh = (r) => { try { window.location.assign('ShubhAarambh.dc.html' + (r ? '#' + r.toLowerCase().replace(/[^a-z]+/g, '-') : '')); } catch (e) {} };
+// Filters travel to the Shop page in its URL (see fToQuery), so every filtered view has a shareable link.
+const go = (nf) => { try { window.location.assign('Shop.dc.html' + fToQuery(nf || s.f)); } catch (e) {} };
 const CAT_GROUPS = { 'Desktop Accessories': ['Mobile Stands', 'Laptop Stands', 'Extension Boards'], 'Speakers & Soundbars': ['Speakers & Soundbars'] };
 const base = shopModel(this);
 return Object.assign(base, {
-isHome: s.screen === 'home', isShop: s.screen === 'shop', isShubh: s.screen === 'shubh',
-...slModel(this, s.screen === 'shop' || s.screen === 'shubh'),
-...(() => {
-  const sel = s.saSel || []; const list = s.short || [];
-  const goSa = (r) => { this.setState({ screen: 'shubh', saSel: r ? [r] : [] }); top(); };
-  const setSel = (v) => this.setState({ saSel: v });
-  const shown = SA_GIFTS.filter(g => !sel.length || sel.includes(g.ritual));
-  const missing = sel.filter(r => !SA_GIFTS.some(g => g.ritual === r));
-  return {
-    saHomeChips: SA_RITUALS.map(r => ({ label: r, go: () => goSa(r) })),
-    goShubhAll: () => goSa(null),
-    saChips: SA_RITUALS.map(r => { const on = sel.includes(r); return { label: r, n: SA_GIFTS.filter(g => g.ritual === r).length || 'on request', active: on, idle: !on, pick: () => setSel(on ? sel.filter(x => x !== r) : sel.concat([r])) }; }),
-    saPills: sel.map(r => ({ label: r, remove: () => setSel(sel.filter(x => x !== r)) })),
-    saHasPicked: sel.length > 0,
-    saClear: () => setSel([]),
-    saItems: shown.map(g => { const inL = list.includes(g.id); return Object.assign({}, g, { mrpFmt: g.mrp.toLocaleString('en-IN'), dealFmt: g.deal.toLocaleString('en-IN'), off: Math.round(100 - 100 * g.deal / g.mrp), inList: inL, notInList: !inL, toggle: () => this.setState({ short: inL ? list.filter(x => x !== g.id) : list.concat([g.id]) }) }); }),
-    saLabel: shown.length + (shown.length === 1 ? ' gift' : ' gifts') + (sel.length ? ' · ' + sel.length + (sel.length === 1 ? ' ritual' : ' rituals') + ' selected' : ' across all rituals'),
-    saHasNote: missing.length > 0,
-    saNote: missing.join(', ') + (missing.length === 1 ? ' is' : ' are'),
-    saCount: list.length
-  };
-})(),
+saHomeChips: SA_RITUALS.map(r => ({ label: r, go: () => goShubh(r) })),
+goShubhAll: () => goShubh(null),
 heroPlaying: !s.heroPaused, heroPaused: !!s.heroPaused,
 introOn: !!s.intro, heroBase: this.heroBase || '0.15s',
 ...(() => { const p = s.cu == null ? 1 : s.cu; const e = 1 - Math.pow(1 - p, 3); return { cuA: Math.round(60 * e) + '+', cuB: Math.round(1000 * e).toLocaleString('en-IN') + '+', cuC: Math.round(100 * e) + '+', cuD: (e >= 1 ? '1' : e.toFixed(1)) + ' million+' }; })(),
@@ -1113,45 +852,60 @@ kdShow: !!s.kitDrawer,
 kdOpen: () => this.setState({ kitDrawer: true }),
 kdClose: () => this.setState({ kitDrawer: false }),
 kdOrder: () => this.setState({ kitDrawer: false, kit: s.kitTab || 'silver', ckStep: 'form', ckErr: false }),
-onCk: ['name', 'company', 'email', 'phone', 'address', 'pin', 'gst'].reduce((o, key) => { o[key] = (e) => this.setState({ ck: Object.assign({}, this.state.ck, { [key]: e.target.value }) }); return o; }, {}),
-payOpts: ['UPI', 'Card', 'Net banking'].map(l => ({ label: l, active: s.ckPay === l, idle: s.ckPay !== l, pick: () => this.setState({ ckPay: l }) })),
+onCk: ['name', 'company', 'email', 'phone', 'address', 'pin', 'gst'].reduce((o, key) => { o[key] = (e) => this.setState({ ck: Object.assign({}, this.state.ck, { [key]: e.target.value }), ckFail: false, ckInv: Object.assign({}, this.state.ckInv || {}, { [key]: false }) }); return o; }, {}),
+ckInv: Object.assign({ name: false, email: false, phone: false, address: false, pin: false }, s.ckInv || {}), ckSending: !!s.ckSending, ckBusy: s.ckSending ? 'true' : 'false', ckFail: !!s.ckFail,
+ckLabel: s.ckSending ? 'Sending…' : (() => { const k = KITS.find(z => z.id === s.kit); return 'Request this kit' + (k ? ' · ₹' + k.price.toLocaleString('en-IN') : ''); })(),
 ckCancel: () => this.setState({ kit: null, ckStep: 'form', ckErr: false }),
-ckPlace: () => { const c = s.ck; const ok = c.name.trim() && /.+@.+\..+/.test(c.email) && c.phone.replace(/\D/g, '').length >= 10 && c.address.trim() && /^\d{6}$/.test(c.pin.trim()); if (!ok) { this.setState({ ckErr: true }); return; } this.setState({ ckStep: 'done', ckErr: false, ckOrderId: 'KV-SK-' + String(Date.now()).slice(-6) }); },
-ckSummary: (() => { const k = KITS.find(z => z.id === s.kit); if (!k) return ''; return k.name + ' kit (' + k.all.length + ' SKUs), ₹' + k.price.toLocaleString('en-IN') + ' paid by ' + s.ckPay + '. Shipping to ' + (s.ck.company ? s.ck.company + ', ' : '') + s.ck.pin + ' in 3–5 working days. Invoice and tracking link sent to ' + s.ck.email + '.'; })(),
+// Sample kits are requested, not paid for here: the team confirms by phone and sends a payment link with the GST invoice.
+ckPlace: () => { if (s.ckSending) return; const c = s.ck;
+  const inv = { name: !c.name.trim(), email: !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email.trim()), phone: c.phone.replace(/\D/g, '').length < 10, address: !c.address.trim(), pin: !/^\d{6}$/.test(c.pin.trim()) };
+  const bad = ['name', 'email', 'phone', 'address', 'pin'].find(k => inv[k]);
+  if (bad) { this.setState({ ckErr: true, ckInv: inv }); try { requestAnimationFrame(() => { const el = document.getElementById(bad === 'address' ? 'ckaddr' : 'ck' + bad); if (el) el.focus(); }); } catch (e) {} return; }
+  const k = KITS.find(z => z.id === s.kit); if (!k) return;
+  this.setState({ ckSending: true, ckErr: false, ckFail: false, ckInv: {} });
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'sample-kit', name: c.name, company: c.company, email: c.email, phone: c.phone, items: [k.name + ' sample kit · ₹' + k.price.toLocaleString('en-IN') + ' · ' + (k.all || []).length + ' SKUs'].concat((k.all || []).map(code => { const x = SKUS.find(z => z.code === code); return '  ' + (x ? x.name + ' (' + code + ')' : code); })), details: [['Delivery address', c.address], ['PIN code', c.pin], ['GSTIN', c.gst || '']], fields: { deliveryAddress: c.address, pin: c.pin, gstin: c.gst, estimatedTotal: k.price } }) }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { kvMeSave(c); this.setState(Object.assign(meFields(this), { ckSending: false, ckStep: 'done', ckOrderId: d.ref || '' })); })
+    .catch(() => this.setState({ ckSending: false, ckFail: true })); },
+ckSummary: (() => { const k = KITS.find(z => z.id === s.kit); if (!k) return ''; return k.name + ' kit (' + k.all.length + ' SKUs), ₹' + k.price.toLocaleString('en-IN') + '. We will call ' + (s.ck.phone || 'you') + ' within 2 working hours to confirm, then email a payment link and GST invoice to ' + s.ck.email + '. It ships to ' + s.ck.pin + ' within 3–5 working days of payment.'; })(),
 reelTrackRef: (el) => { if (el) this.reelTrack = el; },
 reelPrev: () => { const t = this.reelTrack; if (t) t.scrollBy({ left: -Math.max(276, t.clientWidth * 0.8), behavior: 'smooth' }); },
 reelNext: () => { const t = this.reelTrack; if (t) t.scrollBy({ left: Math.max(276, t.clientWidth * 0.8), behavior: 'smooth' }); },
 reels: [
-{ title: 'Step inside the Experience Zone', sub: 'A year in the making: our Rohini showroom, finally real', src: '/_blob/e4f5057a853ff75ea14b4c7bb03069ab', poster: '/_blob/0fc5f78a9817e0b7d0f1cb3f32afdbac' },
-{ title: 'Made in India, on our line', sub: 'How our neckbands are built and tested', src: '/_blob/5828b01f048638f9fd96e25d1afa1644', poster: '/_blob/ade8f12912cb599b641a52dd81283de8' },
-{ title: 'Diwali orders season', sub: 'Inside the festive rush at Kivart Labs', src: '/_blob/3bad59118c82e8d057b8628aa2e7e906', poster: '/_blob/4c752a9ab3da565c8bb99a7b5ec9da21' },
-{ title: 'Gifts World Expo 2026, Day 2', sub: 'Corporate buyers and partners at the Kivart booth', src: '/_blob/3b57d9e449590e0c165a17ff5a3a4fff', poster: '/_blob/309d9f8aca68d1885fa5f371a8bf3802' },
-{ title: 'Our frontline brand builders', sub: 'Retailers and distributors carrying Kivart across 50+ cities', src: '/_blob/09fc44e1518a2d3de61fe7b405fa1fb8', poster: '/_blob/9656ed278a64cad90119ebe65d4502fb' },
-{ title: 'Kivart at the gifting expo', sub: 'Our exhibition stall and live product displays', src: '/_blob/21430c89d6a416d0df228b236d29579d', poster: '/_blob/b322703ab186689bd07ca06f5203342d' },
-{ title: 'On the panel at Corporate Gifts Show', sub: 'Kivart on stage with industry leaders', src: '/_blob/1a00d8e43d2db94984eb81aa7bfcca85', poster: '/_blob/51b2432615e4523519ac9082e5b5efe2' }
+{ title: 'Step inside the Experience Zone', sub: 'A year in the making: our Rohini showroom, finally real', src: '/_blob/e4f5057a853ff75ea14b4c7bb03069ab', dur: '0:35', poster: '/_blob/0fc5f78a9817e0b7d0f1cb3f32afdbac' },
+{ title: 'Made in India, on our line', sub: 'How our neckbands are built and tested', src: '/_blob/5828b01f048638f9fd96e25d1afa1644', dur: '0:12', poster: '/_blob/ade8f12912cb599b641a52dd81283de8' },
+{ title: 'Diwali orders season', sub: 'Inside the festive rush at Kivart Labs', src: '/_blob/3bad59118c82e8d057b8628aa2e7e906', dur: '0:24', poster: '/_blob/4c752a9ab3da565c8bb99a7b5ec9da21' },
+{ title: 'Gifts World Expo 2026, Day 2', sub: 'Corporate buyers and partners at the Kivart booth', src: '/_blob/3b57d9e449590e0c165a17ff5a3a4fff', dur: '0:45', poster: '/_blob/309d9f8aca68d1885fa5f371a8bf3802' },
+{ title: 'Our frontline brand builders', sub: 'Retailers and distributors carrying Kivart across 50+ cities', src: '/_blob/09fc44e1518a2d3de61fe7b405fa1fb8', dur: '0:42', poster: '/_blob/9656ed278a64cad90119ebe65d4502fb' },
+{ title: 'Kivart at the gifting expo', sub: 'Our exhibition stall and live product displays', src: '/_blob/21430c89d6a416d0df228b236d29579d', dur: '0:54', poster: '/_blob/b322703ab186689bd07ca06f5203342d' },
+{ title: 'On the panel at Corporate Gifts Show', sub: 'Kivart on stage with industry leaders', src: '/_blob/1a00d8e43d2db94984eb81aa7bfcca85', dur: '0:59', poster: '/_blob/51b2432615e4523519ac9082e5b5efe2' }
 ].map(r => Object.assign({}, r, { ref: (el) => {
   if (!el || el.__kvReel) return; el.__kvReel = true;
   this.reelEls = this.reelEls || new Set(); this.reelEls.add(el);
+  const box = el.parentElement;
+  // At rest the whole reel is a play target; once playing, the native controls handle clicks.
+  el.addEventListener('click', () => { if (!el.controls && el.paused) { const b = box && box.querySelector('.kv-reelplay'); if (b) b.click(); } });
   el.addEventListener('play', () => { this.reelEls.forEach(o => { if (!o.isConnected) { this.reelEls.delete(o); return; } if (o !== el && !o.paused) o.pause(); }); });
+  // Native controls only while a reel plays; at rest it shows the poster and our play button.
+  el.addEventListener('play', () => { el.controls = true; if (box) box.setAttribute('data-playing', ''); });
+  el.addEventListener('pause', () => { if (el.ended) return; el.controls = false; if (box) box.removeAttribute('data-playing'); });
+  el.addEventListener('ended', () => { el.controls = false; if (box) box.removeAttribute('data-playing'); el.load(); });
+}, play: (e) => {
+  const box = e.currentTarget.parentElement; const v = box && box.querySelector('video');
+  if (!v) return; box.setAttribute('data-playing', ''); const p = v.play(); if (p && p.catch) p.catch(() => box.removeAttribute('data-playing'));
 } })),
 toggleHero: () => { const el = this.heroEl; if (!el) return; if (el.paused) { try { el.play(); } catch (e) {} this.setState({ heroPaused: false }); } else { el.pause(); this.setState({ heroPaused: true }); } },
 goShop: () => go(), goShopNav: () => go(), goShopAll: () => go(emptyF()),
-goHome: () => { this.setState({ screen: 'home' }); top(); },
 expRef: (el) => { if (el) this.expEl = el; },
 goExperience: (e) => { try { e.preventDefault(); } catch (err) {} const el = this.expEl; if (!el) return; try { const hdr = document.querySelector('header'); const off = (hdr ? hdr.getBoundingClientRect().height : 64) + 12; const y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - off; window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { el.scrollIntoView(); } },
-footShop: ['Tech & Gadgets', 'Drinkware', 'Home Décor', 'Pooja & Spiritual', 'Gift Sets & Hampers', 'Gift Cards'].map(g => ({ label: g, go: () => go(Object.assign(emptyF(), { grp: [g] })) })),
-logoHome: (e) => { try { e.preventDefault(); } catch (err) {} this.setState({ screen: 'home', menu: false }); top(); },
-shopNavColor: s.screen === 'shop' ? '#C22B54' : '#1E1B1D',
-shubhNavColor: s.screen === 'shubh' ? '#C22B54' : '#1E1B1D',
 ...(() => {
   const f = s.f; const open = s.sbOpen || null;
   const lab = (arr, none) => !arr.length ? none : (arr.length === 1 ? arr[0] : arr[0] + ' +' + (arr.length - 1));
   const pf = (b) => /^Under/.test(b) ? b.toLowerCase() : (/\+$/.test(b) ? 'above ' + b.slice(0, -1) : 'at ' + b);
   const pill = (key, none) => ({ label: lab(key === 'price' ? f[key].map(pf) : f[key], none), open: open === key, bg: open === key ? '#F6D9E1' : '#FBEFF2', toggle: () => this.setState({ sbOpen: open === key ? null : key }) });
-  const idx = { price: 0, grp: 1, ind: 2 };
-  const titles = { price: 'BUDGET PER GIFT', grp: 'KIND OF GIFT', ind: 'YOUR INDUSTRY' };
+  const idx = { price: 0, grp: 1, aud: 2 };
+  const titles = { price: 'BUDGET PER GIFT', grp: 'KIND OF GIFT', aud: 'WHO IT IS FOR' };
   return {
-    sbGrp: pill('grp', 'any kind of'), sbPrice: pill('price', 'at any budget'), sbInd: pill('ind', 'any industry'),
+    sbGrp: pill('grp', 'any kind of'), sbPrice: pill('price', 'at any budget'), sbInd: pill('aud', 'anyone'),
     sbHasOpen: !!open, sbTitle: open ? titles[open] : '', sbChips: open ? base.finder[idx[open]].chips : [],
     sbClose: () => this.setState({ sbOpen: null }),
     sbReset: () => this.setState({ f: emptyF(), sbOpen: null })
@@ -1159,19 +913,26 @@ shubhNavColor: s.screen === 'shubh' ? '#C22B54' : '#1E1B1D',
 })(),
 menuOpen: !!s.menu, menuShut: !s.menu, menuCls: s.menu ? 'is-open' : '', menuLabel: s.menu ? 'Close menu' : 'Open menu',
 toggleMenu: () => this.setState({ menu: !s.menu }),
-mShop: () => { this.setState({ menu: false }); go(); },
-mShubh: () => { this.setState({ menu: false, screen: 'shubh', saSel: [] }); top(); },
 showPhoto: s.book === 'photo', showForm: s.book === 'form', showDone: s.book === 'done',
 openBook: () => this.setState({ book: 'form', bkError: false }),
 closeBook: () => this.setState({ book: 'photo' }),
+meNote: !!s.meNote, forgetMe: () => { kvMeForget(); this.setState(meFields(this, true)); },
 bkName: s.bkName, bkPhone: s.bkPhone, bkDate: s.bkDate, bkPeople: s.bkPeople, bkSamples: s.bkSamples, bkError: s.bkError,
-setBkName: (e) => this.setState({ bkName: e.target.value }),
-setBkPhone: (e) => this.setState({ bkPhone: e.target.value }),
+setBkName: (e) => this.setState({ bkName: e.target.value, bkFail: false, bkInv: Object.assign({}, s.bkInv || {}, { name: false }) }),
+setBkPhone: (e) => this.setState({ bkPhone: e.target.value, bkFail: false, bkInv: Object.assign({}, s.bkInv || {}, { phone: false }) }),
 setBkDate: (e) => this.setState({ bkDate: e.target.value }),
 setBkPeople: (e) => this.setState({ bkPeople: e.target.value }),
 toggleSamples: () => this.setState({ bkSamples: !s.bkSamples }),
 slots: ['11:00 AM', '1:00 PM', '3:00 PM', '5:00 PM'].map(l => ({ label: l, active: s.bkSlot === l, idle: s.bkSlot !== l, pick: () => this.setState({ bkSlot: l }) })),
-submitBook: () => { if (!s.bkName.trim() || !s.bkPhone.trim() || !s.bkDate) { this.setState({ bkError: true }); return; } this.setState({ book: 'done', bkError: false }); },
+submitBook: () => { if (s.bkSending) return;
+  const inv = { name: !s.bkName.trim(), phone: s.bkPhone.replace(/\D/g, '').length < 10 };
+  if (inv.name || inv.phone || !s.bkDate) { this.setState({ bkError: true, bkInv: inv }); try { requestAnimationFrame(() => { const el = document.getElementById(inv.name ? 'bkname' : inv.phone ? 'bkphone' : 'bkdate'); if (el) el.focus(); }); } catch (e) {} return; }
+  const who = meFromBooking(s.bkName);
+  this.setState({ bkSending: true, bkError: false, bkFail: false, bkInv: {} });
+  fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'visit', name: who.name.trim(), company: (who.company || '').trim(), phone: s.bkPhone, visitDate: s.bkDate, visitSlot: s.bkSlot, details: [['People visiting', s.bkPeople], ['Logo samples during the visit', s.bkSamples ? 'Yes' : 'No']], fields: { notes: s.bkPeople + ' people visiting' + (s.bkSamples ? ', wants logo samples made during the visit' : '') } }) }).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(() => { kvMeSave(Object.assign(who, { phone: s.bkPhone })); this.setState(Object.assign(meFields(this), { book: 'done', bkSending: false })); })
+    .catch(() => this.setState({ bkSending: false, bkFail: true })); },
+bkInv: Object.assign({ name: false, phone: false }, s.bkInv || {}), bkSending: !!s.bkSending, bkBusy: s.bkSending ? 'true' : 'false', bkFail: !!s.bkFail, bkLabel: s.bkSending ? 'Sending…' : 'Confirm request',
 bkSummary: (s.bkName || 'You') + ' · ' + fmtDate(s.bkDate) + ', ' + s.bkSlot + ' · ' + s.bkPeople + ' people',
 clients: CLIENTS,
 clientsLoop: CLIENTS.concat(CLIENTS),

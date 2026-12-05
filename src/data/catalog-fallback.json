@@ -1,0 +1,554 @@
+{
+ "KV-001": {
+  "img": "/assets/f64b46581fa347beae9489901414e313.jpg",
+  "feats": [
+   "Display LED Indicator",
+   "1 USB A Port. 1 Type-C",
+   "Power 22.5W"
+  ],
+  "colors": 4
+ },
+ "KV-002": {
+  "img": "/assets/ca1eaeff11ad01a1b4f6a91ebe521990.jpg",
+  "feats": [
+   "Dual Output",
+   "1 USB A Port. 1 Type-C",
+   "Power 22.5W"
+  ],
+  "colors": 2
+ },
+ "KV-003": {
+  "img": "/assets/340e40e580ffb424d750522e705f7aab.jpg",
+  "feats": [
+   "Display LED Indicator",
+   "1 USB A Port. 1 Type-C",
+   "Power 22.5W"
+  ],
+  "colors": 2
+ },
+ "KV-004": {
+  "img": "/assets/e51e2a489dac4c974e391bcc70ec72fe.jpg",
+  "feats": [
+   "LED Indicator",
+   "1 USB A Port. 1 Type-C",
+   "Power 22.5W"
+  ],
+  "colors": 2
+ },
+ "KV-005": {
+  "img": "/assets/a05a2d12ffcc138268627e4da7ddf058.jpg",
+  "feats": [
+   "LED Indicator",
+   "1 USB A Port. 1 Type-C",
+   "Power 22.5W"
+  ],
+  "colors": 4
+ },
+ "KV-006": {
+  "img": "/assets/f22c271393de1103e00f3ae8588e0793.jpg",
+  "feats": [
+   "LED Indicator",
+   "1 USB A Port. 1 Type-C",
+   "Power 12W"
+  ],
+  "colors": 1
+ },
+ "KV-007": {
+  "img": "/assets/9b6cd9aae3206064e44a2f1d232b5fc9.jpg",
+  "feats": [
+   "Quad Mic Built-in",
+   "ENC Technology",
+   "IPX6 Rated"
+  ],
+  "colors": 1
+ },
+ "KV-008": {
+  "img": "/assets/790787f8cbc3ba5b89df9691fcb42c1a.jpg",
+  "feats": [
+   "Quad Mic Built-in",
+   "ENC Technology",
+   "IPX6 Rated"
+  ],
+  "colors": 2
+ },
+ "KV-009": {
+  "img": "/assets/0b6cc62816981aacac9d1a385634dbca.jpg",
+  "feats": [
+   "Quad Mic Built-in",
+   "ENC Technology",
+   "IPX6 Rated"
+  ],
+  "colors": 1
+ },
+ "KV-010": {
+  "img": "/assets/4faa1a02e4d3e9a2d2a367b779d5de5b.jpg",
+  "feats": [
+   "Quad Mic Built-in",
+   "ENC Technology",
+   "IPX6 Rated"
+  ],
+  "colors": 1
+ },
+ "KV-011": {
+  "img": "/assets/084ac5d13e6a925492d4e48794b35e6d.jpg",
+  "feats": [
+   "v5.3 Bluetooth",
+   "60 Hours of Music Playtime",
+   "10mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-012": {
+  "img": "/assets/5bff4c8c1159ecc8ee71489470f271a7.jpg",
+  "feats": [
+   "v5.3 Bluetooth",
+   "60 Hours of Music Playtime",
+   "10mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-013": {
+  "img": "/assets/1bb9616278e7fb7ca419d2873f788811.jpg",
+  "feats": [
+   "v5.4 Bluetooth",
+   "60 Hours of Music Playtime",
+   "10mm Graphene Drivers"
+  ],
+  "colors": 4
+ },
+ "KV-014": {
+  "img": "/assets/9bf033274efa2ac50e0e1cf5b3ce321b.jpg",
+  "feats": [
+   "v5.4 Bluetooth",
+   "40 Hours of Music Playtime",
+   "12mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-015": {
+  "img": "/assets/f8bec55673f9e421d8a8188ed97077f5.jpg",
+  "feats": [
+   "v5.3 Bluetooth",
+   "60 Hours of Music Playtime",
+   "12mm Graphene Drivers"
+  ],
+  "colors": 2
+ },
+ "KV-016": {
+  "img": "/assets/a49a2c5647f08231725bd26abdcd4031.jpg",
+  "feats": [
+   "v5.3 Bluetooth",
+   "45 Hours of Music Playtime",
+   "12mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-017": {
+  "img": "/assets/34d85ab023af4681d928fd3736cbd385.jpg",
+  "feats": [
+   "v5.4 Bluetooth",
+   "40 Hours of Music Playtime",
+   "12mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-018": {
+  "img": "/assets/e41f3427d152fc0f876d4edccbd2ed5b.jpg",
+  "feats": [
+   "v5.3 Bluetooth",
+   "40 Hours of Music Playtime",
+   "11mm Graphene Drivers"
+  ],
+  "colors": 1
+ },
+ "KV-019": {
+  "img": "/assets/f43e935f8fd733eab761652d4596efde.jpg",
+  "feats": [
+   "Wireless Bluetooth Connectivity",
+   "Portable & Compact Design",
+   "Convenient Carry Strap"
+  ],
+  "colors": 2
+ },
+ "KV-020": {
+  "img": "/assets/9c318c35370a991c6c9d2cc8e3fdd8ba.jpg",
+  "feats": [
+   "Wireless Bluetooth Connectivity",
+   "Portable & Compact Design",
+   "Convenient Carry Strap"
+  ],
+  "colors": 1
+ },
+ "KV-021": {
+  "img": "/assets/36205ca98a7b157e32ce0c31a6f0ec3b.jpg",
+  "feats": [
+   "Wireless Bluetooth Connectivity",
+   "Portable & Compact Design",
+   "Convenient Carry Strap"
+  ],
+  "colors": 1
+ },
+ "KV-022": {
+  "img": "/assets/deece97b824c9e21aa5e6617416644b1.jpg",
+  "feats": [
+   "Wireless Bluetooth Connectivity",
+   "Portable & Compact Design",
+   "Convenient Carry Strap"
+  ],
+  "colors": 1
+ },
+ "KV-023": {
+  "img": "/assets/fee2081e2aa0a7b0c7f3c368b6602210.jpg",
+  "feats": [
+   "Immersive RGB Ambient Lighting",
+   "Dual Full-Range Drivers",
+   "Deep Bass Performance"
+  ],
+  "colors": 1
+ },
+ "KV-024": {
+  "img": "/assets/d39e090f1f2381e19f9e68ac5d047b51.jpg",
+  "feats": [
+   "180W Powerful Sound Output",
+   "Wired 100W Subwoofer",
+   "Multiple Connectivity Options"
+  ],
+  "colors": 1
+ },
+ "KV-025": {
+  "img": "/assets/9b1a6f647eebf5e6662dba7fe99cd194.jpg",
+  "feats": [
+   "Dual Bass Drivers",
+   "Dynamic LED Ring Lighting",
+   "Portable Party Speaker Design"
+  ],
+  "colors": 4
+ },
+ "KV-026": {
+  "img": "/assets/96274b0495f88076157a9341e5cc789d.jpg",
+  "feats": [
+   "65W PD Output",
+   "Tangle Free Wires",
+   "Quad Design"
+  ],
+  "colors": 1
+ },
+ "KV-027": {
+  "img": "/assets/4c65e5553c94da1d472f57550005ee47.jpg",
+  "feats": [
+   "65W PD Output",
+   "Tangle Free Wires",
+   "Quad Design"
+  ],
+  "colors": 1
+ },
+ "KV-028": {
+  "img": "/assets/738315d2e315d8a52d36cc79a635367e.jpg",
+  "feats": [
+   "65W PD Output",
+   "Tangle Free Wires",
+   "10k Insertion Tested"
+  ],
+  "colors": 1
+ },
+ "KV-029": {
+  "img": "/assets/2cfbf19f097a988c0bd238d827981e54.jpg",
+  "feats": [
+   "65W PD Output",
+   "Tangle Free Wires",
+   "10k Insertion Tested"
+  ],
+  "colors": 1
+ },
+ "KV-030": {
+  "img": "/assets/99229a4b482a5389ed9065dd4e11fd1d.jpg",
+  "feats": [
+   "USB-C Connector",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 1
+ },
+ "KV-031": {
+  "img": "/assets/531bd8fcd1d306c78c359b851bd0397b.jpg",
+  "feats": [
+   "3.5mm Universal Audio Jack",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 2
+ },
+ "KV-032": {
+  "img": "/assets/0e53c55ece362710a48a136ed56c8699.jpg",
+  "feats": [
+   "3.5mm Universal Audio Jack",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 1
+ },
+ "KV-033": {
+  "img": "/assets/716eb1d486b45c2a4c333fb6203a3779.jpg",
+  "feats": [
+   "3.5mm Universal Audio Jack",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 1
+ },
+ "KV-034": {
+  "img": "/assets/1ef6fc4c521040610610f8856b22fd6d.jpg",
+  "feats": [
+   "3.5mm Universal Audio Jack",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 4
+ },
+ "KV-035": {
+  "img": "/assets/358212e90642363b3a2b5b66665fb3c3.jpg",
+  "feats": [
+   "3.5mm Universal Audio Jack",
+   "In-Line Microphone",
+   "Ergonomic In-Ear Design"
+  ],
+  "colors": 1
+ },
+ "KV-036": {
+  "img": "/assets/1878128b634cbac0febf70a8077a4421.jpg",
+  "feats": [
+   "51W Power",
+   "Compact Design",
+   "Dual Port Design"
+  ],
+  "colors": 1
+ },
+ "KV-037": {
+  "img": "/assets/c0703696baf4967c56dfac4f539126e7.jpg",
+  "feats": [
+   "Adjustable Height & Angle",
+   "Foldable & Portable Design",
+   "Sturdy Metal Build"
+  ],
+  "colors": 1
+ },
+ "KV-038": {
+  "img": "/assets/53758ab12c7c3dc302146917c71c07af.jpg",
+  "feats": [
+   "Adjustable Height & Angle",
+   "Foldable & Portable Design",
+   "Sturdy Metal Build"
+  ],
+  "colors": 1
+ },
+ "KV-039": {
+  "img": "/assets/8ba1012db781076714d6eb6530cfffc5.jpg",
+  "feats": [
+   "Multi-Angle Adjustability",
+   "Sturdy & Stable Build",
+   "Improved Airflow & Cooling"
+  ],
+  "colors": 1
+ },
+ "KV-040": {
+  "img": "/assets/de1430c511f93763ce5ca8430bf7ceba.jpg",
+  "feats": [
+   "Multi-Angle Adjustability",
+   "Sturdy & Stable Build",
+   "Improved Airflow & Cooling"
+  ],
+  "colors": 1
+ },
+ "KV-041": {
+  "img": "/assets/90ab314d445a076696a81a69b0e06ab9.jpg",
+  "feats": [
+   "Multiple Power Outlets",
+   "Sturdy & Durable Casing",
+   "Individual Switch Control"
+  ],
+  "colors": 1
+ },
+ "KV-042": {
+  "img": "/assets/83b1a2a961f8744040b5d5ef9deca1d4.jpg",
+  "feats": [
+   "Multiple Power Outlets",
+   "Sturdy & Durable Casing",
+   "Individual Switch Control"
+  ],
+  "colors": 1
+ },
+ "KV-043": {
+  "img": "/assets/8cb435f1001d5994f351ccfec01410f3.jpg",
+  "feats": [
+   "Multiple Power Outlets",
+   "Sturdy & Durable Casing",
+   "Individual Switch Control"
+  ],
+  "colors": 1
+ },
+ "KV-044": {
+  "img": "/assets/9aeb35af301bb028ad497d9ed11d6e8a.jpg",
+  "feats": [
+   "Double-Wall Insulated Body",
+   "Cordless Design",
+   "Fast Boiling Technology"
+  ],
+  "colors": 4
+ },
+ "KV-045": {
+  "img": "/assets/c721037d4558a1729961e1cdbff422e2.jpg",
+  "feats": [
+   "Stainless Steel Body",
+   "Cordless Design",
+   "Fast Boiling Technology"
+  ],
+  "colors": 1
+ },
+ "KV-046": {
+  "img": "/assets/8cf672df12a0605d4a01f2d0353cd682.jpg",
+  "feats": [
+   "Electric Heating Function",
+   "Multi-Layer Compartments",
+   "Sturdy Carry Handle"
+  ],
+  "colors": 1
+ },
+ "KV-047": {
+  "img": "/assets/71476a8c06692a591bbc5b022364b248.jpg",
+  "feats": [
+   "Electric Heating Function",
+   "Multi-Layer Compartments",
+   "Sturdy Carry Handle"
+  ],
+  "colors": 1
+ },
+ "KV-048": {
+  "img": "/assets/c80b516654a76411c4b603bafe14bfea.jpg",
+  "feats": [
+   "Touch Control Panel",
+   "Multiple Cooking Presets",
+   "Safety Features"
+  ],
+  "colors": 1
+ },
+ "KV-049": {
+  "img": "/assets/605b7424c2284629049603d9f59b08ed.jpg",
+  "feats": [
+   "Touch Control Panel",
+   "Multiple Cooking Presets",
+   "Adjustable Power Settings"
+  ],
+  "colors": 1
+ },
+ "KV-050": {
+  "img": "/assets/b8f170d8be017d2229ae59d72fe4967e.jpg",
+  "feats": [
+   "Non-Stick Soleplate",
+   "Fast Heating",
+   "Adjustable Temperature Control"
+  ],
+  "colors": 1
+ },
+ "KV-051": {
+  "img": "/assets/82fe77b13d0aef15185bd3f71dc44f1b.jpg",
+  "feats": [
+   "Non-Stick Soleplate",
+   "Fast Heating",
+   "Adjustable Temperature Control"
+  ],
+  "colors": 1
+ },
+ "KV-052": {
+  "img": "/assets/2badbb20c2d8bff0300936e6cffa6ae2.jpg",
+  "feats": [
+   "Elevate Laptop Stand",
+   "Pebble Powerbank",
+   "Play+ TWS Earbuds",
+   "In a Premium Gift Box"
+  ]
+ },
+ "KV-053": {
+  "img": "/assets/3f30a6a6f44c7cdcb29b015e66ce8f1b.jpg",
+  "feats": [
+   "Elevate Laptop Stand",
+   "M4 Mobile Stand",
+   "PowerX Powerbank",
+   "Thrive TWS Earbuds"
+  ]
+ },
+ "KV-054": {
+  "img": "/assets/28a846223ea8de55fbbfa6558570fb75.jpg",
+  "feats": [
+   "Elevate Laptop Stand",
+   "M4 Mobile Stand",
+   "Pebble Powerbank",
+   "In a Premium Gift Box"
+  ]
+ },
+ "KV-055": {
+  "img": "/assets/b5090cb05f19a5d90d85c02003d9cc16.jpg",
+  "feats": [
+   "Vibe+ Speaker",
+   "Thrive TWS Earbuds",
+   "M4 Mobile Stand",
+   "In a Premium Gift Box"
+  ]
+ },
+ "KV-056": {
+  "img": "/assets/ac0a7f9d000780c361b817160cd7b598.jpg",
+  "feats": [
+   "Elevate Laptop Stand",
+   "Flair Neckband",
+   "M4 Mobile Stand",
+   "Chime Speaker"
+  ]
+ },
+ "FE-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "KT-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "PH-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "PG-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "AD-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "FB-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "PA-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ },
+ "CR-01": {
+  "feats": [
+   "Sourced through Kivart",
+   "Single PO and invoice"
+  ]
+ }
+}
