@@ -28,6 +28,7 @@ PAGES = {
     "Bespoke.dc.html": ("BespokePage", "/bespoke"),
     "ShubhAarambh.dc.html": ("ShubhAarambhPage", "/shubh-aarambh"),
     "Unboxed.dc.html": ("KivartKlicksPage", "/kivartklicks"),
+    "Policies.dc.html": ("PoliciesPage", "/policies/privacy-policy"),
 }
 
 # Small fixes to the design's logic where React behaves differently from the design runtime.

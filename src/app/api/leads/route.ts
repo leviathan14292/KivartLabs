@@ -128,7 +128,7 @@ export async function POST(req: Request) {
   const parts = name.split(/\s+/);
   const person = { name, firstName: parts.length > 1 ? parts[0] : "", lastName: parts.length > 1 ? parts.slice(1).join(" ") : parts[0], company, email, phone, city };
 
-  const description = `Source: kivartlabs.com · ${label}\n${summary}`;
+  const description = `Source: kivartglobal.com · ${label}\n${summary}`;
   const enquiryModule = process.env.ZOHO_ENQUIRY_MODULE;
   if (enquiryModule) {
     const state: EnquiryState = {};

@@ -10,3 +10,4 @@ export const KataLogKraftPage = dynamic(() => import("./KataLogKraftPage"), { ss
 export const BespokePage = dynamic(() => import("./BespokePage"), { ssr: false });
 export const ShubhAarambhPage = dynamic(() => import("./ShubhAarambhPage"), { ssr: false });
 export const KivartKlicksPage = dynamic(() => import("./KivartKlicksPage"), { ssr: false });
+export const PoliciesPage = dynamic(() => import("./PoliciesPage"), { ssr: false });
